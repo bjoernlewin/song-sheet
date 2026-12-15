@@ -17,3 +17,7 @@ Fassung für den Bandkurs (mit Kurs-Liederliste, SCORM 1.2 für Lernplattformen)
 `kurs/kursliste.json` enthält die Lieder, die im Bandkurs alle oben in der Liste unter „Kurs-Liederliste“ sehen. Erstellen: im eigenen Liedblatt bei den gewünschten Liedern „Für Kursliste: vormerken“ wählen, dann „Mehr … → Kursliste-Datei speichern“. Die Datei im Ordner `kurs` hochladen und die alte ersetzen („Add file → Upload files“).
 
 Bitte nur eigene Lieder, gemeinfreie Lieder oder reine Akkordblätter hochladen – das Repository ist öffentlich.
+
+## Schriften
+
+Liedtext und Titel: Alegreya Sans und Alegreya (Juan Pablo del Peral, Huerta Tipográfica), Boogaloo (John Vargas Beltrán), LilyJAZZ (Torsten Hämmerle) – freie Schriften. Notenschrift: ein Ausschnitt aus Bravura (Steinberg Media Technologies), SIL Open Font License 1.1, siehe `licenses/Bravura-OFL.txt`.
