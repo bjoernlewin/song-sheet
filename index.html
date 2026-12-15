@@ -22,12 +22,16 @@ button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header h1{font:30px/1 "LS_al-m",serif;margin:0 10px 0 0;color:var(--acc)}
 header .sp{flex:1}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.seg button.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
+body.easy .plus{display:none!important}.easyonly{display:none}body.easy .easyonly{display:block}
 #status{font-size:13px;color:var(--mut)}
 </style>
 <header>
   <h1>Liedblatt</h1>
   <button id="bList" aria-label="Liederliste ein- oder ausblenden" title="Liederliste ein- oder ausblenden">☰ Lieder</button>
   <button id="bNew">Neu</button>
+  <span class="seg" role="group" aria-label="Ansicht der Eingabemaske"><button id="mdEasy" title="Einfache Maske: Text mit Akkorden und Takten">Easy</button><button id="mdPlus" title="Volle Maske: Raster, Taktarten, Designs">Plus</button></span>
   <span class="sp"></span>
   <a id="popout" href="#" target="_blank" rel="noopener" hidden style="font-size:14px;color:var(--acc)">Im eigenen Fenster öffnen ↗</a>
   <span id="status"></span>
@@ -45,7 +49,7 @@ header .sp{flex:1}
   <button id="mCopy">ChordPro-Text kopieren</button>
   <button id="mDup">Lied duplizieren</button>
   <button id="mBackup">Sicherung speichern (alle Lieder)</button>
-  <button id="mKurs">Kursliste-Datei speichern</button>
+  <button id="mKurs" class="plus">Kursliste-Datei speichern</button>
   <label>Sicherung oder ChordPro laden …<input id="mImport" type="file" accept=".json,.txt,.cho,.chordpro,.pro,.crd" hidden multiple></label>
   <button id="mHelp">Kurzschrift-Hilfe</button>
   <button id="mDel" style="color:var(--acc2)">Lied löschen</button>
@@ -113,22 +117,24 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
     </div>
     <div class="f">
       <label class="wide">Titel<input id="fTitle" autocomplete="off"></label>
-      <label class="wide">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
+      <label class="wide plus">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
       <label>Interpret / Autor<input id="fArtist" autocomplete="off"></label>
       <label>Tonart (Original)<input id="fKey" autocomplete="off" placeholder="z. B. D oder h"></label>
       <label>Tempo<input id="fTempo" autocomplete="off" inputmode="numeric" placeholder="105"></label>
       <label>Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
-      <label>Reihe<select id="fSeries"></select></label>
-      <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
-      <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
-      <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label>Stil der Teile<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
-      <label>Teile-Überschriften<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
-      <label>Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
-      <label>Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="chords">nur Akkorde</option><option value="text">nur Text</option></select></label>
-      <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
-      <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
-      <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+      <label class="plus">Reihe<select id="fSeries"></select></label>
+      <label class="plus">Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
+      <label class="plus">Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
+      <label class="plus">Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
+      <label class="plus">Stil der Teile<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
+      <label class="plus">Teile-Überschriften<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
+      <label class="plus">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+      <label>Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
+      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="chords">nur Akkorde</option><option value="text">nur Text</option></select></label>
+      <label class="plus">Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
+      <label class="plus">Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+      <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
+      <label class="plus">Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
     </div>
     <div class="tl">Transponieren</div>
     <div id="trans">
@@ -140,14 +146,14 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
     </div>
     <div class="tools">
       <button data-ins="[]" title="Akkord an der Schreibmarke">[ Chord ]</button>
-      <button data-ins="- " title="eine Zählzeit">–</button>
+      <button data-ins="- " title="eine Zählzeit" class="plus">–</button>
       <button data-ins="| " title="Taktstrich">|</button>
-      <button data-ins="|: " title="Wiederholung Anfang">|:</button>
-      <button data-ins=" :|" title="Wiederholung Ende">:|</button>
-      <button data-ins=" || " title="Doppelstrich (zwei dünne)">||</button>
-      <button data-ins=" |! " title="dicker Taktstrich (Abschnittsende)">|!</button>
-      <button data-ins=" |." title="Schlussstrich (dünn und dick)">|.</button>
-      <button data-ins="> " title="Textzeile unter einem Taktraster">&gt; Text</button>
+      <button data-ins="|: " title="Wiederholung Anfang" class="plus">|:</button>
+      <button data-ins=" :|" title="Wiederholung Ende" class="plus">:|</button>
+      <button data-ins=" || " title="Doppelstrich (zwei dünne)" class="plus">||</button>
+      <button data-ins=" |! " title="dicker Taktstrich (Abschnittsende)" class="plus">|!</button>
+      <button data-ins=" |." title="Schlussstrich (dünn und dick)" class="plus">|.</button>
+      <button data-ins="> " title="Textzeile unter einem Taktraster" class="plus">&gt; Text</button>
       <button id="bImg">Notenbild …</button><input id="fImg" type="file" accept="image/*" hidden>
       <button id="bHelp">Hilfe</button>
       <button id="bUndo" title="Rückgängig (Strg/⌘ + Z)" aria-label="Rückgängig">↶</button>
@@ -160,18 +166,34 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Den Akkord in eckigen Klammern direkt vor die Silbe schreiben, auf die er fällt: <code>You'll re[h]member me when the [G]west wind moves</code></p>
       <h3>Abschnitte</h3>
       <p>Eine Zeile, die mit Doppelpunkt endet, wird Überschrift: <code>Verse 1:</code> oder <code>Chorus:</code>. Auch <code>[Verse 1]</code> geht.</p>
+      <div class="plus">
       <h3>Takte mit Zählzeiten</h3>
-      <p>Eine Zeile, die mit <code>|</code> beginnt, wird ein Taktraster. Alle Takte im ganzen Lied sind gleich breit; wie viele in eine Zeile passen, stellst Du oben bei „Takte pro Zeile“ ein, längere Zeilen laufen in die nächste weiter. Ein Minuszeichen (normale Minustaste) ist eine Zählzeit, ein Akkord steht auf seiner Zählzeit: <code>| D - - - | G - A - | h - - - |</code> Wiederholungen: <code>|: … :|</code>. Doppelstrich: <code>||</code>, dicker Strich am Abschnittsende: <code>|!</code>, Schlussstrich (dünn und dick): <code>|.</code> Auch <code>*</code> und <code>%</code> werden übernommen.</p>
+      <p>Eine Zeile, die mit <code>|</code> beginnt, wird ein Taktraster. Gleich lange Takte sind im ganzen Lied gleich breit; wie viele in eine Zeile passen, stellst Du oben bei „Takte pro Zeile“ ein, längere Zeilen laufen in die nächste weiter. Ein Minuszeichen (normale Minustaste) ist eine Zählzeit, ein Akkord steht auf seiner Zählzeit: <code>| D - - - | G - A - | h - - - |</code> Wiederholungen: <code>|: … :|</code>. Doppelstrich: <code>||</code>, dicker Strich am Abschnittsende: <code>|!</code>, Schlussstrich (dünn und dick): <code>|.</code> Auch <code>*</code> und <code>%</code> werden übernommen.</p>
+      </div>
+      <div class="plus">
       <h3>Auftakt</h3>
       <p>Was vor dem ersten Taktstrich steht, wird Auftakt und steht links vor dem Takt, auf der letzten Zählzeit davor: <code>I | [D]come from Ala- | bama with a |</code> oder im Raster <code>A7 | D - - - | G - - - |</code>. Unter einem Raster geht der Auftakt genauso: <code>&gt; Oh! | Su- | sanna, | …</code> – hat die Textzeile einen Takt mehr als das Raster darüber, ist der erste Teil der Auftakt. Sobald ein Auftakt vorkommt, rücken alle Takte des Liedes ein Stück ein, damit das Raster überall gleich bleibt.</p>
+      </div>
+      <div class="plus">
       <h3>Text unter dem Raster</h3>
       <p>Eine Zeile mit <code>&gt;</code> direkt unter dem Raster. Takte trennt <code>|</code>, Zählzeiten im Takt trennt <code>/</code>: <code>&gt; Dis- / arm / you / with a | smile</code></p>
+      </div>
+      <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
       <p>Bei „Ausgabe“ wählst Du „nur Akkorde“ (Chordsheet für die Gitarre) oder „nur Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
+      </div>
+      <div class="plus">
       <h3>Kurs-Liederliste</h3>
       <p>Lieder, die bei „Für Kursliste“ vorgemerkt sind, speicherst Du über „Mehr … → Kursliste-Datei speichern“ als <code>kursliste.json</code>. Liegt diese Datei neben dem Werkzeug im Netz (z. B. auf GitHub), sehen alle oben in der Liste die „Kurs-Liederliste“ und können Lieder ansehen, transponieren, drucken oder in die eigenen Lieder übernehmen.</p>
+      </div>
       <h3>Takte mit Text und Akkorden</h3>
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
+      <h3>Griffbilder</h3>
+      <p>Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
+      <div class="plus">
+      <h3>Taktart und Taktwechsel</h3>
+      <p>Die Grundtaktart oben bei „Taktart“ eintragen, z. B. <code>4/4</code>, <code>3/4</code> oder <code>6/8</code>. Ein Taktwechsel steht vorn im Takt: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> Der Takt wird so viel kürzer oder länger gezeichnet, wie er dauert, damit die Zählzeiten im Raster untereinander bleiben; am Taktanfang steht die neue Taktart.</p>
+      </div>
       <h3>Notenbild und Hinweise</h3>
       <p>Mit „Notenbild …“ ein Bild (z. B. die Hookline aus MuseScore) laden; es erscheint an der Stelle von <code>{bild:1}</code>. Zeilen in Klammern werden kursiv: <code>(gesprochen)</code>.</p>
       <h3>Moll und Transponieren</h3>
@@ -689,6 +711,246 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return de ? nm.replace('♯', '♯').replace('♭', '♭') : nm;
   }
 
+  // ---------- Griffbilder: Akkordtöne ----------
+  function quality(minor, suf) {
+    let s = (suf || '').replace(/♭/g, 'b').replace(/♯/g, '#').replace(/[()\s,.]/g, '');
+    let third = minor ? 3 : 4, fifth = 7, m;
+    const ext = new Set();
+    if ((m = /^(dim|°)/i.exec(s))) { third = 3; fifth = 6; s = s.slice(m[0].length); if (s[0] === '7') { ext.add(9); s = s.slice(1); } }
+    else if ((m = /^[øØ]/.exec(s))) { third = 3; fifth = 6; ext.add(10); s = s.slice(1); if (s[0] === '7') s = s.slice(1); }
+    else if ((m = /^(aug|\+)/i.exec(s))) { fifth = 8; s = s.slice(m[0].length); }
+    if ((m = /^(maj|ma|j|Δ|△)(\d*)/.exec(s))) {
+      ext.add(11); const n = +m[2] || 7;
+      if (n >= 9) ext.add(14); if (n >= 11) ext.add(17); if (n >= 13) ext.add(21);
+      s = s.slice(m[0].length);
+    } else if ((m = /^(\d+)/.exec(s))) {
+      const n = m[1]; s = s.slice(n.length);
+      if (n === '5') third = null;
+      else if (n === '6') { ext.add(9); if ((m = /^\/?9/.exec(s))) { ext.add(14); s = s.slice(m[0].length); } }
+      else if (n === '69') { ext.add(9); ext.add(14); }
+      else if (n === '7') { if (s[0] === '+') { ext.add(11); s = s.slice(1); } else if (!ext.has(9) && !ext.has(10)) ext.add(10); }
+      else if (n === '9') { ext.add(10); ext.add(14); }
+      else if (n === '11') { ext.add(10); ext.add(14); ext.add(17); }
+      else if (n === '13') { ext.add(10); ext.add(14); ext.add(21); }
+      else if (n === '2') ext.add(14);
+      else if (n === '4') third = 5;
+      else return null;
+    }
+    while (s) {
+      if ((m = /^sus(4|2)?/i.exec(s))) third = m[1] === '2' ? 2 : 5;
+      else if ((m = /^(add|\/)?(b|#|-|\+)?(\d+)/i.exec(s))) {
+        const a = (m[2] === 'b' || m[2] === '-') ? -1 : (m[2] === '#' || m[2] === '+') ? 1 : 0, n = +m[3];
+        if (n === 9 || n === 2) { if (a) ext.delete(14); ext.add(14 + a); }
+        else if (n === 11 || n === 4) { if (a) ext.delete(17); ext.add(17 + a); }
+        else if (n === 13 || n === 6) { if (a) ext.delete(21); ext.add(21 + a); }
+        else if (n === 5) { if (a) fifth = 7 + a; }
+        else if (n === 7) { ext.delete(10); ext.add(a > 0 ? 11 : 10); }
+        else return null;
+      }
+      else if ((m = /^alt/i.exec(s))) { ext.add(13); ext.add(15); fifth = 8; }
+      else if ((m = /^(omit|no)(3|5)/i.exec(s))) { if (m[2] === '3') third = null; else fifth = null; }
+      else if ((m = /^maj7?/i.exec(s))) { ext.delete(10); ext.add(11); }
+      else return null;
+      s = s.slice(m[0].length);
+    }
+    const iv = [0];
+    if (third != null) iv.push(third);
+    if (fifth != null) iv.push(fifth);
+    for (const e of ext) iv.push(e);
+    return { iv: [...new Set(iv)].sort((a, b) => a - b), third, fifth };
+  }
+  function chordTones(tok, song) {
+    const c = parseChord(tok, song.notation !== 'en'); if (!c) return null;
+    const q = quality(c.minor, c.suf); if (!q) return null;
+    const tr = song.transpose || 0, root = (c.pc + tr + 120) % 12;
+    const bass = c.bass ? (c.bass.pc + tr + 120) % 12 : null;
+    return { root, bass: bass === root ? null : bass, ...q };
+  }
+
+  // ---------- Gitarre ----------
+  const GOPEN = [40, 45, 50, 55, 59, 64]; // tiefe E … hohe e
+  const QN = { '0,4,7': 'maj', '0,3,7': 'm', '0,4,7,10': '7', '0,3,7,10': 'm7', '0,4,7,11': 'maj7', '0,5,7': 'sus4', '0,2,7': 'sus2', '0,5,7,10': '7sus4', '0,4,7,9': '6', '0,3,7,9': 'm6', '0,4,7,10,14': '9', '0,4,7,14': 'add9', '0,3,6': 'dim', '0,3,6,9': 'dim7', '0,3,6,10': 'm7b5', '0,4,8': 'aug', '0,7': '5', '0,3,7,10,14': 'm9', '0,4,7,10,13': '7b9', '0,4,7,10,15': '7#9', '0,3,7,11': 'mmaj7' };
+  // offene Standardgriffe, Bünde von der tiefen E- zur hohen e-Saite
+  const GD_SRC = 'C maj x32010,C 7 x32310,C maj7 x32000,C add9 x32033,C sus4 x33011,C sus2 x30033,C 6 x32210,C maj/E 032010,C maj/G 332010,' +
+    'D maj xx0232,D m xx0231,D 7 xx0212,D maj7 xx0222,D m7 xx0211,D sus4 xx0233,D sus2 xx0230,D 6 xx0202,D 7sus4 xx0213,D m6 xx0201,D dim xx0131,D m7b5 xx0111,D maj/F# 200232,D maj/A x00232,D maj/C x30232,' +
+    'E sus2 024400,E maj 022100,E m 022000,E 7 020100,E m7 022030,E maj7 021100,E sus4 022200,E 7sus4 020200,E 6 022120,E m6 022020,E 9 020102,E 5 022xxx,' +
+    'F maj 133211,F maj7 xx3210,F maj/A x03211,F maj/C x33211,' +
+    'G maj 320003,G 7 320001,G maj7 320002,G 6 320000,G sus4 330013,G add9 320203,G maj/B x20003,G maj/F 1x0003,' +
+    'A maj x02220,A m x02210,A 7 x02020,A m7 x02010,A maj7 x02120,A sus4 x02230,A sus2 x02200,A 7sus4 x02030,A 6 x02222,A m6 x02212,A add9 x02420,A 5 x022xx,A dim x0121x,A dim7 x01212,A m7b5 x0101x,' +
+    'A maj/E 002220,A m/E 002210,A m/G 3x2210,A m/C x32210,A maj/C# x42220,A maj/G 3x2220,H 7 x21202,H m7 x20202';
+  const PCN = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, B: 10, H: 11 };
+  const GDICT = {};
+  for (const e of GD_SRC.split(',')) {
+    const [r, qb, f] = e.split(' '), [q, b] = qb.split('/');
+    GDICT[PCN[r] + '|' + q + (b ? '/' + PCN[b] : '')] = [...f].map(ch => ch === 'x' ? -1 : +ch);
+  }
+  const X = null; // gedämpft in Schablonen
+  const TPL = {
+    E: { maj: [0, 2, 2, 1, 0, 0], m: [0, 2, 2, 0, 0, 0], '7': [0, 2, 0, 1, 0, 0], m7: [0, 2, 0, 0, 0, 0], maj7: [0, X, 1, 1, 0, X], sus4: [0, 2, 2, 2, 0, 0], '7sus4': [0, 2, 0, 2, 0, 0], '6': [0, 2, 2, 1, 2, 0], m6: [0, 2, 2, 0, 2, 0], '9': [0, 2, 0, 1, 0, 2], m7b5: [0, X, 0, 0, -1, X], aug: [0, 3, 2, 1, 1, 0], '5': [0, 2, 2, X, X, X], mmaj7: [0, 2, 1, 0, 0, 0] },
+    A: { maj: [X, 0, 2, 2, 2, 0], m: [X, 0, 2, 2, 1, 0], '7': [X, 0, 2, 0, 2, 0], m7: [X, 0, 2, 0, 1, 0], maj7: [X, 0, 2, 1, 2, 0], sus4: [X, 0, 2, 2, 3, 0], sus2: [X, 0, 2, 2, 0, 0], '7sus4': [X, 0, 2, 0, 3, 0], '6': [X, 0, 2, 2, 2, 2], m6: [X, 0, 2, 2, 1, 2], '9': [X, 0, -1, 0, 0, 0], m9: [X, 0, -2, 0, 0, 0], dim: [X, 0, 1, 2, 1, X], dim7: [X, 0, 1, 2, 1, 2], m7b5: [X, 0, 1, 0, 1, X], aug: [X, 0, 3, 2, 2, 1], '5': [X, 0, 2, 2, X, X], '7b9': [X, 0, 2, 3, 2, 3], '7#9': [X, 0, -1, 0, 1, X], mmaj7: [X, 0, 2, 1, 1, 0] }
+  };
+  function fromTpl(root, q) {
+    let best = null;
+    for (const [form, off] of [['E', 4], ['A', 9]]) {
+      const t = TPL[form][q]; if (!t) continue;
+      const vals = t.filter(v => v !== X);
+      let r = (root - off + 12) % 12;
+      if (r + Math.min(...vals) < 0) r += 12;
+      if (r + Math.max(...vals) > 15) continue;
+      if (!best || r < best.r) best = { r, f: t.map(v => v === X ? -1 : v + r) };
+    }
+    return best ? best.f : null;
+  }
+  function gScore(f, pcs, req, bass) {
+    let first = -1, last = -1, n = 0;
+    for (let s = 0; s < 6; s++) if (f[s] >= 0) { if (first < 0) first = s; last = s; n++; }
+    if (n < Math.min(4, pcs.size + 1)) return 1e9;
+    if ((GOPEN[first] + f[first]) % 12 !== bass) return 1e9;
+    const got = new Set(); let gaps = 0;
+    for (let s = first; s <= last; s++) { if (f[s] < 0) gaps++; else got.add((GOPEN[s] + f[s]) % 12); }
+    if (gaps > 1) return 1e9;
+    for (const r of req) if (!got.has(r)) return 1e9;
+    const fr = f.filter(x => x > 0);
+    let fingers = fr.length, barre = false, pos = 0;
+    if (fr.length) {
+      const fm = Math.min(...fr); pos = fm;
+      if (Math.max(...fr) - fm > 3) return 1e9;
+      const idx = []; for (let s = 0; s < 6; s++) if (f[s] === fm) idx.push(s);
+      if (idx.length >= 2) {
+        let ok = true; for (let s = idx[0]; s <= idx[idx.length - 1]; s++) if (f[s] < fm) { ok = false; break; }
+        if (ok) { barre = true; fingers = fr.length - idx.length + 1; }
+      }
+    }
+    if (fingers > 4) return 1e9;
+    const hiF = fr.length ? Math.max(...fr) : 0, span = fr.length ? hiF - pos : 0;
+    const openHigh = hiF >= 5 && f.some(x => x === 0) ? 2 : 0;
+    return pos - n * 1.2 + fingers * 0.35 + span * 0.4 + openHigh + gaps * 2.5 + (barre ? 0.8 : 0) + (last < 5 ? 0.4 : 0);
+  }
+  function gSearch(pcs, req, bass) {
+    let best = null, bs = 1e8; const f = new Array(6);
+    for (const p of [0, 2, 3, 4, 5, 6, 7, 8, 9]) {
+      const lo = Math.max(1, p), hi = p === 0 ? 4 : p + 3;
+      const opts = GOPEN.map(o => { const a = [-1]; if (p <= 4 && pcs.has(o % 12)) a.push(0); for (let x = lo; x <= hi; x++) if (pcs.has((o + x) % 12)) a.push(x); return a; });
+      const rec = s => {
+        if (s === 6) { const sc = gScore(f, pcs, req, bass); if (sc < bs) { bs = sc; best = f.slice(); } return; }
+        for (const v of opts[s]) { f[s] = v; rec(s + 1); }
+      };
+      rec(0);
+    }
+    return best;
+  }
+  const gCache = new Map();
+  function guitarShape(t) {
+    const ivs = t.iv.join(','), key = t.root + '|' + ivs + '|' + t.bass;
+    if (gCache.has(key)) return gCache.get(key);
+    const q = QN[ivs]; let r = null;
+    if (q) r = GDICT[t.root + '|' + q + (t.bass != null ? '/' + t.bass : '')] || null;
+    if (!r && q && t.bass == null) r = fromTpl(t.root, q);
+    if (!r) {
+      const pcs = new Set(t.iv.map(i => (t.root + i) % 12)), bass = t.bass != null ? t.bass : t.root;
+      pcs.add(bass);
+      const tries = [t.iv.filter(i => i !== 7)];
+      if (t.iv.some(i => i >= 17)) tries.push(tries[0].filter(i => i !== 14));
+      tries.push(t.iv.filter(i => i === 0 || i === t.third || i === 10 || i === 11 || i === 9 || (i === t.fifth && i !== 7)));
+      tries.push([0]);
+      for (const tr of tries) {
+        const req = new Set(tr.map(i => (t.root + i) % 12)); req.add(bass);
+        r = gSearch(pcs, req, bass); if (r) break;
+      }
+    }
+    gCache.set(key, r); return r;
+  }
+
+  // ---------- Keyboard ----------
+  function kbPcs(t, mode) {
+    const pri = [0];
+    if (t.third != null) pri.push(t.third);
+    if (t.fifth != null && t.fifth !== 7) pri.push(t.fifth);
+    const sev = t.iv.find(i => i === 10 || i === 11);
+    if (sev != null) pri.push(sev); else if (t.iv.includes(9)) pri.push(9);
+    for (const e of [14, 13, 15, 17, 18, 21, 20]) if (t.iv.includes(e)) pri.push(e - 12);
+    if (t.fifth === 7) pri.push(7);
+    const out = [];
+    for (const i of pri) { const pc = (t.root + i) % 12; if (!out.some(o => o.pc === pc)) out.push({ pc, i }); }
+    return mode === 'kg' ? out.slice(0, 4) : out.slice(0, 3);
+  }
+  function kbCands(tones, lo, hi) {
+    // enge Lagen (alle Umkehrungen) im Bereich lo..hi
+    const res = [], pcs = tones.map(t => t.pc);
+    for (const b of pcs) {
+      for (let base = lo; base <= hi; base++) {
+        if (base % 12 !== b) continue;
+        const notes = [base]; let ok = true;
+        for (const pc of pcs) { if (pc === b) continue; let n = base + ((pc - b + 12) % 12); notes.push(n); }
+        notes.sort((x, y) => x - y);
+        if (notes[notes.length - 1] > hi) ok = false;
+        if (ok) res.push(notes);
+      }
+    }
+    return res;
+  }
+  function vDist(a, b) {
+    if (a.length === b.length) { let d = 0; for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]); return d; }
+    let d = 0;
+    for (const x of a) d += Math.min(...b.map(y => Math.abs(x - y)));
+    for (const y of b) d += Math.min(...a.map(x => Math.abs(x - y)));
+    return d / 2;
+  }
+  function kbVoicings(names, tonesOf, seq, mode) {
+    // names: Akkorde in Reihenfolge, tonesOf[name]: Töne, seq: Akkordfolge im Lied
+    const tones = {}; for (const n of names) tones[n] = kbPcs(tonesOf[n], mode);
+    if (mode === 'kg') {
+      // Grundstellung: Grundton zwischen F3 und E4
+      const out = {}; let lo = 999, hi = 0;
+      for (const n of names) {
+        const t = tonesOf[n]; let r = 53 + ((t.root - 5 + 12) % 12);
+        const notes = tones[n].map(x => r + ((x.pc - t.root + 12) % 12)).sort((a, b) => a - b);
+        out[n] = notes; lo = Math.min(lo, notes[0]); hi = Math.max(hi, notes[notes.length - 1]);
+      }
+      const start = [48, 60].find(s => s <= lo && s + 23 >= hi) || 48;
+      return { v: out, start, oct: start + 23 >= hi ? 2 : 3 };
+    }
+    const W = {};
+    for (let i = 1; i < seq.length; i++) {
+      const a = seq[i - 1], b = seq[i]; if (a === b || !tones[a] || !tones[b]) continue;
+      const k = a < b ? a + '\u0000' + b : b + '\u0000' + a; W[k] = (W[k] || 0) + 1;
+    }
+    const pairs = Object.entries(W).map(([k, w]) => { const [a, b] = k.split('\u0000'); return { a, b, w }; });
+    const first = seq.find(n => tones[n]);
+    let best = null;
+    for (const start of [48, 60]) {
+      const lo = start, hi = start + 23, cand = {};
+      let ok = true;
+      for (const n of names) { cand[n] = kbCands(tones[n], lo, hi); if (!cand[n].length) ok = false; }
+      if (!ok) continue;
+      const own = (n, v) => {
+        const mid = (v[0] + v[v.length - 1]) / 2;
+        let c = Math.abs(mid - 64) * 0.06;
+        if (n === first && v[0] % 12 !== tonesOf[n].root) c += 1.5;
+        return c;
+      };
+      const pick = {};
+      const costOf = (n, v) => { let c = own(n, v); for (const p of pairs) { const o = p.a === n ? p.b : p.b === n ? p.a : null; if (o != null && pick[o]) c += p.w * vDist(v, pick[o]); } return c; };
+      for (const n of [first, ...names.filter(x => x !== first)]) {
+        if (!n) continue;
+        let bv = null, bc = 1e9; for (const v of cand[n]) { const c = costOf(n, v); if (c < bc) { bc = c; bv = v; } } pick[n] = bv;
+      }
+      for (let it = 0; it < 12; it++) {
+        let changed = false;
+        for (const n of names) {
+          let bv = pick[n], bc = costOf(n, pick[n]);
+          for (const v of cand[n]) { const c = costOf(n, v); if (c < bc - 1e-9) { bc = c; bv = v; } }
+          if (bv !== pick[n]) { pick[n] = bv; changed = true; }
+        }
+        if (!changed) break;
+      }
+      let tot = 0; for (const n of names) tot += own(n, pick[n]); for (const p of pairs) tot += p.w * vDist(pick[p.a], pick[p.b]);
+      if (!best || tot < best.tot - 1e-9) best = { tot, v: pick, start, oct: 2 };
+    }
+    return best;
+  }
+
+  const TS_RX = /^(\d{1,2})\/(\d{1,2})$/;
   // ---------- Parser ----------
   function splitBars(t) {
     const parts = t.split(/(\|\.|\|!|\|\||\|:|:\||\|)/);
@@ -728,8 +990,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       { const pi = t.indexOf('|'); if (pi > 0 && pi <= 40 && t.slice(pi + 1).includes('|') && !/:\s*$/.test(t.slice(0, pi))) { pick = t.slice(0, pi).trim(); bt = t.slice(pi); } }
       if (/^(\|\.|\|!|\|\||\|:|\|)/.test(bt)) {
         const bars = splitBars(bt);
-        if (bt.includes('[') || (pick && pick.includes('['))) rows.push({ type: 'bars', pick, bars: bars.map(b => ({ l: b.l, r: b.r, segs: parseSegs(b.c.trim()) })) });
-        else rows.push({ type: 'grid', pick, bars: bars.map(b => ({ l: b.l, r: b.r, toks: b.c.trim() ? b.c.trim().split(/\s+/) : [] })) });
+        const tsSplit = c => { const m = /^(\d{1,2})\/(\d{1,2})(?=\s|$)\s*/.exec(c); return m ? { ts: { n: +m[1], d: +m[2] }, c: c.slice(m[0].length) } : { ts: null, c }; };
+        if (bt.includes('[') || (pick && pick.includes('['))) rows.push({ type: 'bars', pick, bars: bars.map(b => { const q = tsSplit(b.c.trim()); return { l: b.l, r: b.r, ts: q.ts, segs: parseSegs(q.c) }; }) });
+        else rows.push({ type: 'grid', pick, bars: bars.map(b => { const q = tsSplit(b.c.trim()); return { l: b.l, r: b.r, ts: q.ts, toks: q.c ? q.c.split(/\s+/) : [] }; }) });
         continue;
       }
       if ((m = /^\[([^\]]+)\]:?$/.exec(t)) && (/\s/.test(m[1]) || SECTION_RX.test(m[1])) && !parseChord(m[1], true)) { rows.push({ type: 'head', text: m[1] }); continue; }
@@ -761,6 +1024,97 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     }
     function chordW(tok, pt, S, song) { return chordRun(tok, 0, 0, pt, S, song).w; }
 
+    // ---------- Griffbilder zeichnen ----------
+    const SKIP = ['-', '–', '—', '*', '%', '/', '…', '...'];
+    function chordName(tk, song) {
+      const p = chordParts(tk, song); if (p.literal != null) return null;
+      return p.L + (p.acc || '') + p.mn + p.suf + (p.bass ? '/' + p.bass.L + (p.bass.acc || '') : '');
+    }
+    function usedChords(song) {
+      const seq = [], first = {};
+      const add = tk => {
+        if (!tk || SKIP.includes(tk) || TS_RX.test(tk)) return;
+        const n = chordName(tk, song); if (!n) return;
+        seq.push(n); if (!(n in first)) first[n] = tk;
+      };
+      for (const r of parse(song.body)) {
+        if (r.type === 'chords') r.segs.forEach(s => add(s.chord));
+        else if (r.type === 'bars') { if (r.pick) parseSegs(r.pick).forEach(s => add(s.chord)); r.bars.forEach(b => b.segs.forEach(s => add(s.chord))); }
+        else if (r.type === 'grid') { if (r.pick) r.pick.split(/\s+/).forEach(add); r.bars.forEach(b => b.toks.forEach(add)); }
+      }
+      return { seq, first };
+    }
+    function label(tk, cx, y, S, song) {
+      const run = chordRun(tk, 0, y, 11.5, S, song);
+      const dx = cx - run.w / 2;
+      return run.it.map(o => ({ ...o, x: o.x + dx }));
+    }
+    function guitarCell(tk, f, x0, y0, S, song) {
+      const it = [], sg = 1.9, fw = 3.8, gx = x0 + 2.4, gy = y0 + 5.5;
+      const fr = f.filter(v => v > 0), mx = fr.length ? Math.max(...fr) : 0, mn = fr.length ? Math.min(...fr) : 0;
+      const base = mx <= 4 ? 1 : mn, nF = Math.max(4, mx - base + 1);
+      const ys = s => gy + (5 - s) * sg; // hohe e oben, tiefe E unten
+      const W = nF * fw;
+      it.push(...label(tk, gx + W / 2, y0 + 3.4, S, song));
+      for (let s = 0; s < 6; s++) it.push({ t: 'line', x1: gx, y1: ys(s), x2: gx + W, y2: ys(s), w: 0.16, col: [70, 70, 70] });
+      for (let k = 0; k <= nF; k++) it.push({ t: 'line', x1: gx + k * fw, y1: gy, x2: gx + k * fw, y2: gy + 5 * sg, w: k === 0 && base === 1 ? 0.75 : 0.18, col: k === 0 && base === 1 ? INK : [70, 70, 70] });
+      if (base > 1) it.push({ t: 'text', x: gx + fw / 2, y: gy + 5 * sg + 2.9, s: String(base), f: 'AS', st: 'normal', pt: 8, col: GREY, al: 'center' });
+      // Barré
+      if (fr.length) {
+        const idx = []; for (let s = 0; s < 6; s++) if (f[s] === mn) idx.push(s);
+        if (idx.length >= 2 && fr.length > 4) {
+          let ok = true; for (let s = idx[0]; s <= idx[idx.length - 1]; s++) if (f[s] < mn) ok = false;
+          if (ok) { const x = gx + (mn - base + 0.5) * fw; it.push({ t: 'line', x1: x, y1: ys(idx[0]), x2: x, y2: ys(idx[idx.length - 1]), w: 1.3, col: INK, cap: 'round' }); }
+        }
+      }
+      for (let s = 0; s < 6; s++) {
+        const y = ys(s), v = f[s];
+        if (v < 0) { const x = gx - 1.35, d = 0.48; it.push({ t: 'line', x1: x - d, y1: y - d, x2: x + d, y2: y + d, w: 0.2, col: INK }); it.push({ t: 'line', x1: x - d, y1: y + d, x2: x + d, y2: y - d, w: 0.2, col: INK }); }
+        else if (v === 0) it.push({ t: 'circ', x: gx - 1.35, y, r: 0.5, stroke: INK, lw: 0.2 });
+        else it.push({ t: 'circ', x: gx + (v - base + 0.5) * fw, y, r: 0.72, fill: INK });
+      }
+      return { it, w: 2.4 + W, h: 5.5 + 5 * sg + (base > 1 ? 3.6 : 1.2) };
+    }
+    const WHITE = [0, 2, 4, 5, 7, 9, 11];
+    function keyboardCell(tk, notes, start, oct, x0, y0, S, song) {
+      const it = [], kw = 1.75, kh = 9, bw = 1.05, bh = 5.6, ky = y0 + 5.4;
+      const whites = []; for (let n = start; n < start + 12 * oct; n++) if (WHITE.includes(n % 12)) whites.push(n);
+      const W = whites.length * kw;
+      it.push(...label(tk, x0 + W / 2, y0 + 3.4, S, song));
+      it.push({ t: 'rect', x: x0, y: ky, w: W, h: kh, stroke: [60, 60, 60], lw: 0.2 });
+      for (let j = 1; j < whites.length; j++) it.push({ t: 'line', x1: x0 + j * kw, y1: ky, x2: x0 + j * kw, y2: ky + kh, w: 0.16, col: [60, 60, 60] });
+      const blackX = n => { const j = whites.indexOf(n - 1); return j < 0 ? null : x0 + (j + 1) * kw; };
+      for (let n = start; n < start + 12 * oct; n++) if (!WHITE.includes(n % 12)) { const x = blackX(n); if (x != null) it.push({ t: 'rect', x: x - bw / 2, y: ky, w: bw, h: bh, fill: [30, 30, 30] }); }
+      for (const n of notes) {
+        if (WHITE.includes(n % 12)) { const j = whites.indexOf(n); if (j >= 0) it.push({ t: 'circ', x: x0 + (j + 0.5) * kw, y: ky + kh - 1.5, r: 0.62, fill: INK }); }
+        else { const x = blackX(n); if (x != null) it.push({ t: 'circ', x, y: ky + bh - 1.1, r: 0.42, fill: [255, 255, 255] }); }
+      }
+      return { it, w: W, h: 5.4 + kh + 1.2 };
+    }
+    function diagBlock(song, S, CW, ML) {
+      const mode = song.diag; if (!mode || song.view === 'text') return null;
+      const { seq, first } = usedChords(song);
+      const names = Object.keys(first).filter(n => chordTones(first[n], song));
+      if (!names.length) return null;
+      const tones = {}; for (const n of names) tones[n] = chordTones(first[n], song);
+      const cells = [];
+      if (mode === 'g') {
+        for (const n of names) { const f = guitarShape(tones[n]); if (f) cells.push(x => guitarCell(first[n], f, x.x, x.y, S, song)); }
+      } else {
+        const r = kbVoicings(names, tones, seq.filter(n => tones[n]), mode); if (!r) return null;
+        for (const n of names) cells.push(x => keyboardCell(first[n], r.v[n], r.start, r.oct, x.x, x.y, S, song));
+      }
+      if (!cells.length) return null;
+      const probe = cells[0]({ x: 0, y: 0 }), gap = mode === 'g' ? 4.2 : 4.6;
+      const cw = probe.w + gap, per = Math.max(1, Math.floor((CW + gap) / cw));
+      const it = []; let y = 0, rowH = 0;
+      cells.forEach((c, i) => {
+        if (i && i % per === 0) { y += rowH + 1.5; rowH = 0; }
+        const r = c({ x: ML + (i % per) * cw, y }); it.push(...r.it); rowH = Math.max(rowH, r.h);
+      });
+      return { it, h: y + rowH + 2.5 };
+    }
+
     // Akkorde über Silben, mit Umbruch (maxW) oder gestaucht (fit)
     function layoutSegs(segs, x0, maxW, pts, S, song, wrap) {
       const { lp, cp } = pts;
@@ -791,15 +1145,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const N = Math.max(1, +song.bars || 4), V = song.view || '';
       const pts0 = { lp, cp };
       const rows0 = parse(song.body), rows = [];
+      // Taktarten: Breite eines Takts im Verhältnis zur Grundtaktart
+      const tsOf = t => { const m = TS_RX.exec(String(t || '').trim()); return m ? { n: +m[1], d: +m[2] } : null; };
+      let ref = tsOf(song.time);
+      if (!ref) { const fr = rows0.find(r => r.type === 'grid' || r.type === 'bars'); if (fr && fr.bars[0] && fr.bars[0].ts) ref = fr.bars[0].ts; }
+      ref = ref || { n: 4, d: 4 };
+      { let cur = ref; for (const r of rows0) if (r.type === 'grid' || r.type === 'bars') for (const b of r.bars) { if (b.ts) cur = b.ts; b.f = (cur.n / cur.d) / (ref.n / ref.d); } }
+      const chunks = bars => { const out = []; let a = 0, u = 0; bars.forEach((b, i) => { if (i > a && u + b.f > N + 1e-6) { out.push([a, i]); a = i; u = 0; } u += b.f; }); out.push([a, bars.length]); return out; };
       for (let i = 0; i < rows0.length; i++) {
         const r = rows0[i];
         if (r.type === 'grid' && rows0[i + 1] && rows0[i + 1].type === 'glyr') {
           const g = rows0[i + 1]; let gb = g.bars, gp = null;
           { const pi = g.raw.indexOf('|'); if (pi > 0 && (r.pick || g.bars.length > r.bars.length)) { gp = g.raw.slice(0, pi).trim(); gb = splitBars(g.raw.slice(pi)).map(b => b.c.trim()); } }
-          for (let k = 0; k < Math.max(r.bars.length, 1); k += N) { rows.push({ type: 'grid', withLyr: V !== 'chords', pick: k ? null : r.pick, bars: r.bars.slice(k, k + N) }); rows.push({ type: 'glyr', pick: k ? null : gp, bars: gb.slice(k, k + N) }); }
+          for (const [k, e] of chunks(r.bars)) { rows.push({ type: 'grid', withLyr: V !== 'chords', pick: k ? null : r.pick, bars: r.bars.slice(k, e) }); rows.push({ type: 'glyr', pick: k ? null : gp, bars: gb.slice(k, e) }); }
           i++; continue;
         }
-        if ((r.type === 'grid' || r.type === 'bars') && r.bars.length > N) { for (let k = 0; k < r.bars.length; k += N) rows.push({ ...r, pick: k ? null : r.pick, bars: r.bars.slice(k, k + N) }); continue; }
+        if (r.type === 'grid' || r.type === 'bars') { const ch = chunks(r.bars); if (ch.length > 1) { for (const [k, e] of ch) rows.push({ ...r, pick: k ? null : r.pick, bars: r.bars.slice(k, e) }); continue; } }
         rows.push(r);
       }
       const imgs = song.images || {};
@@ -838,6 +1199,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       PW = PW ? Math.min(Math.max(PW, 7), 24) : 0;
       const BX = ML + PW;
       function barGeom() { return (CW - PW) / N; }
+      // am Zeilenanfang nur Wiederholungsbeginn zeigen, Schlusszeichen gehören zur Zeile davor
+      const lsep = (b, k) => (k === 0 && b.l && b.l !== '|:') ? '|' : (b.l || '|');
+      function barPos(bars) { const bw = barGeom(); let x = BX; return bars.map(b => { const w = bw * (b.f || 1); const o = { x0: x, w }; x += w; return o; }); }
+      const TSPT = cp * 0.7, TSH = TSPT * MM * 0.69;
+      function tsW(ts) { return ts ? Math.max(tw('AS', 'bold', TSPT, String(ts.n)), tw('AS', 'bold', TSPT, String(ts.d))) + 1.5 : 0; }
+      function tsDraw(it, ts, x, yb) {
+        // yb = Grundlinie der Akkordzeile; Bruch mittig auf Höhe der Akkordbuchstaben
+        const mid = yb - cp * MM * 0.34, w = tsW(ts) - 1.5;
+        it.push(text(x + w / 2, mid - 0.18, String(ts.n), 'AS', 'bold', TSPT, INK, 'center'));
+        it.push(text(x + w / 2, mid + TSH + 0.18, String(ts.d), 'AS', 'bold', TSPT, INK, 'center'));
+      }
       function pickAt(it, r, kind) {
         if (!r.pick) return;
         const xe = BX - 1.4;
@@ -897,22 +1269,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return;
         }
         if (r.type === 'grid') {
-          if (!showC) { lastGrid = { bars: r.bars, bw: barGeom() }; return; }
-          const wl = !!r.withLyr, bw = barGeom(r.bars.length, si), h = wl ? c * 1.22 : c * 1.95, it = [];
+          if (!showC) { lastGrid = { bars: r.bars, bw: barGeom(), G: barPos(r.bars) }; return; }
+          const wl = !!r.withLyr, bw = barGeom(r.bars.length, si), h = wl ? c * 1.22 : c * 1.95, it = [], G = barPos(r.bars);
           r.bars.forEach((b, k) => {
-            const x0 = BX + k * bw, n = Math.max(b.toks.length, 1);
-            const pad = b.l === '|:' ? 3.2 : 2.4, step = (bw - pad - 1) / n;
-            if (k === 0 || b.l) barSep(it, b.l || '|', x0, wl ? c * 0.35 : c * 0.3, wl ? h : h - c * 0.15);
+            const x0 = G[k].x0, wB = G[k].w, n = Math.max(b.toks.length, 1);
+            const pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + tsW(b.ts), step = (wB - pad - 1) / n;
+            if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3);
+            if (k === 0 || b.l) barSep(it, lsep(b, k), x0, wl ? c * 0.35 : c * 0.3, wl ? h : h - c * 0.15);
             b.toks.forEach((tk, j) => {
               const x = x0 + pad + j * step, y = wl ? c * 0.95 : c * 1.3;
               if (tk === '-' || tk === '–' || tk === '—') it.push(text(x, y, '–', 'AS', 'normal', cp, LIGHT));
               else if (tk === '*' || tk === '%' || tk === '/' || tk === '…' || tk === '...') it.push(text(x, y, tk, 'AS', 'bold', cp, INK));
               else it.push(...chordRun(tk, x, y, cp, S, song).it);
             });
-            barSep(it, b.r || '|', x0 + bw, wl ? c * 0.35 : c * 0.3, wl ? h : h - c * 0.15);
+            barSep(it, b.r || '|', x0 + wB, wl ? c * 0.35 : c * 0.3, wl ? h : h - c * 0.15);
           });
           pickAt(it, r, 'grid');
-          lastGrid = { bars: r.bars, bw };
+          lastGrid = { bars: r.bars, bw, G };
           blocks.push({ h: wl ? h : h + 0.3, it, sec: si, grid: true });
           return;
         }
@@ -920,28 +1293,30 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!showT) return;
           const g = lastGrid, bw = g ? g.bw : barGeom(r.bars.length, si), it = [], pt = lp;
           r.bars.forEach((txt, k) => {
-            const x0 = BX + k * bw, toks = g && g.bars[k] ? g.bars[k].toks : [];
-            const n = Math.max(toks.length, 1), pad = g && g.bars[k] && g.bars[k].l === '|:' ? 3.2 : 2.4, step = (bw - pad - 1) / n;
+            const gb = g && g.bars[k], gp = g && g.G && g.G[k];
+            const x0 = gp ? gp.x0 : BX + k * bw, wB = gp ? gp.w : bw, toks = gb ? gb.toks : [];
+            const n = Math.max(toks.length, 1), pad = (gb && gb.l === '|:' ? 3.2 : 2.4) + (gb && showC ? tsW(gb.ts) : 0), step = (wB - pad - 1) / n;
             let segs = txt.split('/'), st = step;
-            if (segs.length === 1 && song.spread !== 'l') { segs = txt.trim().split(/\s+/); st = (bw - pad - 1) / Math.max(segs.length, 1); }
+            if (segs.length === 1 && song.spread !== 'l') { segs = txt.trim().split(/\s+/); st = (wB - pad - 1) / Math.max(segs.length, 1); }
             let end = -1;
             segs.forEach((sg, j) => {
               const s = sg.trim(); if (!s) return;
               const x = Math.max(x0 + pad + (segs.length > 1 ? j : 0) * st, end + 1.2);
               it.push(text(x, l * 0.95, s, 'AS', 'normal', pt)); end = x + tw('AS', 'normal', pt, s);
             });
-            if (!showC && g && g.bars[k]) { const gb = g.bars[k]; if (k === 0 || gb.l) barSep(it, gb.l || '|', x0, l * 0.1, l * 1.05); barSep(it, gb.r || '|', x0 + bw, l * 0.1, l * 1.05); }
+            if (!showC && gb) { if (k === 0 || gb.l) barSep(it, lsep(gb, k), x0, l * 0.1, l * 1.05); barSep(it, gb.r || '|', x0 + wB, l * 0.1, l * 1.05); }
           });
           pickAt(it, r, 'glyr');
           blocks.push({ h: l * 1.5, it, sec: si, glyr: true });
           return;
         }
         if (r.type === 'bars') {
-          const bw = barGeom(r.bars.length, si), it = [], hh = CR + (showT ? TR : c * 0.45);
+          const bw = barGeom(r.bars.length, si), it = [], hh = CR + (showT ? TR : c * 0.45), G = barPos(r.bars);
           r.bars.forEach((b, k) => {
-            const x0 = BX + k * bw, pad = b.l === '|:' ? 3.2 : 2.4;
+            const x0 = G[k].x0, wB = G[k].w, pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + (showC ? tsW(b.ts) : 0);
+            if (b.ts && showC) tsDraw(it, b.ts, x0 + pad0 - 0.6, c * 0.95);
             const ln = layoutSegs(b.segs, 0, 9999, pts, S, song, false)[0] || { pieces: [], w: 0 };
-            const avail = bw - pad - 1, f = ln.w > avail ? avail / ln.w : 1;
+            const avail = wB - pad - 1, f = ln.w > avail ? avail / ln.w : 1;
             const sp = { lp: lp * f, cp: cp * Math.max(f, 0.85) };
             const ln2 = f < 1 ? (layoutSegs(b.segs, 0, 9999, sp, S, song, false)[0] || ln) : ln;
             if (f >= 1 && song.spread !== 'l' && ln2.pieces.length > 1) {
@@ -964,8 +1339,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               if (showT && p.text.trim()) it.push(text(x0 + pad + p.x, CR + l * 0.95, p.text, 'AS', 'normal', sp.lp));
             }
             const y1 = showC ? c * 0.35 : l * 0.1, y2 = showT ? hh - l * 0.5 : hh - c * 0.1;
-            if (k === 0 || b.l) barSep(it, b.l || '|', x0, y1, y2);
-            barSep(it, b.r || '|', x0 + bw, y1, y2);
+            if (k === 0 || b.l) barSep(it, lsep(b, k), x0, y1, y2);
+            barSep(it, b.r || '|', x0 + wB, y1, y2);
           });
           pickAt(it, r, 'bars');
           blocks.push({ h: hh, it, sec: si });
@@ -985,6 +1360,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // führende/doppelte Leerzeilen weg
       const B = kept.filter((b, i) => !(b.blank && (i === 0 || kept[i - 1].blank)));
 
+      const DG = diagBlock(song, S, CW, ML);
       function paginate(limitExtra) {
         const pages = [];
         let page = null, y = 0;
@@ -1000,10 +1376,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (song.artist) page.items.push(text(ML, ry + 6.3, song.artist, 'AS', 'normal', 14, GREY));
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
+            if (song.time && String(song.time).trim()) info.push(String(song.time).trim());
             if (song.tempo) info.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
             if (info.length) page.items.push(text(ML + CW, ry + 6.3, info.join('  ·  '), 'AS', 'normal', 14, GREY, 'right'));
             y = ry + ((song.artist || info.length) ? 11 : 5);
+            if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
         newPage(true);
@@ -1023,9 +1401,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (b.blank && y === MT) continue;
           for (const o of b.it) {
             const q = { ...o };
-            if (q.t === 'text' || q.t === 'dot') q.y += y;
-            else if (q.t === 'line') { q.y1 += y; q.y2 += y; }
-            else if (q.t === 'img') q.y += y;
+            if ('y' in q) q.y += y;
+            if ('y1' in q) { q.y1 += y; q.y2 += y; }
             page.items.push(q);
           }
           y += b.h;
@@ -1059,7 +1436,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           doc.setFont(o.f, o.st); doc.setFontSize(o.pt); doc.setTextColor(...o.col);
           doc.text(o.s, o.x, o.y, o.al ? { align: o.al } : undefined);
         } else if (o.t === 'line') {
-          doc.setDrawColor(...o.col); doc.setLineWidth(o.w); doc.line(o.x1, o.y1, o.x2, o.y2);
+          doc.setDrawColor(...o.col); doc.setLineWidth(o.w);
+          if (o.cap) doc.setLineCap('round');
+          doc.line(o.x1, o.y1, o.x2, o.y2);
+          if (o.cap) doc.setLineCap('butt');
+        } else if (o.t === 'circ' || o.t === 'rect') {
+          if (o.fill) doc.setFillColor(...o.fill);
+          if (o.stroke) { doc.setDrawColor(...o.stroke); doc.setLineWidth(o.lw || 0.2); }
+          const st = o.fill && o.stroke ? 'FD' : o.fill ? 'F' : 'S';
+          if (o.t === 'circ') doc.circle(o.x, o.y, o.r, st); else doc.rect(o.x, o.y, o.w, o.h, st);
         } else if (o.t === 'dot') {
           doc.setFillColor(40, 40, 40); doc.circle(o.x, o.y, o.r, 'F');
         } else if (o.t === 'img') {
@@ -1132,7 +1517,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return out.join('\n');
   }
 
-  const LS = { fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
+  const LS = { chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
   if (typeof module !== 'undefined' && module.exports) module.exports = LS; else root.LS = LS;
 })(typeof window !== 'undefined' ? window : this);
 </script>
@@ -1163,7 +1548,7 @@ const LIEBLINGSBAND = () => Object.assign(blank(), {
 });
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
-if (!Object.keys(state.songs).length) { const a = blank(); a.title = 'Mein erstes Lied'; state.songs[a.id] = a; state.cur = a.id; }
+if (!Object.keys(state.songs).length) { const a = blank(); a.title = 'Mein erstes Lied'; a.minor = 'm'; state.songs[a.id] = a; state.cur = a.id; }
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
@@ -1207,7 +1592,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fColon: 'colon', fSpread: 'spread', fView: 'view', fSub: 'sub', fHstyle: 'hstyle', fKurs: 'kurs', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fColon: 'colon', fSpread: 'spread', fView: 'view', fSub: 'sub', fHstyle: 'hstyle', fKurs: 'kurs', fDiag: 'diag', fTime: 'time', body: 'body' };
 function loadForm() {
   const s = song();
   $('kbar').classList.toggle('on', isCourse(s.id));
@@ -1333,6 +1718,13 @@ function renderPreview() {
         el = document.createElementNS(NS, 'line');
         el.setAttribute('x1', o.x1); el.setAttribute('y1', o.y1); el.setAttribute('x2', o.x2); el.setAttribute('y2', o.y2);
         el.setAttribute('stroke', `rgb(${o.col.join(',')})`); el.setAttribute('stroke-width', o.w);
+        if (o.cap) el.setAttribute('stroke-linecap', 'round');
+      } else if (o.t === 'circ' || o.t === 'rect') {
+        el = document.createElementNS(NS, o.t === 'circ' ? 'circle' : 'rect');
+        if (o.t === 'circ') { el.setAttribute('cx', o.x); el.setAttribute('cy', o.y); el.setAttribute('r', o.r); }
+        else { el.setAttribute('x', o.x); el.setAttribute('y', o.y); el.setAttribute('width', o.w); el.setAttribute('height', o.h); }
+        el.setAttribute('fill', o.fill ? `rgb(${o.fill.join(',')})` : 'none');
+        if (o.stroke) { el.setAttribute('stroke', `rgb(${o.stroke.join(',')})`); el.setAttribute('stroke-width', o.lw || 0.2); }
       } else if (o.t === 'dot') {
         el = document.createElementNS(NS, 'circle'); el.setAttribute('cx', o.x); el.setAttribute('cy', o.y); el.setAttribute('r', o.r); el.setAttribute('fill', '#282828');
       } else if (o.t === 'img') {
@@ -1414,7 +1806,7 @@ function fromChordPro(txt, fname) {
   }
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
-$('bNew').onclick = () => { settle(); const s = blank(); s.title = 'Neues Lied'; record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('bNew').onclick = () => { settle(); const s = blank(); s.title = 'Neues Lied'; if (document.body.classList.contains('easy')) s.minor = 'm'; record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
 let delArm = 0;
 $('mDel').onclick = () => {
@@ -1429,6 +1821,17 @@ document.addEventListener('click', ev => { if (!$('menu').contains(ev.target) &&
 const wide = () => matchMedia('(min-width:901px)').matches;
 function setListHidden(hide) { document.querySelector('main').classList.toggle('nolist', hide); $('bList').classList.toggle('on', !hide && wide()); try { localStorage.setItem('liedblatt.nolist', hide ? '1' : ''); } catch (e) { } }
 { let h0 = false; try { h0 = localStorage.getItem('liedblatt.nolist') === '1'; } catch (e) { } setListHidden(h0); }
+// Easy / Plus: ändert nur die Eingabemaske, nie das Lied
+const MODE_KEY = KEY + '.mode', DEFAULT_MODE = 'easy';
+function setMode(m) {
+  const easy = m === 'easy';
+  document.body.classList.toggle('easy', easy);
+  $('mdEasy').classList.toggle('on', easy); $('mdPlus').classList.toggle('on', !easy);
+  $('mdEasy').setAttribute('aria-pressed', easy); $('mdPlus').setAttribute('aria-pressed', !easy);
+  try { localStorage.setItem(MODE_KEY, easy ? 'easy' : 'plus'); } catch (e) { }
+}
+{ let m0 = DEFAULT_MODE; try { m0 = localStorage.getItem(MODE_KEY) || DEFAULT_MODE; } catch (e) { } setMode(m0); }
+$('mdEasy').onclick = () => setMode('easy'); $('mdPlus').onclick = () => setMode('plus');
 $('bList').onclick = () => { if (wide()) { setListHidden(!document.querySelector('main').classList.contains('nolist')); schedule(50); } else $('list').classList.toggle('on'); };
 function showTab(t) { $('ed').classList.toggle('on', t === 'ed'); $('pv').classList.toggle('on', t === 'pv'); $('tEd').classList.toggle('on', t === 'ed'); $('tPv').classList.toggle('on', t === 'pv'); }
 $('tEd').onclick = () => showTab('ed'); $('tPv').onclick = () => { showTab('pv'); schedule(0); };
