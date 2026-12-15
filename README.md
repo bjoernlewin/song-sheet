@@ -1,15 +1,19 @@
 # song-sheet
 
-Liedblatt – ein Werkzeug für Akkord- und Textblätter im Browser: Akkorde über dem Text, Taktraster mit Zählzeiten, Auftakte, Transponieren, Notenbilder und PDF-Export auf A4.
+Liedblatt – ein kostenloses Werkzeug für Akkord- und Textblätter im Browser: Akkorde über dem Text, Taktraster mit Zählzeiten und Taktarten, Griffbilder für Gitarre und Keyboard, Transponieren, Bilder und PDF-Export auf A4. Mit Easy- und Plus-Modus, auf Deutsch und Englisch.
 
-Die ganze Anwendung steckt in einer einzigen Datei (`index.html`). Sie läuft offline, braucht kein Konto und sendet keine Daten: Lieder werden nur im Browser der jeweiligen Person gespeichert (Sicherung über „Mehr …“).
+Von Björn Lewin ([SpielbarEasyScores](https://www.etsy.com/shop/SpielbarEasyScores)) – „Musik mit Menschen – für Menschen“. Entwickelt mit Claude (KI von Anthropic).
 
-Aufruf: https://bjoernlewin.github.io/song-sheet/
+Die Anwendung steckt jeweils in einer einzigen Datei (`index.html`). Sie braucht kein Konto und sendet keine Daten: Lieder werden nur im Browser der jeweiligen Person gespeichert (Sicherung über „Mehr …“). Als Web-App lässt sie sich installieren (iPhone/iPad: Teilen → „Zum Home-Bildschirm“; Windows: in Chrome oder Edge „App installieren“) und startet dann auch ohne Internet.
 
-Für Lernplattformen liegt außerdem `imsmanifest.xml` bei (SCORM 1.2).
+## Adressen
+
+Öffentliche Fassung: https://bjoernlewin.github.io/song-sheet/
+
+Fassung für den Bandkurs (mit Kurs-Liederliste, SCORM 1.2 für Lernplattformen): https://bjoernlewin.github.io/song-sheet/kurs/
 
 ## Kurs-Liederliste
 
-`kursliste.json` enthält die Lieder, die alle oben in der Liste unter „Kurs-Liederliste“ sehen. Erstellen: im eigenen Liedblatt bei den gewünschten Liedern „Für Kursliste: vormerken“ wählen, dann „Mehr … → Kursliste-Datei speichern“. Die Datei hier hochladen und die alte ersetzen („Add file → Upload files“).
+`kurs/kursliste.json` enthält die Lieder, die im Bandkurs alle oben in der Liste unter „Kurs-Liederliste“ sehen. Erstellen: im eigenen Liedblatt bei den gewünschten Liedern „Für Kursliste: vormerken“ wählen, dann „Mehr … → Kursliste-Datei speichern“. Die Datei im Ordner `kurs` hochladen und die alte ersetzen („Add file → Upload files“).
 
 Bitte nur eigene Lieder, gemeinfreie Lieder oder reine Akkordblätter hochladen – das Repository ist öffentlich.

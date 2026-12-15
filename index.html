@@ -16,20 +16,30 @@ button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,i
 button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2c3d4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liedblatt">
 </head>
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header h1{font:30px/1 "LS_al-m",serif;margin:0 10px 0 0;color:var(--acc)}
 header .sp{flex:1}
+header .shop{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;margin:4px 8px 0 -4px;align-self:center}header .shop:hover{color:var(--acc)}
+#credit{font-size:12.5px;color:var(--mut);text-align:center;margin:18px 0 4px;line-height:1.6}#credit a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}#credit a:hover{color:var(--acc)}
+#credit .m{font-style:italic}
 .seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 .seg button.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
-body.easy .plus{display:none!important}
+body.easy .plus{display:none!important}.kurs{display:none!important}
 body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!important}.easyonly{display:none}body.easy .easyonly{display:block}
 #status{font-size:13px;color:var(--mut)}
 </style>
 <header>
-  <h1>Liedblatt</h1>
+  <h1>Liedblatt</h1><a class="shop" href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener" title="Etsy-Shop von Björn Lewin">SpielbarEasyScores</a>
   <button id="bList" aria-label="Liederliste ein- oder ausblenden" title="Liederliste ein- oder ausblenden">☰ Lieder</button>
   <button id="bNew">Neu</button>
   <span class="seg" role="group" aria-label="Ansicht der Eingabemaske"><button id="mdEasy" title="Einfache Maske: Text mit Akkorden und Takten">Easy</button><button id="mdPlus" title="Volle Maske: Raster, Taktarten, Designs">Plus</button></span>
@@ -50,7 +60,7 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
   <button id="mCopy">ChordPro-Text kopieren</button>
   <button id="mDup">Lied duplizieren</button>
   <button id="mBackup">Sicherung speichern (alle Lieder)</button>
-  <button id="mKurs" class="plus">Kursliste-Datei speichern</button>
+  <button id="mKurs" class="plus kurs">Kursliste-Datei speichern</button>
   <label>Sicherung oder ChordPro laden …<input id="mImport" type="file" accept=".json,.txt,.cho,.chordpro,.pro,.crd" hidden multiple></label>
   <button id="mHelp">Kurzschrift-Hilfe</button>
   <button id="mLang">English</button>
@@ -131,7 +141,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <label class="plus">Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
       <label class="plus">Abschnittstitel<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
       <label class="plus">Doppelpunkt<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
-      <label class="plus">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+      <label class="plus kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
       <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
       <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option></select></label>
@@ -187,7 +197,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <h3>Zwei Fassungen aus einem Lied</h3>
       <p>Bei „Ausgabe“ wählst Du „Akkorde“ (Chordsheet für die Gitarre) oder „Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
       </div>
-      <div class="plus">
+      <div class="plus kurs">
       <h3>Kurs-Liederliste</h3>
       <p>Lieder, die bei „Für Kursliste“ vorgemerkt sind, speicherst Du über „Mehr … → Kursliste-Datei speichern“ als <code>kursliste.json</code>. Liegt diese Datei neben dem Werkzeug im Netz (z. B. auf GitHub), sehen alle oben in der Liste die „Kurs-Liederliste“ und können Lieder ansehen, transponieren, drucken oder in die eigenen Lieder übernehmen.</p>
       </div>
@@ -227,7 +237,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <h3>Two versions from one song</h3>
       <p>Under “Output” choose “Chords” (chord sheet for guitar) or “Lyrics” (for the singers) – from the same song, without rewriting anything.</p>
       </div>
-      <div class="plus">
+      <div class="plus kurs">
       <h3>Course song list</h3>
       <p>Songs marked under “For course list” are saved via “More … → Save course list file” as <code>kursliste.json</code>. If this file sits next to the tool online (e.g. on GitHub), everyone sees the “Course song list” at the top of the list and can view, transpose, print or copy songs into their own songs.</p>
       </div>
@@ -253,9 +263,10 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
 #pages{display:flex;flex-direction:column;align-items:center;gap:16px}
 #pages svg{width:100%;max-width:820px;height:auto;background:#fff;box-shadow:0 2px 14px #0003;border-radius:2px;font-kerning:none}
 #note{font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0}
-@media(max-width:600px){header{padding:8px 10px;gap:6px}header h1{font-size:24px}#status{display:none}#tabs{position:static}header button{padding:0 10px}}
+@media(max-width:600px){header .shop{display:none}header{padding:8px 10px;gap:6px}header h1{font-size:24px}#status{display:none}#tabs{position:static}header button{padding:0 10px}}
 </style>
-  <section id="pv"><div id="pages"></div><p id="note"></p></section>
+  <section id="pv"><div id="pages"></div><p id="note"></p>
+    <footer id="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">developed with Claude (AI by Anthropic)</span></footer></section>
 </main>
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
@@ -1656,8 +1667,9 @@ const FACE = { 'AS|normal': 'as-r', 'AS|bold': 'as-b', 'AS|italic': 'as-i', 'AL|
 const M = new JS({ unit: 'mm' }); LS.registerFonts(M, F);
 const E = LS.makeEngine(M);
 
-const KEY = 'liedblatt.schule.v1';
+const KEY = 'liedblatt.public.v1';
 const EN_DICT = {
+  'Etsy-Shop von Björn Lewin': "Björn Lewin's Etsy shop",
   'Liedblatt': 'Song Sheet', '☰ Lieder': '☰ Songs', 'Neu': 'New', 'Liederliste ein- oder ausblenden': 'Show or hide song list',
   'Ansicht der Eingabemaske': 'Editor view', 'Einfache Maske: Text mit Akkorden und Takten': 'Simple editor: lyrics with chords and bars',
   'Volle Maske: Raster, Taktarten, Designs': 'Full editor: grids, time signatures, designs', 'Im eigenen Fenster öffnen ↗': 'Open in its own window ↗', 'Mehr …': 'More …',
@@ -1946,7 +1958,7 @@ $('mKurs').onclick = () => {
   toast(T(list.length === 1 ? '{n} Lied in kursliste.json gespeichert.' : '{n} Lieder in kursliste.json gespeichert.', { n: list.length }));
 };
 // Kurs-Liederliste vom Server laden (nur auf einer echten Webadresse, z. B. GitHub Pages)
-if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {
+if (false) {
   fetch('kursliste.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !Array.isArray(d.songs)) return;
     for (const s of d.songs) { if (!s || typeof s !== 'object') continue; const id = 'k-' + String(s.id || uid()); COURSE[id] = { ...blank(), ...s, id, kurs: '' }; }
@@ -2105,9 +2117,8 @@ renderList(); loadForm(); updUndo();
 }
 </script>
 <script>
-/* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */
-(function(){try{var w=window,api=null,n=0;while(w&&!api&&n<10){if(w.API)api=w.API;else if(w.opener&&w.opener.API)api=w.opener.API;w=(w.parent&&w.parent!==w)?w.parent:null;n++;}
-if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSCommit('');window.addEventListener('pagehide',function(){try{api.LMSFinish('');}catch(e){}});}}catch(e){}})();
+/* Web-App: offline verfügbar */
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { scope: '' }).catch(function () { });
 </script>
 </body>
 </html>
