@@ -45,6 +45,7 @@ header .sp{flex:1}
   <button id="mCopy">ChordPro-Text kopieren</button>
   <button id="mDup">Lied duplizieren</button>
   <button id="mBackup">Sicherung speichern (alle Lieder)</button>
+  <button id="mKurs">Kursliste-Datei speichern</button>
   <label>Sicherung oder ChordPro laden …<input id="mImport" type="file" accept=".json,.txt,.cho,.chordpro,.pro,.crd" hidden multiple></label>
   <button id="mHelp">Kurzschrift-Hilfe</button>
   <button id="mDel" style="color:var(--acc2)">Lied löschen</button>
@@ -56,6 +57,8 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.05fr);gap
 #songs{list-style:none;margin:0;padding:0}
 #songs li{padding:8px 10px;border-radius:8px;cursor:pointer;line-height:1.25}
 #songs li small{display:block;color:var(--mut);font-size:13px}
+#songs li.grp{cursor:default;padding:12px 10px 4px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}#songs li.grp:hover{background:none}
+#kbar{display:none;margin-bottom:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--acc);border-radius:10px;font-size:14px;align-items:center;gap:10px;flex-wrap:wrap}#kbar.on{display:flex}#kbar span{flex:1;min-width:200px}
 #songs li.on{background:var(--acc);color:light-dark(#fff,#111)}#songs li.on small{color:inherit;opacity:.8}
 #songs li:hover:not(.on){background:var(--bg)}
 #tabs{display:none}
@@ -98,6 +101,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
 #imgs button{min-height:28px;padding:0 8px;font-size:13px;margin-top:3px}
 </style>
   <section id="ed" class="on">
+    <div id="kbar"><span>Lied aus der Kurs-Liederliste. Du kannst es ansehen, transponieren und als PDF speichern; Änderungen werden hier nicht gespeichert.</span><button id="kCopy" class="pri">In meine Lieder übernehmen</button></div>
     <div id="conv">
       <h3>Akkordblatt aus Word umwandeln</h3>
       <p>Den Text aus Word hier einfügen, mit den Akkorden in der Zeile über dem Text. Taktzeilen wie <code>h - - - |G - - - |</code> werden zu Rastern. Wenn die Akkorde verrutschen, die Tab-Breite ändern und unten prüfen.</p>
@@ -120,6 +124,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
       <label>Stil der Teile<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
       <label>Teile-Überschriften<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
+      <label>Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
       <label>Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="chords">nur Akkorde</option><option value="text">nur Text</option></select></label>
       <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
@@ -163,6 +168,8 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Eine Zeile mit <code>&gt;</code> direkt unter dem Raster. Takte trennt <code>|</code>, Zählzeiten im Takt trennt <code>/</code>: <code>&gt; Dis- / arm / you / with a | smile</code></p>
       <h3>Zwei Fassungen aus einem Lied</h3>
       <p>Bei „Ausgabe“ wählst Du „nur Akkorde“ (Chordsheet für die Gitarre) oder „nur Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
+      <h3>Kurs-Liederliste</h3>
+      <p>Lieder, die bei „Für Kursliste“ vorgemerkt sind, speicherst Du über „Mehr … → Kursliste-Datei speichern“ als <code>kursliste.json</code>. Liegt diese Datei neben dem Werkzeug im Netz (z. B. auf GitHub), sehen alle oben in der Liste die „Kurs-Liederliste“ und können Lieder ansehen, transponieren, drucken oder in die eigenen Lieder übernehmen.</p>
       <h3>Takte mit Text und Akkorden</h3>
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
       <h3>Notenbild und Hinweise</h3>
@@ -1156,9 +1163,11 @@ const LIEBLINGSBAND = () => Object.assign(blank(), {
 });
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
-if (!Object.keys(state.songs).length) { const a = SAMPLE(); state.songs[a.id] = a; state.cur = a.id; }
+if (!Object.keys(state.songs).length) { const a = blank(); a.title = 'Mein erstes Lied'; state.songs[a.id] = a; state.cur = a.id; }
+const COURSE = {};
+const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
-const song = () => state.songs[state.cur];
+const song = () => (isCourse(state.cur) ? COURSE[state.cur] : state.songs[state.cur]) || state.songs[Object.keys(state.songs)[0]];
 function saveLocal() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { toast('Speicher im Browser ist voll – Notenbilder verkleinern oder eine Sicherung speichern.'); }
@@ -1172,6 +1181,18 @@ function renderList() {
   const arr = Object.values(state.songs).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q))
     .sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
   const ul = $('songs'); ul.textContent = '';
+  const kurs = Object.values(COURSE).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q)).sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
+  const grp = t => { const g = document.createElement('li'); g.className = 'grp'; g.textContent = t; ul.append(g); };
+  if (kurs.length) {
+    grp('Kurs-Liederliste');
+    for (const s of kurs) {
+      const li = document.createElement('li'); li.tabIndex = 0; li.className = s.id === state.cur ? 'on' : '';
+      li.append(s.title || 'Ohne Titel'); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
+      li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; settle(); state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
+      ul.append(li);
+    }
+    grp('Meine Lieder');
+  }
   for (const s of arr) {
     const li = document.createElement('li'); li.tabIndex = 0;
     li.className = s.id === state.cur ? 'on' : '';
@@ -1186,9 +1207,10 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fColon: 'colon', fSpread: 'spread', fView: 'view', fSub: 'sub', fHstyle: 'hstyle', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fColon: 'colon', fSpread: 'spread', fView: 'view', fSub: 'sub', fHstyle: 'hstyle', fKurs: 'kurs', body: 'body' };
 function loadForm() {
   const s = song();
+  $('kbar').classList.toggle('on', isCourse(s.id));
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = s[k] ?? (k === 'bars' ? 4 : k === 'hstyle' ? 'bold' : '');
   renderImgs(); renderTrans(); schedule(0);
 }
@@ -1202,6 +1224,7 @@ function settle() { if (burstId) { base[burstId] = clone(state.songs[burstId]); 
 function record(id, prev) { undoS.push({ id, prev }); if (undoS.length > 150) undoS.shift(); redoS = []; updUndo(); }
 function touch() {
   const s = song();
+  if (isCourse(s.id)) { schedule(250); return; }
   if (burstId !== s.id) { settle(); if (base[s.id] !== undefined) record(s.id, clone(base[s.id])); burstId = s.id; }
   clearTimeout(burstT); burstT = setTimeout(settle, 800);
   s.updated = Date.now(); saveLocal(); schedule(250); pushRemote(s);
@@ -1345,6 +1368,30 @@ $('bPdf').onclick = () => {
 };
 $('bCho').onclick = () => saveFile(safeName(song().title) + '.txt', LS.toChordPro(song()), 'text/plain');
 $('mCopy').onclick = async () => { $('menu').classList.remove('on'); try { await navigator.clipboard.writeText(LS.toChordPro(song())); toast('ChordPro-Text kopiert.'); } catch (e) { toast('Kopieren wurde vom Browser abgelehnt.'); } };
+$('kCopy').onclick = () => {
+  const c = song(); if (!isCourse(c.id)) return;
+  settle(); const s = JSON.parse(JSON.stringify(c)); s.id = uid(); s.kurs = ''; s.updated = Date.now();
+  record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s);
+  for (const k of Object.keys(s.images || {})) pushImage(s, k);
+  toast('„' + (s.title || 'Ohne Titel') + '“ ist jetzt in Deinen Liedern.');
+};
+$('mKurs').onclick = () => {
+  $('menu').classList.remove('on');
+  const list = Object.values(state.songs).filter(s => s.kurs === '1');
+  if (!list.length) { toast('Noch kein Lied vorgemerkt – bei „Für Kursliste“ auf „vormerken“ stellen.'); return; }
+  const out = list.map(s => { const o = JSON.parse(JSON.stringify(s)); delete o.kurs; o.transpose = 0; return o; });
+  saveFile('kursliste.json', JSON.stringify({ liedblatt: 1, kursliste: true, songs: out }, null, 1), 'application/json');
+  toast(list.length + (list.length === 1 ? ' Lied' : ' Lieder') + ' in kursliste.json gespeichert.');
+};
+// Kurs-Liederliste vom Server laden (nur auf einer echten Webadresse, z. B. GitHub Pages)
+if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {
+  fetch('kursliste.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !Array.isArray(d.songs)) return;
+    for (const s of d.songs) { if (!s || typeof s !== 'object') continue; const id = 'k-' + String(s.id || uid()); COURSE[id] = { ...blank(), ...s, id, kurs: '' }; }
+    if (isCourse(state.cur) && !COURSE[state.cur]) state.cur = Object.keys(state.songs)[0];
+    renderList(); loadForm();
+  }).catch(() => { });
+}
 $('mBackup').onclick = () => { $('menu').classList.remove('on'); saveFile('Liedblatt Sicherung ' + new Date().toLocaleDateString('de-DE').replace(/\./g, '-') + '.json', JSON.stringify({ liedblatt: 1, songs: state.songs }), 'application/json'); };
 $('mImport').onchange = async ev => {
   $('menu').classList.remove('on'); let n = 0;
