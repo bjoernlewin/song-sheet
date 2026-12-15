@@ -129,8 +129,9 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <label class="plus">Stil der Teile<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
       <label class="plus">Teile-Überschriften<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
       <label class="plus">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
-      <label>Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
-      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="chords">nur Akkorde</option><option value="text">nur Text</option></select></label>
+      <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
+      <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
+      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="chords">nur Akkorde</option><option value="cdiag">nur Akkorde mit Griffbildern</option><option value="text">nur Text</option></select></label>
       <label class="plus">Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
       <label class="plus">Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
@@ -190,6 +191,8 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
       <h3>Griffbilder</h3>
       <p>Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
+      <p>Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Teil (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
+      <p class="plus">Unter „Ausgabe“ gibt es außerdem „nur Akkorde mit Griffbildern“: die Akkordstruktur ohne Text, mit den Griffbildern im Lied (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
       <p>Die Grundtaktart oben bei „Taktart“ eintragen, z. B. <code>4/4</code>, <code>3/4</code> oder <code>6/8</code>. Ein Taktwechsel steht vorn im Takt: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> Der Takt wird so viel kürzer oder länger gezeichnet, wie er dauert, damit die Zählzeiten im Raster untereinander bleiben; am Taktanfang steht die neue Taktart.</p>
@@ -1049,13 +1052,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const dx = cx - run.w / 2;
       return run.it.map(o => ({ ...o, x: o.x + dx }));
     }
-    function guitarCell(tk, f, x0, y0, S, song) {
-      const it = [], sg = 1.9, fw = 3.8, gx = x0 + 2.4, gy = y0 + 5.5;
+    function guitarCell(tk, f, x0, y0, S, song, lab = true) {
+      const it = [], sg = 1.9, fw = 3.8, gx = x0 + 2.4, top = lab ? 5.5 : 0.8, gy = y0 + top;
       const fr = f.filter(v => v > 0), mx = fr.length ? Math.max(...fr) : 0, mn = fr.length ? Math.min(...fr) : 0;
       const base = mx <= 4 ? 1 : mn, nF = Math.max(4, mx - base + 1);
       const ys = s => gy + (5 - s) * sg; // hohe e oben, tiefe E unten
       const W = nF * fw;
-      it.push(...label(tk, gx + W / 2, y0 + 3.4, S, song));
+      if (lab) it.push(...label(tk, gx + W / 2, y0 + 3.4, S, song));
       for (let s = 0; s < 6; s++) it.push({ t: 'line', x1: gx, y1: ys(s), x2: gx + W, y2: ys(s), w: 0.16, col: [70, 70, 70] });
       for (let k = 0; k <= nF; k++) it.push({ t: 'line', x1: gx + k * fw, y1: gy, x2: gx + k * fw, y2: gy + 5 * sg, w: k === 0 && base === 1 ? 0.75 : 0.18, col: k === 0 && base === 1 ? INK : [70, 70, 70] });
       if (base > 1) it.push({ t: 'text', x: gx + fw / 2, y: gy + 5 * sg + 2.9, s: String(base), f: 'AS', st: 'normal', pt: 8, col: GREY, al: 'center' });
@@ -1073,37 +1076,66 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         else if (v === 0) it.push({ t: 'circ', x: gx - 1.35, y, r: 0.5, stroke: INK, lw: 0.2 });
         else it.push({ t: 'circ', x: gx + (v - base + 0.5) * fw, y, r: 0.72, fill: INK });
       }
-      return { it, w: 2.4 + W, h: 5.5 + 5 * sg + (base > 1 ? 3.6 : 1.2) };
+      return { it, w: 2.4 + W, h: top + 5 * sg + (base > 1 ? 3.6 : 1.2) };
     }
     const WHITE = [0, 2, 4, 5, 7, 9, 11];
-    function keyboardCell(tk, notes, start, oct, x0, y0, S, song) {
-      const it = [], kw = 1.75, kh = 9, bw = 1.05, bh = 5.6, ky = y0 + 5.4;
-      const whites = []; for (let n = start; n < start + 12 * oct; n++) if (WHITE.includes(n % 12)) whites.push(n);
+    function keyboardCell(tk, notes, start, nW, x0, y0, S, song, lab = true) {
+      const it = [], kw = 1.75, kh = 9, bw = 1.05, bh = 5.6, top = lab ? 5.4 : 0.8, ky = y0 + top;
+      const whites = []; for (let n = start; whites.length < nW; n++) if (WHITE.includes(n % 12)) whites.push(n);
+      const end = whites[whites.length - 1];
       const W = whites.length * kw;
-      it.push(...label(tk, x0 + W / 2, y0 + 3.4, S, song));
+      if (lab) it.push(...label(tk, x0 + W / 2, y0 + 3.4, S, song));
       it.push({ t: 'rect', x: x0, y: ky, w: W, h: kh, stroke: [60, 60, 60], lw: 0.2 });
       for (let j = 1; j < whites.length; j++) it.push({ t: 'line', x1: x0 + j * kw, y1: ky, x2: x0 + j * kw, y2: ky + kh, w: 0.16, col: [60, 60, 60] });
       const blackX = n => { const j = whites.indexOf(n - 1); return j < 0 ? null : x0 + (j + 1) * kw; };
-      for (let n = start; n < start + 12 * oct; n++) if (!WHITE.includes(n % 12)) { const x = blackX(n); if (x != null) it.push({ t: 'rect', x: x - bw / 2, y: ky, w: bw, h: bh, fill: [30, 30, 30] }); }
+      for (let n = start; n < end; n++) if (!WHITE.includes(n % 12)) { const x = blackX(n); if (x != null) it.push({ t: 'rect', x: x - bw / 2, y: ky, w: bw, h: bh, fill: [30, 30, 30] }); }
       for (const n of notes) {
         if (WHITE.includes(n % 12)) { const j = whites.indexOf(n); if (j >= 0) it.push({ t: 'circ', x: x0 + (j + 0.5) * kw, y: ky + kh - 1.5, r: 0.62, fill: INK }); }
         else { const x = blackX(n); if (x != null) it.push({ t: 'circ', x, y: ky + bh - 1.1, r: 0.42, fill: [255, 255, 255] }); }
       }
-      return { it, w: W, h: 5.4 + kh + 1.2 };
+      return { it, w: W, h: top + kh + 1.2 };
     }
-    function diagBlock(song, S, CW, ML) {
-      const mode = song.diag; if (!mode || song.view === 'text') return null;
+    function diagData(song) {
+      const mode = song.view === 'cdiag' ? (song.diag || 'g') : song.diag;
+      if (!mode || song.view === 'text') return null;
       const { seq, first } = usedChords(song);
       const names = Object.keys(first).filter(n => chordTones(first[n], song));
       if (!names.length) return null;
       const tones = {}; for (const n of names) tones[n] = chordTones(first[n], song);
-      const cells = [];
-      if (mode === 'g') {
-        for (const n of names) { const f = guitarShape(tones[n]); if (f) cells.push(x => guitarCell(first[n], f, x.x, x.y, S, song)); }
-      } else {
-        const r = kbVoicings(names, tones, seq.filter(n => tones[n]), mode); if (!r) return null;
-        for (const n of names) cells.push(x => keyboardCell(first[n], r.v[n], r.start, r.oct, x.x, x.y, S, song));
+      const D = { mode, names, first, tones, inline: song.dpos === 'i' || song.view === 'cdiag', has: {} };
+      if (mode === 'g') { D.shape = {}; for (const n of names) { const f = guitarShape(tones[n]); if (f) { D.shape[n] = f; D.has[n] = true; } } }
+      else { const r = kbVoicings(names, tones, seq.filter(n => tones[n]), mode); if (!r) return null; D.kb = r; for (const n of names) D.has[n] = true; }
+      return D;
+    }
+    function scaleItems(it, ox, oy, k) {
+      const sx = v => ox + (v - ox) * k, sy = v => oy + (v - oy) * k;
+      return it.map(o => {
+        const q = { ...o, dg: true };
+        if ('x' in q) q.x = sx(q.x); if ('y' in q) q.y = sy(q.y);
+        if ('x1' in q) { q.x1 = sx(q.x1); q.x2 = sx(q.x2); q.y1 = sy(q.y1); q.y2 = sy(q.y2); }
+        if (q.t === 'line') q.w = Math.max(0.12, q.w * k);
+        if (q.t === 'rect') { q.w *= k; q.h *= k; }
+        if (q.lw) q.lw = Math.max(0.12, q.lw * k);
+        if (q.r) q.r *= k;
+        if (q.pt) q.pt *= k;
+        return q;
+      });
+    }
+    // kleines Griffbild ohne Namen für die Stelle im Lied
+    function inlineDiag(D, n, x, y, S, song, k) {
+      let c;
+      if (D.mode === 'g') c = guitarCell(D.first[n], D.shape[n], x, y, S, song, false);
+      else {
+        const v = D.kb.v[n]; let st = v[0] - 1; while (!WHITE.includes(((st % 12) + 12) % 12)) st--;
+        c = keyboardCell(D.first[n], v, st, 10, x, y, S, song, false);
       }
+      return { it: scaleItems(c.it, x, y, k), w: c.w * k, h: c.h * k };
+    }
+    function diagBlock(D, S, CW, ML, song) {
+      if (!D || D.inline) return null;
+      const { mode, names, first } = D, cells = [];
+      if (mode === 'g') { for (const n of names) if (D.shape[n]) cells.push(x => guitarCell(first[n], D.shape[n], x.x, x.y, S, song)); }
+      else { const r = D.kb; for (const n of names) cells.push(x => keyboardCell(first[n], r.v[n], r.start, r.oct === 3 ? 21 : 14, x.x, x.y, S, song)); }
       if (!cells.length) return null;
       const probe = cells[0]({ x: 0, y: 0 }), gap = mode === 'g' ? 4.2 : 4.6;
       const cw = probe.w + gap, per = Math.max(1, Math.floor((CW + gap) / cw));
@@ -1116,17 +1148,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     }
 
     // Akkorde über Silben, mit Umbruch (maxW) oder gestaucht (fit)
-    function layoutSegs(segs, x0, maxW, pts, S, song, wrap) {
+    function layoutSegs(segs, x0, maxW, pts, S, song, wrap, dres) {
       const { lp, cp } = pts;
       const pieces = [];
       for (const sg of segs) {
         const parts = sg.text ? sg.text.split(/(?<=\s)/) : [''];
         parts.forEach((p, i) => pieces.push({ chord: i === 0 ? sg.chord : null, text: p }));
       }
-      const lines = [[]]; let x = 0;
+      const lines = [[]]; let x = 0; const seen = new Set();
       for (const p of pieces) {
         const tW = tw('AS', 'normal', lp, p.text);
-        const cW = p.chord != null ? chordW(p.chord, cp, S, song) + 1.3 : 0;
+        let cW = p.chord != null ? chordW(p.chord, cp, S, song) + 1.3 : 0;
+        if (dres && p.chord != null) { const nm = chordName(p.chord, song); if (nm && dres.names.has(nm) && !seen.has(nm)) { seen.add(nm); p.diag = nm; cW = Math.max(cW, dres.w); } }
         const adv = Math.max(tW, cW);
         if (wrap && x + adv > maxW && lines[lines.length - 1].length) { lines.push([]); x = 0; if (/^\s+$/.test(p.text) && p.chord == null) continue; }
         lines[lines.length - 1].push({ ...p, x, adv, tW });
@@ -1142,7 +1175,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const ML = 22, MR = 15, MT = 13, MB = 12, CW = W - ML - MR;
       const lp = +song.size || 13, cp = lp * 0.96;
       const l = lp * MM, c = cp * MM;
-      const N = Math.max(1, +song.bars || 4), V = song.view || '';
+      const D = diagData(song), DI = D && D.inline ? D : null;
+      const N = DI && DI.mode !== 'g' ? 2 : Math.max(1, +song.bars || 4), V = song.view === 'cdiag' ? 'chords' : (song.view || '');
       const pts0 = { lp, cp };
       const rows0 = parse(song.body), rows = [];
       // Taktarten: Breite eines Takts im Verhältnis zur Grundtaktart
@@ -1175,17 +1209,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const text = (x, y, s, f, st, pt, col, al) => ({ t: 'text', x, y, s, f, st, pt, col: col || INK, al });
       const vline = (x, y1, y2, w) => ({ t: 'line', x1: x, y1, x2: x, y2, w: w || 0.22, col: [60, 60, 60] });
 
-      function barSep(it, kind, x, y1, y2, side) {
+      function barSep(it, kind, x, y1, y2, dspan) {
         if (!kind) return;
-        const d = 0.55;
+        const sp = dspan || (y2 - y1), ya = y1 + sp * 0.38, yb = y1 + sp * 0.62;
         if (kind === '|') it.push(vline(x, y1, y2));
         else if (kind === '|.') { it.push(vline(x - 1.0, y1, y2)); it.push(vline(x - 0.25, y1, y2, 0.75)); }
         else if (kind === '|!') it.push(vline(x, y1, y2, 0.75));
         else if (kind === '||') { it.push(vline(x - 0.5, y1, y2)); it.push(vline(x, y1, y2)); }
-        else if (kind === '|:') { it.push(vline(x, y1, y2, 0.6)); it.push(vline(x + 0.8, y1, y2)); it.push({ t: 'dot', x: x + 1.7, y: y1 + (y2 - y1) * 0.38, r: 0.32 }); it.push({ t: 'dot', x: x + 1.7, y: y1 + (y2 - y1) * 0.62, r: 0.32 }); }
-        else if (kind === ':|') { it.push(vline(x, y1, y2, 0.6)); it.push(vline(x - 0.8, y1, y2)); it.push({ t: 'dot', x: x - 1.7, y: y1 + (y2 - y1) * 0.38, r: 0.32 }); it.push({ t: 'dot', x: x - 1.7, y: y1 + (y2 - y1) * 0.62, r: 0.32 }); }
+        else if (kind === '|:') { it.push(vline(x, y1, y2, 0.6)); it.push(vline(x + 0.8, y1, y2)); it.push({ t: 'dot', x: x + 1.7, y: ya, r: 0.32 }); it.push({ t: 'dot', x: x + 1.7, y: yb, r: 0.32 }); }
+        else if (kind === ':|') { it.push(vline(x, y1, y2, 0.6)); it.push(vline(x - 0.8, y1, y2)); it.push({ t: 'dot', x: x - 1.7, y: ya, r: 0.32 }); it.push({ t: 'dot', x: x - 1.7, y: yb, r: 0.32 }); }
       }
       const showC = V !== 'text', showT = V !== 'chords', CR = showC ? c * 1.22 : 0, TR = showT ? l * 1.5 : 0;
+      // Griffbilder im Lied: beim ersten Auftreten eines Akkords in jedem Teil
+      const DK = DI && DI.mode !== 'g' ? 1 : 0.85, shown = {};
+      let DH = 0, DW = 0;
+      if (DI) { const n0 = DI.names.find(n => DI.has[n]); if (n0) { const pr = inlineDiag(DI, n0, 0, 0, S, song, DK); DW = pr.w + 1.6; DH = (DI.mode === 'g' ? 13.9 : 11) * DK + 1.0; } }
+      const needD = (si, nm) => { if (!DI || !nm || !DI.has[nm]) return false; const st = shown[si] || (shown[si] = new Set()); if (st.has(nm)) return false; st.add(nm); return true; };
+      function placeDiags(it, list, top, left, right) {
+        if (!list.length) return;
+        const gap = 0.9;
+        for (let k = DK; ; k *= 0.9) {
+          const ws = list.map(d => inlineDiag(DI, d.name, 0, 0, S, song, k).w);
+          const xs = []; let end = -1e9;
+          list.forEach((d, i) => { const x = Math.max(d.x - 0.6, end + gap); xs.push(x); end = x + ws[i]; });
+          let lim = right; for (let i = list.length - 1; i >= 0; i--) { xs[i] = Math.min(xs[i], lim - ws[i]); lim = xs[i] - gap; }
+          if (xs[0] >= left - 1e-6 || k < 0.42) { list.forEach((d, i) => it.push(...inlineDiag(DI, d.name, xs[i], top, S, song, k).it)); return; }
+        }
+      }
       let PW = 0;
       for (const r of rows) {
         if (!r.pick) continue;
@@ -1257,32 +1307,46 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         if (r.type === 'chords') {
           if (!showC) { const t = r.segs.map(x => x.text).join(''); if (!t.trim()) return; const lines = layoutSegs([{ chord: null, text: t }], 0, CW, pts, S, song, true); for (const ln of lines) blocks.push({ h: l * 1.42, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si }); return; }
-          const lines = layoutSegs(r.segs, 0, CW, pts, S, song, true);
+          let dres = null;
+          if (DI) { const ns = new Set(); for (const sg of r.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) ns.add(nm); } if (ns.size) dres = { names: ns, w: DW }; }
+          const lines = layoutSegs(r.segs, 0, CW, pts, S, song, true, dres);
           for (const ln of lines) {
-            const it = [];
+            const it = [], dl = [];
+            for (const p of ln.pieces) if (p.diag) dl.push({ name: p.diag, x: ML + p.x });
+            const dh = dl.length ? DH : 0;
             for (const p of ln.pieces) {
               if (p.chord != null) it.push(...chordRun(p.chord, ML + p.x, c * 0.95, cp, S, song).it);
-              if (showT && p.text.trim()) it.push(text(ML + p.x, CR + l * 0.95, p.text, 'AS', 'normal', lp));
+              if (showT && p.text.trim()) it.push(text(ML + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', lp));
             }
-            blocks.push({ h: CR + (showT ? l * 1.5 : c * 0.45), it, sec: si });
+            placeDiags(it, dl, CR + 0.1, ML - 1, ML + CW);
+            blocks.push({ h: CR + dh + (showT ? l * 1.5 : c * 0.45), it, sec: si });
           }
           return;
         }
         if (r.type === 'grid') {
           if (!showC) { lastGrid = { bars: r.bars, bw: barGeom(), G: barPos(r.bars) }; return; }
-          const wl = !!r.withLyr, bw = barGeom(r.bars.length, si), h = wl ? c * 1.22 : c * 1.95, it = [], G = barPos(r.bars);
+          const dn = new Set(), dseen = new Set();
+          if (DI) for (const b of r.bars) for (const tk of b.toks) { if (SKIP.includes(tk)) continue; const nm = chordName(tk, song); if (needD(si, nm)) dn.add(nm); }
+          const dh = dn.size ? DH : 0;
+          const wl = !!r.withLyr, bw = barGeom(r.bars.length, si), h = (wl ? c * 1.22 : c * 1.95) + dh, it = [], G = barPos(r.bars);
           r.bars.forEach((b, k) => {
+            const dl = [];
             const x0 = G[k].x0, wB = G[k].w, n = Math.max(b.toks.length, 1);
             const pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + tsW(b.ts), step = (wB - pad - 1) / n;
             if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3);
-            if (k === 0 || b.l) barSep(it, lsep(b, k), x0, wl ? c * 0.35 : c * 0.3, wl ? h : h - c * 0.15);
+            const gy1 = wl ? c * 0.35 : c * 0.3, gy2 = wl ? h : h - c * 0.15, gsp = dh ? gy2 - gy1 - dh : 0;
+            if (k === 0 || b.l) barSep(it, lsep(b, k), x0, gy1, gy2, gsp);
             b.toks.forEach((tk, j) => {
               const x = x0 + pad + j * step, y = wl ? c * 0.95 : c * 1.3;
               if (tk === '-' || tk === '–' || tk === '—') it.push(text(x, y, '–', 'AS', 'normal', cp, LIGHT));
               else if (tk === '*' || tk === '%' || tk === '/' || tk === '…' || tk === '...') it.push(text(x, y, tk, 'AS', 'bold', cp, INK));
-              else it.push(...chordRun(tk, x, y, cp, S, song).it);
+              else {
+                it.push(...chordRun(tk, x, y, cp, S, song).it);
+                if (dn.size) { const nm = chordName(tk, song); if (dn.has(nm) && !dseen.has(nm)) { dseen.add(nm); dl.push({ name: nm, x }); } }
+              }
             });
-            barSep(it, b.r || '|', x0 + wB, wl ? c * 0.35 : c * 0.3, wl ? h : h - c * 0.15);
+            placeDiags(it, dl, wl ? c * 1.22 + 0.1 : c * 1.55, x0 + 0.8, x0 + wB - 0.8);
+            barSep(it, b.r || '|', x0 + wB, gy1, gy2, gsp);
           });
           pickAt(it, r, 'grid');
           lastGrid = { bars: r.bars, bw, G };
@@ -1311,8 +1375,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return;
         }
         if (r.type === 'bars') {
-          const bw = barGeom(r.bars.length, si), it = [], hh = CR + (showT ? TR : c * 0.45), G = barPos(r.bars);
+          const dn = new Set(), dseen = new Set();
+          if (DI && showC) for (const b of r.bars) for (const sg of b.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) dn.add(nm); }
+          const dh = dn.size ? DH : 0;
+          const bw = barGeom(r.bars.length, si), it = [], hh = CR + dh + (showT ? TR : c * 0.45), G = barPos(r.bars);
           r.bars.forEach((b, k) => {
+            const dl = [];
             const x0 = G[k].x0, wB = G[k].w, pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + (showC ? tsW(b.ts) : 0);
             if (b.ts && showC) tsDraw(it, b.ts, x0 + pad0 - 0.6, c * 0.95);
             const ln = layoutSegs(b.segs, 0, 9999, pts, S, song, false)[0] || { pieces: [], w: 0 };
@@ -1335,12 +1403,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               }
             }
             for (const p of ln2.pieces) {
-              if (showC && p.chord != null) it.push(...chordRun(p.chord, x0 + pad + p.x, c * 0.95, sp.cp, S, song).it);
-              if (showT && p.text.trim()) it.push(text(x0 + pad + p.x, CR + l * 0.95, p.text, 'AS', 'normal', sp.lp));
+              if (showC && p.chord != null) {
+                it.push(...chordRun(p.chord, x0 + pad + p.x, c * 0.95, sp.cp, S, song).it);
+                if (dn.size) { const nm = chordName(p.chord, song); if (dn.has(nm) && !dseen.has(nm)) { dseen.add(nm); dl.push({ name: nm, x: x0 + pad + p.x }); } }
+              }
+              if (showT && p.text.trim()) it.push(text(x0 + pad + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', sp.lp));
             }
+            placeDiags(it, dl, CR + 0.1, x0 + 0.8, x0 + wB - 0.8);
             const y1 = showC ? c * 0.35 : l * 0.1, y2 = showT ? hh - l * 0.5 : hh - c * 0.1;
-            if (k === 0 || b.l) barSep(it, lsep(b, k), x0, y1, y2);
-            barSep(it, b.r || '|', x0 + wB, y1, y2);
+            const bsp = dh ? y2 - y1 - dh : 0;
+            if (k === 0 || b.l) barSep(it, lsep(b, k), x0, y1, y2, bsp);
+            barSep(it, b.r || '|', x0 + wB, y1, y2, bsp);
           });
           pickAt(it, r, 'bars');
           blocks.push({ h: hh, it, sec: si });
@@ -1351,7 +1424,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       for (let i = 1; i < blocks.length; i++) {
         if (blocks[i].glyr && blocks[i - 1].grid) {
           const ext = blocks[i].h - l * 0.5;
-          blocks[i - 1].it.forEach(o => { if (o.t === 'line') o.y2 += ext; });
+          blocks[i - 1].it.forEach(o => { if (o.t === 'line' && !o.dg) o.y2 += ext; });
           blocks[i - 1].keep = true;
         }
       }
@@ -1360,7 +1433,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // führende/doppelte Leerzeilen weg
       const B = kept.filter((b, i) => !(b.blank && (i === 0 || kept[i - 1].blank)));
 
-      const DG = diagBlock(song, S, CW, ML);
+      const DG = diagBlock(D, S, CW, ML, song);
       function paginate(limitExtra) {
         const pages = [];
         let page = null, y = 0;
@@ -1592,7 +1665,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fColon: 'colon', fSpread: 'spread', fView: 'view', fSub: 'sub', fHstyle: 'hstyle', fKurs: 'kurs', fDiag: 'diag', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fColon: 'colon', fSpread: 'spread', fView: 'view', fSub: 'sub', fHstyle: 'hstyle', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fTime: 'time', body: 'body' };
 function loadForm() {
   const s = song();
   $('kbar').classList.toggle('on', isCourse(s.id));
