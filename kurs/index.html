@@ -970,10 +970,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const ch = t.third != null ? (t.root + t.third) % 12 : null;
     for (let a = lo; a <= hi; a++) {
       if (!set.has(a % 12)) continue;
-      for (const d of [3, 4, 5, 7, 8, 9]) {
+      for (const d of [3, 4, 5, 8, 9]) {
         const b = a + d; if (b > hi || !set.has(b % 12) || b % 12 === a % 12) continue;
-        // Einfachheit vor Terz: Bewegung zählt viel, Intervall und Terz nur wenig
-        const v = [a, b]; v.pen = (d <= 4 ? 0 : d === 5 ? 0.15 : d === 7 ? 0.35 : 0.45) + (ch != null && a % 12 !== ch && b % 12 !== ch ? 0.3 : 0); out.push(v);
+        // Terzen als Grundlage, sonst Quarte oder Sexte; keine Quinten. Bewegung zählt mehr als das Intervall
+        const v = [a, b]; v.pen = (d <= 4 ? 0 : d === 5 ? 0.5 : 1.1) + (ch != null && a % 12 !== ch && b % 12 !== ch ? 0.3 : 0); v.third = d <= 4; out.push(v);
       }
     }
     return out;
@@ -1025,15 +1025,27 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     for (const start of starts || [48, 60]) {
       const lo = start, hi = start + (opt && opt.span || 23), cand = {};
       let ok = true;
-      for (const n of names) { cand[n] = two ? kbCands2(tonesOf[n], lo, hi) : kbCands(tones[n], lo, hi); if (!cand[n].length) ok = false; }
+      for (const n of names) {
+        cand[n] = two ? kbCands2(tonesOf[n], lo, hi) : kbCands(tones[n], lo, hi);
+        if (opt && opt.ref && opt.ref[n]) {
+          // andere Lage: wirklich höher bzw. tiefer und nicht dieselben Töne
+          const rv = opt.ref[n], rm = (rv[0] + rv[rv.length - 1]) / 2, rp = rv.map(x => x % 12);
+          const f = cand[n].filter(v => { const m = (v[0] + v[v.length - 1]) / 2; return (opt.dm > 0 ? m > rm : m < rm) && !v.every(x => rp.includes(x % 12)); });
+          if (f.length) cand[n] = f;
+        }
+        if (!cand[n].length) ok = false;
+      }
       if (!ok) continue;
       const own = (n, v) => {
         const mid = (v[0] + v[v.length - 1]) / 2;
         let c;
+        // 2 Töne: das Lied beginnt mit einer Terz
+        const firstPen = two && n === first && v.third === false ? 6 : 0;
         if (opt && opt.ref && opt.ref[n]) {
           const rv = opt.ref[n], rm = (rv[0] + rv[rv.length - 1]) / 2, rp = rv.map(x => x % 12), samePc = v.filter(x => rp.includes(x % 12)).length;
           c = Math.abs(mid - (rm + opt.dm)) * 0.3 + (samePc === v.length ? 8 : 0) + (v.pen || 0) + (Math.sign(mid - rm) !== Math.sign(opt.dm) ? 4 : 0);
         } else c = Math.abs(mid - (opt && opt.center || 64)) * (opt && opt.cw || 0.06) + (v.pen || 0);
+        c += firstPen;
         if (n === first && v[0] % 12 !== tonesOf[n].root) c += 1.5;
         return c;
       };
