@@ -24,7 +24,8 @@ header h1{font:30px/1 "LS_al-m",serif;margin:0 10px 0 0;color:var(--acc)}
 header .sp{flex:1}
 .seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 .seg button.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
-body.easy .plus{display:none!important}.easyonly{display:none}body.easy .easyonly{display:block}
+body.easy .plus{display:none!important}
+body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!important}.easyonly{display:none}body.easy .easyonly{display:block}
 #status{font-size:13px;color:var(--mut)}
 </style>
 <header>
@@ -52,6 +53,7 @@ body.easy .plus{display:none!important}.easyonly{display:none}body.easy .easyonl
   <button id="mKurs" class="plus">Kursliste-Datei speichern</button>
   <label>Sicherung oder ChordPro laden …<input id="mImport" type="file" accept=".json,.txt,.cho,.chordpro,.pro,.crd" hidden multiple></label>
   <button id="mHelp">Kurzschrift-Hilfe</button>
+  <button id="mLang">English</button>
   <button id="mDel" style="color:var(--acc2)">Lied löschen</button>
 </div>
 <style>
@@ -108,7 +110,8 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
     <div id="kbar"><span>Lied aus der Kurs-Liederliste. Du kannst es ansehen, transponieren und als PDF speichern; Änderungen werden hier nicht gespeichert.</span><button id="kCopy" class="pri">In meine Lieder übernehmen</button></div>
     <div id="conv">
       <h3>Akkordblatt aus Word umwandeln</h3>
-      <p>Den Text aus Word hier einfügen, mit den Akkorden in der Zeile über dem Text. Taktzeilen wie <code>h - - - |G - - - |</code> werden zu Rastern. Wenn die Akkorde verrutschen, die Tab-Breite ändern und unten prüfen.</p>
+      <p class="l-de">Den Text aus Word hier einfügen, mit den Akkorden in der Zeile über dem Text. Taktzeilen wie <code>h - - - |G - - - |</code> werden zu Rastern. Wenn die Akkorde verrutschen, die Tab-Breite ändern und unten prüfen.</p>
+      <p class="l-en">Paste the text from Word here, with the chords in the line above the lyrics. Bar lines like <code>Bm - - - |G - - - |</code> become grids. If the chords slip, change the tab width and check below.</p>
       <textarea id="cIn" spellcheck="false" placeholder="Hier einfügen …"></textarea>
       <div class="crow"><label>Tab-Breite <select id="cTab"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
       <label><input type="checkbox" id="cEn"> internationale Akkordnamen (B = H)</label></div>
@@ -118,20 +121,20 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
     <div class="f">
       <label class="wide">Titel<input id="fTitle" autocomplete="off"></label>
       <label class="wide plus">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
-      <label>Interpret / Autor<input id="fArtist" autocomplete="off"></label>
+      <label>InterpretIn / AutorIn<input id="fArtist" autocomplete="off"></label>
       <label>Tonart (Original)<input id="fKey" autocomplete="off" placeholder="z. B. D oder h"></label>
       <label>Tempo<input id="fTempo" autocomplete="off" inputmode="numeric" placeholder="105"></label>
       <label>Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
-      <label class="plus">Reihe<select id="fSeries"></select></label>
+      <label class="plus">Design<select id="fSeries"></select></label>
       <label class="plus">Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
       <label class="plus">Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
       <label class="plus">Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label class="plus">Stil der Teile<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
-      <label class="plus">Teile-Überschriften<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
+      <label class="plus">Abschnittstitel<select id="fHstyle"><option value="bold">fett</option><option value="caps">GROSSBUCHSTABEN</option><option value="plain">normal</option></select></label>
+      <label class="plus">Doppelpunkt<select id="fColon"><option value="">Intro</option><option value="1">Intro:</option></select></label>
       <label class="plus">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
       <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
-      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="chords">nur Akkorde</option><option value="cdiag">nur Akkorde mit Griffbildern</option><option value="text">nur Text</option></select></label>
+      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option></select></label>
       <label class="plus">Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
       <label class="plus">Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
@@ -155,7 +158,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <button data-ins=" |! " title="dicker Taktstrich (Abschnittsende)" class="plus">|!</button>
       <button data-ins=" |." title="Schlussstrich (dünn und dick)" class="plus">|.</button>
       <button data-ins="> " title="Textzeile unter einem Taktraster" class="plus">&gt; Text</button>
-      <button id="bImg">Notenbild …</button><input id="fImg" type="file" accept="image/*" hidden>
+      <button id="bImg">Bild …</button><input id="fImg" type="file" accept="image/*" hidden>
       <button id="bHelp">Hilfe</button>
       <button id="bUndo" title="Rückgängig (Strg/⌘ + Z)" aria-label="Rückgängig">↶</button>
       <button id="bRedo" title="Wiederholen (Strg/⌘ + Umschalt + Z)" aria-label="Wiederholen">↷</button>
@@ -163,6 +166,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
     <textarea id="body" spellcheck="false" aria-label="Liedtext mit Akkorden"></textarea>
     <div id="imgs"></div>
     <div id="help">
+      <div class="l-de">
       <h3>Akkorde über dem Text</h3>
       <p>Den Akkord in eckigen Klammern direkt vor die Silbe schreiben, auf die er fällt: <code>You'll re[h]member me when the [G]west wind moves</code></p>
       <h3>Abschnitte</h3>
@@ -181,7 +185,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       </div>
       <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
-      <p>Bei „Ausgabe“ wählst Du „nur Akkorde“ (Chordsheet für die Gitarre) oder „nur Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
+      <p>Bei „Ausgabe“ wählst Du „Akkorde“ (Chordsheet für die Gitarre) oder „Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
       </div>
       <div class="plus">
       <h3>Kurs-Liederliste</h3>
@@ -191,16 +195,57 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
       <h3>Griffbilder</h3>
       <p>Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
-      <p>Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Teil (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
-      <p class="plus">Unter „Ausgabe“ gibt es außerdem „nur Akkorde mit Griffbildern“: die Akkordstruktur ohne Text, mit den Griffbildern im Lied (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
+      <p>Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
+      <p class="plus">Unter „Ausgabe“ gibt es außerdem „Akkorde und Griffbilder“: die Akkordstruktur ohne Text, mit einem Griffbild über jedem Akkord (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
       <p>Die Grundtaktart oben bei „Taktart“ eintragen, z. B. <code>4/4</code>, <code>3/4</code> oder <code>6/8</code>. Ein Taktwechsel steht vorn im Takt: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> Der Takt wird so viel kürzer oder länger gezeichnet, wie er dauert, damit die Zählzeiten im Raster untereinander bleiben; am Taktanfang steht die neue Taktart.</p>
       </div>
-      <h3>Notenbild und Hinweise</h3>
-      <p>Mit „Notenbild …“ ein Bild (z. B. die Hookline aus MuseScore) laden; es erscheint an der Stelle von <code>{bild:1}</code>. Zeilen in Klammern werden kursiv: <code>(gesprochen)</code>.</p>
+      <h3>Bilder und Hinweise</h3>
+      <p>Mit „Bild …“ ein Bild (z. B. eine Notenzeile aus MuseScore) laden; es erscheint an der Stelle von <code>{bild:1}</code>. Zeilen in Klammern werden kursiv: <code>(gesprochen)</code>.</p>
       <h3>Moll und Transponieren</h3>
       <p>Moll klein (<code>h</code>, <code>e7</code>) oder mit m (<code>Hm</code>, <code>Em7</code>) eingeben, beides wird erkannt; die Ausgabe stellst Du oben bei „Moll“ ein. Basston mit Schrägstrich: <code>D/F#</code>. Für die richtige Schreibweise (♯ oder ♭) beim Transponieren die Original-Tonart eintragen.</p>
+      </div>
+      <div class="l-en">
+      <h3>Chords above the lyrics</h3>
+      <p>Write the chord in square brackets directly before the syllable it falls on: <code>You'll re[Bm]member me when the [G]west wind moves</code></p>
+      <h3>Sections</h3>
+      <p>A line ending in a colon becomes a heading: <code>Verse 1:</code> or <code>Chorus:</code>. <code>[Verse 1]</code> works too.</p>
+      <div class="plus">
+      <h3>Bars with beats</h3>
+      <p>A line starting with <code>|</code> becomes a bar grid. Bars of the same length are equally wide throughout the song; set how many fit in a line under “Bars per line” – longer lines continue on the next one. A minus sign (normal minus key) is one beat, and a chord sits on its beat: <code>| D - - - | G - A - | Bm - - - |</code> Repeats: <code>|: … :|</code>. Double bar line: <code>||</code>, thick line at the end of a section: <code>|!</code>, final bar line (thin and thick): <code>|.</code> <code>*</code> and <code>%</code> are kept as well.</p>
+      </div>
+      <div class="plus">
+      <h3>Pickup</h3>
+      <p>Anything before the first bar line becomes a pickup and is placed to the left of the bar, on the last beat before it: <code>I | [D]come from Ala- | bama with a |</code> or in a grid <code>A7 | D - - - | G - - - |</code>. Under a grid the pickup works the same way: <code>&gt; Oh! | Su- | sanna, | …</code> – if the lyric line has one bar more than the grid above, the first part is the pickup. As soon as a pickup appears, all bars of the song move in a little so the grid stays the same everywhere.</p>
+      </div>
+      <div class="plus">
+      <h3>Lyrics under the grid</h3>
+      <p>A line starting with <code>&gt;</code> directly under the grid. <code>|</code> separates bars, <code>/</code> separates beats within a bar: <code>&gt; Dis- / arm / you / with a | smile</code></p>
+      </div>
+      <div class="plus">
+      <h3>Two versions from one song</h3>
+      <p>Under “Output” choose “Chords” (chord sheet for guitar) or “Lyrics” (for the singers) – from the same song, without rewriting anything.</p>
+      </div>
+      <div class="plus">
+      <h3>Course song list</h3>
+      <p>Songs marked under “For course list” are saved via “More … → Save course list file” as <code>kursliste.json</code>. If this file sits next to the tool online (e.g. on GitHub), everyone sees the “Course song list” at the top of the list and can view, transpose, print or copy songs into their own songs.</p>
+      </div>
+      <h3>Bars with lyrics and chords</h3>
+      <p>Both in one line, in the same grid as the intro and chorus – so the bar structure stays readable in the verses too: <code>| [Em7]Disarm you with a | [C]smile | [G]and cut you |</code>. Lines without <code>|</code> at the start are set freely, without bars.</p>
+      <h3>Chord diagrams</h3>
+      <p>Choose guitar or keyboard under “Chord diagrams”. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
+      <p>With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
+      <p class="plus">“Output” also offers “Chords and diagrams”: the chord structure without lyrics, with a diagram above every chord (guitar if nothing is selected under “Chord diagrams”).</p>
+      <div class="plus">
+      <h3>Time signature and changes</h3>
+      <p>Enter the main time signature under “Time signature”, e.g. <code>4/4</code>, <code>3/4</code> or <code>6/8</code>. A change goes at the start of the bar: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> The bar is drawn shorter or longer according to its length, so the beats stay aligned in the grid; the new time signature appears at the start of the bar.</p>
+      </div>
+      <h3>Images and notes</h3>
+      <p>Use “Image …” to load a picture (e.g. a line of music from MuseScore); it appears where <code>{image:1}</code> stands. Lines in brackets are set in italics: <code>(spoken)</code>.</p>
+      <h3>Minor and transposing</h3>
+      <p>Enter minor chords in lower case (<code>b</code>, <code>e7</code>) or with m (<code>Bm</code>, <code>Em7</code>) – both are recognised; set how they are shown under “Minor”. Bass note with a slash: <code>D/F#</code>. For the right spelling (♯ or ♭) when transposing, enter the original key.</p>
+      </div>
     </div>
   </section>
 <style>
@@ -632,6 +677,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     ['al-m', 'AL', 'normal'], ['boog', 'BG', 'normal'], ['ljt', 'LJT', 'normal'],
     ['ljc', 'LJC', 'normal'], ['sym', 'SYM', 'normal']
   ];
+  let LANG = 'de';
+  function setLang(l) { LANG = l === 'en' ? 'en' : 'de'; }
   const INK = [20, 20, 20], GREY = [95, 95, 95], LIGHT = [150, 150, 150];
 
   function registerFonts(doc, F) {
@@ -979,7 +1026,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const L = raw.replace(/\s+$/, ''), t = L.trim();
       let m;
       if (!t) { rows.push({ type: 'blank' }); continue; }
-      if ((m = /^\{\s*bild\s*(?::\s*(\d+))?\s*\}$/i.exec(t))) { rows.push({ type: 'img', n: m[1] || '1' }); continue; }
+      if ((m = /^\{\s*(?:bild|image|img)\s*(?::\s*(\d+))?\s*\}$/i.exec(t))) { rows.push({ type: 'img', n: m[1] || '1' }); continue; }
       if ((m = /^\{\s*(c|comment|ci|comment_italic|soc|start_of_chorus|sov|start_of_verse|sob|start_of_bridge|eoc|end_of_chorus|eov|end_of_verse|eob|end_of_bridge|title|t|subtitle|st|artist|key|tempo|capo)\s*(?::\s*(.*?))?\s*\}$/i.exec(t))) {
         const d = m[1].toLowerCase(), v = m[2] || '';
         if (/^(c|comment|ci|comment_italic)$/.test(d)) rows.push({ type: 'head', text: v });
@@ -1159,7 +1206,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       for (const p of pieces) {
         const tW = tw('AS', 'normal', lp, p.text);
         let cW = p.chord != null ? chordW(p.chord, cp, S, song) + 1.3 : 0;
-        if (dres && p.chord != null) { const nm = chordName(p.chord, song); if (nm && dres.names.has(nm) && !seen.has(nm)) { seen.add(nm); p.diag = nm; cW = Math.max(cW, dres.w); } }
+        if (dres && p.chord != null) { const nm = chordName(p.chord, song); if (nm && dres.names.has(nm) && (dres.every || !seen.has(nm))) { seen.add(nm); p.diag = nm; cW = Math.max(cW, dres.w); } }
         const adv = Math.max(tW, cW);
         if (wrap && x + adv > maxW && lines[lines.length - 1].length) { lines.push([]); x = 0; if (/^\s+$/.test(p.text) && p.chord == null) continue; }
         lines[lines.length - 1].push({ ...p, x, adv, tW });
@@ -1224,7 +1271,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const DK = DI && DI.mode !== 'g' ? 1 : 0.85, shown = {};
       let DH = 0, DW = 0;
       if (DI) { const n0 = DI.names.find(n => DI.has[n]); if (n0) { const pr = inlineDiag(DI, n0, 0, 0, S, song, DK); DW = pr.w + 1.6; DH = (DI.mode === 'g' ? 13.9 : 11) * DK + 1.0; } }
-      const needD = (si, nm) => { if (!DI || !nm || !DI.has[nm]) return false; const st = shown[si] || (shown[si] = new Set()); if (st.has(nm)) return false; st.add(nm); return true; };
+      const EVERY = song.view === 'cdiag';
+      const needD = (si, nm) => { if (!DI || !nm || !DI.has[nm]) return false; if (EVERY) return true; const st = shown[si] || (shown[si] = new Set()); if (st.has(nm)) return false; st.add(nm); return true; };
       function placeDiags(it, list, top, left, right) {
         if (!list.length) return;
         const gap = 0.9;
@@ -1292,7 +1340,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
         if (r.type === 'img') {
           const im = imgs[r.n];
-          if (!im || !im.src) { blocks.push({ h: l * 1.3, it: [text(ML, l, '[Notenbild ' + r.n + ' fehlt]', 'AS', 'italic', lp * 0.9, LIGHT)], sec: si }); return; }
+          if (!im || !im.src) { blocks.push({ h: l * 1.3, it: [text(ML, l, LANG === 'en' ? '[Image ' + r.n + ' missing]' : '[Bild ' + r.n + ' fehlt]', 'AS', 'italic', lp * 0.9, LIGHT)], sec: si }); return; }
           let w = Math.min(CW, (im.w || 1000) / 6.5), h = w * (im.h || 300) / (im.w || 1000);
           if (h > 70) { w = w * 70 / h; h = 70; }
           blocks.push({ h: h + 2.5, it: [{ t: 'img', x: ML + (CW - w) / 2, y: 0.8, w, h, src: im.src }], sec: si });
@@ -1308,7 +1356,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (r.type === 'chords') {
           if (!showC) { const t = r.segs.map(x => x.text).join(''); if (!t.trim()) return; const lines = layoutSegs([{ chord: null, text: t }], 0, CW, pts, S, song, true); for (const ln of lines) blocks.push({ h: l * 1.42, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si }); return; }
           let dres = null;
-          if (DI) { const ns = new Set(); for (const sg of r.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) ns.add(nm); } if (ns.size) dres = { names: ns, w: DW }; }
+          if (DI) { const ns = new Set(); for (const sg of r.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) ns.add(nm); } if (ns.size) dres = { names: ns, w: DW, every: EVERY }; }
           const lines = layoutSegs(r.segs, 0, CW, pts, S, song, true, dres);
           for (const ln of lines) {
             const it = [], dl = [];
@@ -1342,7 +1390,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               else if (tk === '*' || tk === '%' || tk === '/' || tk === '…' || tk === '...') it.push(text(x, y, tk, 'AS', 'bold', cp, INK));
               else {
                 it.push(...chordRun(tk, x, y, cp, S, song).it);
-                if (dn.size) { const nm = chordName(tk, song); if (dn.has(nm) && !dseen.has(nm)) { dseen.add(nm); dl.push({ name: nm, x }); } }
+                if (dn.size) { const nm = chordName(tk, song); if (dn.has(nm) && (EVERY || !dseen.has(nm))) { dseen.add(nm); dl.push({ name: nm, x }); } }
               }
             });
             placeDiags(it, dl, wl ? c * 1.22 + 0.1 : c * 1.55, x0 + 0.8, x0 + wB - 0.8);
@@ -1405,7 +1453,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             for (const p of ln2.pieces) {
               if (showC && p.chord != null) {
                 it.push(...chordRun(p.chord, x0 + pad + p.x, c * 0.95, sp.cp, S, song).it);
-                if (dn.size) { const nm = chordName(p.chord, song); if (dn.has(nm) && !dseen.has(nm)) { dseen.add(nm); dl.push({ name: nm, x: x0 + pad + p.x }); } }
+                if (dn.size) { const nm = chordName(p.chord, song); if (dn.has(nm) && (EVERY || !dseen.has(nm))) { dseen.add(nm); dl.push({ name: nm, x: x0 + pad + p.x }); } }
               }
               if (showT && p.text.trim()) it.push(text(x0 + pad + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', sp.lp));
             }
@@ -1441,7 +1489,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           page = { items: [], W, H }; pages.push(page);
           if (first) {
             const tpt = 28 * S.sc, ty = MT + tpt * MM * 0.8;
-            page.items.push(text(ML + CW / 2, ty, song.title || 'Ohne Titel', S.tf, S.ts, tpt, S.col, 'center'));
+            page.items.push(text(ML + CW / 2, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, 'center'));
             let ry = ty + 2.6;
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
             page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
@@ -1590,7 +1638,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return out.join('\n');
   }
 
-  const LS = { chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
+  const LS = { setLang, chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
   if (typeof module !== 'undefined' && module.exports) module.exports = LS; else root.LS = LS;
 })(typeof window !== 'undefined' ? window : this);
 </script>
@@ -1609,6 +1657,55 @@ const M = new JS({ unit: 'mm' }); LS.registerFonts(M, F);
 const E = LS.makeEngine(M);
 
 const KEY = 'liedblatt.schule.v1';
+const EN_DICT = {
+  'Liedblatt': 'Song Sheet', '☰ Lieder': '☰ Songs', 'Neu': 'New', 'Liederliste ein- oder ausblenden': 'Show or hide song list',
+  'Ansicht der Eingabemaske': 'Editor view', 'Einfache Maske: Text mit Akkorden und Takten': 'Simple editor: lyrics with chords and bars',
+  'Volle Maske: Raster, Taktarten, Designs': 'Full editor: grids, time signatures, designs', 'Im eigenen Fenster öffnen ↗': 'Open in its own window ↗', 'Mehr …': 'More …',
+  'Aus Word umwandeln …': 'Convert from Word …', 'ChordPro-Text kopieren': 'Copy ChordPro text', 'Lied duplizieren': 'Duplicate song',
+  'Sicherung speichern (alle Lieder)': 'Save backup (all songs)', 'Kursliste-Datei speichern': 'Save course list file',
+  'Sicherung oder ChordPro laden …': 'Load backup or ChordPro …', 'Kurzschrift-Hilfe': 'Shorthand help', 'Lied löschen': 'Delete song',
+  'Suchen …': 'Search …', 'Lieder durchsuchen': 'Search songs', 'Text': 'Lyrics', 'Vorschau': 'Preview',
+  'Lied aus der Kurs-Liederliste. Du kannst es ansehen, transponieren und als PDF speichern; Änderungen werden hier nicht gespeichert.': 'Song from the course list. You can view it, transpose it and save it as a PDF; changes are not saved here.',
+  'In meine Lieder übernehmen': 'Copy to my songs', 'Akkordblatt aus Word umwandeln': 'Convert a chord sheet from Word', 'Hier einfügen …': 'Paste here …',
+  'Tab-Breite': 'Tab width', 'internationale Akkordnamen (B = H)': 'international chord names (B = H)', 'Ergebnis': 'Result',
+  'Als neues Lied übernehmen': 'Use as new song', 'Ins aktuelle Lied einfügen': 'Insert into current song', 'Schließen': 'Close',
+  'Titel': 'Title', 'Zusatzinfo unter dem Titel (optional)': 'Subtitle (optional)', 'z. B. Auszug, Fassung für Klasse 7, Live-Version': 'e.g. excerpt, version for year 7, live version',
+  'InterpretIn / AutorIn': 'Artist / Author', 'Tonart (Original)': 'Key (original)', 'z. B. D oder h': 'e.g. D or Bm', 'Design': 'Design', 'Format': 'Format',
+  'A4 hoch': 'A4 portrait', 'A4 quer': 'A4 landscape', 'Akkordnamen': 'Chord names', 'Deutsch (H, B)': 'German (H, B)', 'Moll': 'Minor',
+  'klein (h, e)': 'lower case (b, e)', 'mit m (Hm, Em)': 'with m (Bm, Em)', 'Abschnittstitel': 'Section titles', 'fett': 'bold', 'GROSSBUCHSTABEN': 'CAPITALS', 'normal': 'regular',
+  'Doppelpunkt': 'Colon', 'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
+  'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where',
+  'oben (Überblick)': 'at the top (overview)', 'im Lied': 'in the song', 'Ausgabe': 'Output', 'Text und Akkorde': 'Lyrics and chords', 'Akkorde': 'Chords',
+  'Akkorde und Griffbilder': 'Chords and diagrams', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
+  'Takte pro Zeile': 'Bars per line', 'Taktart': 'Time signature', 'Schriftgröße': 'Font size', 'Transponieren': 'Transpose',
+  'Einen Halbton tiefer': 'One semitone down', 'Einen Halbton höher': 'One semitone up',
+  'Akkord an der Schreibmarke': 'Chord at the cursor', 'eine Zählzeit': 'one beat', 'Taktstrich': 'Bar line', 'Wiederholung Anfang': 'Start repeat',
+  'Wiederholung Ende': 'End repeat', 'Doppelstrich (zwei dünne)': 'Double bar line (two thin)', 'dicker Taktstrich (Abschnittsende)': 'Thick bar line (end of section)',
+  'Schlussstrich (dünn und dick)': 'Final bar line (thin and thick)', 'Textzeile unter einem Taktraster': 'Lyric line under a bar grid', 'Bild …': 'Image …',
+  'Hilfe': 'Help', 'Rückgängig (Strg/⌘ + Z)': 'Undo (Ctrl/⌘ + Z)', 'Rückgängig': 'Undo', 'Wiederholen (Strg/⌘ + Umschalt + Z)': 'Redo (Ctrl/⌘ + Shift + Z)',
+  'Wiederholen': 'Redo', 'Liedtext mit Akkorden': 'Lyrics with chords',
+  'Standard (Volkslieder, Pop)': 'Standard (folk songs, pop)', 'Weihnachten': 'Christmas', 'Kinderlieder': "Children's songs",
+  // zur Laufzeit
+  'Speicher im Browser ist voll – Bilder verkleinern oder eine Sicherung speichern.': 'Browser storage is full – make images smaller or save a backup.',
+  'Kurs-Liederliste': 'Course song list', 'Meine Lieder': 'My songs', 'Ohne Titel': 'Untitled', 'Neues Lied': 'New song', 'Mein erstes Lied': 'My first song',
+  'Nichts mehr rückgängig zu machen.': 'Nothing to undo.', 'Nichts zum Wiederholen.': 'Nothing to redo.', ' Halbt.': ' semit.',
+  'Tonart jetzt {k} (Original {o})': 'Key now {k} (original {o})', 'Tonart {k}': 'Key {k}', 'Original-Tonart eintragen für passende ♯/♭': 'Enter the original key for correct ♯/♭',
+  'Das Bild ließ sich nicht laden.': 'The image could not be loaded.', 'bild': 'image', 'Bild': 'Image', 'entfernen': 'remove',
+  'Fehler in der Vorschau: ': 'Preview error: ', 'Seite': 'page', 'Seiten': 'pages', 'hoch': 'portrait', 'quer': 'landscape', 'Seitenvorschau': 'Page preview',
+  'Bitte kurz warten und noch einmal versuchen.': 'Please wait a moment and try again.', 'Speichern ist hier nicht möglich.': 'Saving is not possible here.',
+  'PDF fehlgeschlagen: ': 'PDF failed: ', 'ChordPro-Text kopiert.': 'ChordPro text copied.', 'Kopieren wurde vom Browser abgelehnt.': 'The browser refused to copy.',
+  '„{t}“ ist jetzt in Deinen Liedern.': '“{t}” is now in your songs.', 'Noch kein Lied vorgemerkt – bei „Für Kursliste“ auf „vormerken“ stellen.': 'No song marked yet – set “For course list” to “mark”.',
+  '{n} Lied in kursliste.json gespeichert.': '{n} song saved in kursliste.json.', '{n} Lieder in kursliste.json gespeichert.': '{n} songs saved in kursliste.json.',
+  '„{f}“ konnte nicht gelesen werden.': '“{f}” could not be read.', '{n} Lied geladen.': '{n} song loaded.', '{n} Lieder geladen.': '{n} songs loaded.',
+  'Wirklich löschen? Nochmal tippen': 'Really delete? Tap again', '„{t}“ gelöscht.': '“{t}” deleted.',
+  'Umgewandelt – bitte Akkordpositionen in der Vorschau prüfen.': 'Converted – please check the chord positions in the preview.',
+  'Bild nur auf diesem Gerät gespeichert (zu groß für den Abgleich).': 'Image saved on this device only (too large to sync).',
+  'gespeichert': 'saved', 'Speicher voll': 'storage full', 'nur auf diesem Gerät': 'this device only', 'im Browser gespeichert': 'saved in the browser',
+  'verbinde …': 'connecting …', 'Abgleich noch nicht erreichbar': 'sync not reachable yet', 'auf allen Geräten': 'on all devices'
+};
+let LANG = 'de';
+try { LANG = localStorage.getItem(KEY + '.lang') || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en'); } catch (e) { }
+function T(t, v) { let r = LANG === 'en' && EN_DICT[t] != null ? EN_DICT[t] : t; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const blank = () => ({ id: uid(), type: 'song', title: '', artist: '', key: '', tempo: '', capo: '', series: 'standard', orient: 'p', notation: 'de', minor: 'lower', size: 13, bars: 4, transpose: 0, body: '', images: {}, updated: Date.now() });
 const SAMPLE = () => Object.assign(blank(), {
@@ -1621,14 +1718,14 @@ const LIEBLINGSBAND = () => Object.assign(blank(), {
 });
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
-if (!Object.keys(state.songs).length) { const a = blank(); a.title = 'Mein erstes Lied'; a.minor = 'm'; state.songs[a.id] = a; state.cur = a.id; }
+if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
 const song = () => (isCourse(state.cur) ? COURSE[state.cur] : state.songs[state.cur]) || state.songs[Object.keys(state.songs)[0]];
 function saveLocal() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch (e) { toast('Speicher im Browser ist voll – Notenbilder verkleinern oder eine Sicherung speichern.'); }
+  catch (e) { toast(T('Speicher im Browser ist voll – Bilder verkleinern oder eine Sicherung speichern.')); }
 }
 let toastT;
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
@@ -1642,19 +1739,19 @@ function renderList() {
   const kurs = Object.values(COURSE).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q)).sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
   const grp = t => { const g = document.createElement('li'); g.className = 'grp'; g.textContent = t; ul.append(g); };
   if (kurs.length) {
-    grp('Kurs-Liederliste');
+    grp(T('Kurs-Liederliste'));
     for (const s of kurs) {
       const li = document.createElement('li'); li.tabIndex = 0; li.className = s.id === state.cur ? 'on' : '';
-      li.append(s.title || 'Ohne Titel'); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
+      li.append(s.title || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
       li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; settle(); state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
       ul.append(li);
     }
-    grp('Meine Lieder');
+    grp(T('Meine Lieder'));
   }
   for (const s of arr) {
     const li = document.createElement('li'); li.tabIndex = 0;
     li.className = s.id === state.cur ? 'on' : '';
-    li.append(s.title || 'Ohne Titel');
+    li.append(s.title || T('Ohne Titel'));
     if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
     li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
     ul.append(li);
@@ -1689,11 +1786,11 @@ function touch() {
 }
 function applyHist(from, to) {
   settle();
-  const e = from.pop(); if (!e) { toast(from === undoS ? 'Nichts mehr rückgängig zu machen.' : 'Nichts zum Wiederholen.'); return; }
+  const e = from.pop(); if (!e) { toast(T(from === undoS ? 'Nichts mehr rückgängig zu machen.' : 'Nichts zum Wiederholen.')); return; }
   to.push({ id: e.id, prev: clone(state.songs[e.id] || null) });
   if (e.prev) { e.prev.updated = Date.now(); state.songs[e.id] = e.prev; state.cur = e.id; pushRemote(e.prev); for (const n of Object.keys(e.prev.images || {})) pushImage(e.prev, n); }
   else { const gone = state.songs[e.id]; delete state.songs[e.id]; if (gone) dropRemote(gone); if (state.cur === e.id) state.cur = Object.keys(state.songs)[0]; }
-  if (!Object.keys(state.songs).length) { const n = blank(); n.title = 'Neues Lied'; state.songs[n.id] = n; state.cur = n.id; }
+  if (!Object.keys(state.songs).length) { const n = blank(); n.title = T('Neues Lied'); state.songs[n.id] = n; state.cur = n.id; }
   base[e.id] = clone(state.songs[e.id] || null);
   saveLocal(); renderList(); loadForm(); updUndo();
 }
@@ -1710,9 +1807,9 @@ document.addEventListener('keydown', ev => {
 // Transponieren
 function renderTrans() {
   const s = song(), t = s.transpose || 0;
-  $('tKey').textContent = (t > 0 ? '+' : t < 0 ? '−' : '±') + Math.abs(t) + (t ? ' Halbt.' : '');
+  $('tKey').textContent = (t > 0 ? '+' : t < 0 ? '−' : '±') + Math.abs(t) + (t ? T(' Halbt.') : '');
   const k = LS.keyLabel(s);
-  $('tInfo').textContent = s.key ? (t ? 'Tonart jetzt ' + k + ' (Original ' + LS.keyLabel({ ...s, transpose: 0 }) + ')' : 'Tonart ' + k) : 'Original-Tonart eintragen für passende ♯/♭';
+  $('tInfo').textContent = s.key ? (t ? T('Tonart jetzt {k} (Original {o})', { k, o: LS.keyLabel({ ...s, transpose: 0 }) }) : T('Tonart {k}', { k })) : T('Original-Tonart eintragen für passende ♯/♭');
 }
 function tr(d) { const s = song(); s.transpose = ((((s.transpose || 0) + d) % 12) + 12 + 6) % 12 - 6; renderTrans(); touch(); }
 $('tUp').onclick = () => tr(1); $('tDown').onclick = () => tr(-1); $('tReset').onclick = () => { song().transpose = 0; renderTrans(); touch(); };
@@ -1736,9 +1833,9 @@ $('fImg').onchange = async () => {
     let n = 1; while (s.images[n]) n++;
     s.images[n] = im;
     const ta = $('body'); const pos = ta.selectionStart || 0;
-    ta.setRangeText((pos && ta.value[pos - 1] !== '\n' ? '\n' : '') + '{bild:' + n + '}\n', pos, pos, 'end');
+    ta.setRangeText((pos && ta.value[pos - 1] !== '\n' ? '\n' : '') + '{' + T('bild') + ':' + n + '}\n', pos, pos, 'end');
     s.body = ta.value; renderImgs(); touch(); pushImage(s, n);
-  } catch (e) { toast('Das Bild ließ sich nicht laden.'); }
+  } catch (e) { toast(T('Das Bild ließ sich nicht laden.')); }
 };
 function loadImg(file) {
   return new Promise((res, rej) => {
@@ -1760,7 +1857,7 @@ function renderImgs() {
   const box = $('imgs'); box.textContent = ''; const s = song();
   for (const [n, im] of Object.entries(s.images || {})) {
     const fg = document.createElement('figure'), i = document.createElement('img'), cap = document.createElement('div'), del = document.createElement('button');
-    i.src = im.src; i.alt = 'Notenbild ' + n; cap.textContent = '{bild:' + n + '}'; del.textContent = 'entfernen';
+    i.src = im.src; i.alt = T('Bild') + ' ' + n; cap.textContent = '{' + T('bild') + ':' + n + '}'; del.textContent = T('entfernen');
     del.onclick = () => { delete s.images[n]; renderImgs(); touch(); dropImage(s, n); };
     fg.append(i, cap, del); box.append(fg);
   }
@@ -1772,11 +1869,11 @@ function schedule(ms) { clearTimeout(schedT); schedT = setTimeout(renderPreview,
 const NS = 'http://www.w3.org/2000/svg';
 function renderPreview() {
   const s = song(); let pages;
-  try { pages = E.layout(s, F); } catch (e) { $('note').textContent = 'Fehler in der Vorschau: ' + e.message; return; }
+  try { pages = E.layout(s, F); } catch (e) { $('note').textContent = T('Fehler in der Vorschau: ') + e.message; return; }
   lastPages = pages;
   const box = $('pages'); box.textContent = '';
   for (const p of pages) {
-    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${p.W} ${p.H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Seitenvorschau');
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${p.W} ${p.H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('Seitenvorschau'));
     for (const o of p.items) {
       let el;
       if (o.t === 'text') {
@@ -1807,7 +1904,7 @@ function renderPreview() {
     }
     box.append(svg);
   }
-  $('note').textContent = pages.length + (pages.length === 1 ? ' Seite' : ' Seiten') + ' · A4 ' + (s.orient === 'l' ? 'quer' : 'hoch');
+  $('note').textContent = pages.length + ' ' + T(pages.length === 1 ? 'Seite' : 'Seiten') + ' · A4 ' + T(s.orient === 'l' ? 'quer' : 'hoch');
 }
 
 // ---------- Dateien ----------
@@ -1816,37 +1913,37 @@ const safeName = s => (s || 'Liedblatt').replace(/[\\/:*?"<>|#&']/g, '').replace
 async function saveFile(name, data, mime) {
   if (DL) {
     try { await DL.save({ filename: name, data }); return; }
-    catch (e) { if (e && e.code === 'declined') return; if (e && (e.code === 'rate_limited')) { toast('Bitte kurz warten und noch einmal versuchen.'); return; } }
+    catch (e) { if (e && e.code === 'declined') return; if (e && (e.code === 'rate_limited')) { toast(T('Bitte kurz warten und noch einmal versuchen.')); return; } }
   }
   try {
     const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  } catch (e) { toast('Speichern ist hier nicht möglich.'); }
+  } catch (e) { toast(T('Speichern ist hier nicht möglich.')); }
 }
 $('bPdf').onclick = () => {
   const s = song(); const pages = lastPages || E.layout(s, F);
   try {
     const doc = LS.toPDF(JS, F, s, pages);
     saveFile(safeName(s.title) + '.pdf', doc.output('blob'), 'application/pdf');
-  } catch (e) { toast('PDF fehlgeschlagen: ' + e.message); }
+  } catch (e) { toast(T('PDF fehlgeschlagen: ') + e.message); }
 };
 $('bCho').onclick = () => saveFile(safeName(song().title) + '.txt', LS.toChordPro(song()), 'text/plain');
-$('mCopy').onclick = async () => { $('menu').classList.remove('on'); try { await navigator.clipboard.writeText(LS.toChordPro(song())); toast('ChordPro-Text kopiert.'); } catch (e) { toast('Kopieren wurde vom Browser abgelehnt.'); } };
+$('mCopy').onclick = async () => { $('menu').classList.remove('on'); try { await navigator.clipboard.writeText(LS.toChordPro(song())); toast(T('ChordPro-Text kopiert.')); } catch (e) { toast(T('Kopieren wurde vom Browser abgelehnt.')); } };
 $('kCopy').onclick = () => {
   const c = song(); if (!isCourse(c.id)) return;
   settle(); const s = JSON.parse(JSON.stringify(c)); s.id = uid(); s.kurs = ''; s.updated = Date.now();
   record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s);
   for (const k of Object.keys(s.images || {})) pushImage(s, k);
-  toast('„' + (s.title || 'Ohne Titel') + '“ ist jetzt in Deinen Liedern.');
+  toast(T('„{t}“ ist jetzt in Deinen Liedern.', { t: s.title || T('Ohne Titel') }));
 };
 $('mKurs').onclick = () => {
   $('menu').classList.remove('on');
   const list = Object.values(state.songs).filter(s => s.kurs === '1');
-  if (!list.length) { toast('Noch kein Lied vorgemerkt – bei „Für Kursliste“ auf „vormerken“ stellen.'); return; }
+  if (!list.length) { toast(T('Noch kein Lied vorgemerkt – bei „Für Kursliste“ auf „vormerken“ stellen.')); return; }
   const out = list.map(s => { const o = JSON.parse(JSON.stringify(s)); delete o.kurs; o.transpose = 0; return o; });
   saveFile('kursliste.json', JSON.stringify({ liedblatt: 1, kursliste: true, songs: out }, null, 1), 'application/json');
-  toast(list.length + (list.length === 1 ? ' Lied' : ' Lieder') + ' in kursliste.json gespeichert.');
+  toast(T(list.length === 1 ? '{n} Lied in kursliste.json gespeichert.' : '{n} Lieder in kursliste.json gespeichert.', { n: list.length }));
 };
 // Kurs-Liederliste vom Server laden (nur auf einer echten Webadresse, z. B. GitHub Pages)
 if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {
@@ -1865,9 +1962,9 @@ $('mImport').onchange = async ev => {
     try {
       if (/^\s*\{\s*"liedblatt"/.test(txt)) { const d = JSON.parse(txt); for (const s of Object.values(d.songs || {})) { if (!state.songs[s.id] || (s.updated || 0) > (state.songs[s.id].updated || 0)) { state.songs[s.id] = s; pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); n++; } } }
       else { const s = fromChordPro(txt, f.name); state.songs[s.id] = s; state.cur = s.id; pushRemote(s); n++; }
-    } catch (e) { toast('„' + f.name + '“ konnte nicht gelesen werden.'); }
+    } catch (e) { toast(T('„{f}“ konnte nicht gelesen werden.', { f: f.name })); }
   }
-  ev.target.value = ''; saveLocal(); renderList(); loadForm(); if (n) toast(n + (n === 1 ? ' Lied geladen.' : ' Lieder geladen.'));
+  ev.target.value = ''; saveLocal(); renderList(); loadForm(); if (n) toast(T(n === 1 ? '{n} Lied geladen.' : '{n} Lieder geladen.', { n }));
 };
 function fromChordPro(txt, fname) {
   const s = blank(); const body = [];
@@ -1879,21 +1976,42 @@ function fromChordPro(txt, fname) {
   }
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
-$('bNew').onclick = () => { settle(); const s = blank(); s.title = 'Neues Lied'; if (document.body.classList.contains('easy')) s.minor = 'm'; record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG === 'en') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
 let delArm = 0;
 $('mDel').onclick = () => {
-  if (Date.now() - delArm > 4000) { delArm = Date.now(); $('mDel').textContent = 'Wirklich löschen? Nochmal tippen'; return; }
-  delArm = 0; $('mDel').textContent = 'Lied löschen'; $('menu').classList.remove('on');
+  if (Date.now() - delArm > 4000) { delArm = Date.now(); $('mDel').textContent = T('Wirklich löschen? Nochmal tippen'); return; }
+  delArm = 0; $('mDel').textContent = T('Lied löschen'); $('menu').classList.remove('on');
   settle(); const s = song(); record(s.id, clone(s)); delete state.songs[s.id]; base[s.id] = null; dropRemote(s);
-  if (!Object.keys(state.songs).length) { const n = blank(); n.title = 'Neues Lied'; state.songs[n.id] = n; }
-  state.cur = Object.keys(state.songs)[0]; saveLocal(); renderList(); loadForm(); toast('„' + (s.title || 'Ohne Titel') + '“ gelöscht.');
+  if (!Object.keys(state.songs).length) { const n = blank(); n.title = T('Neues Lied'); state.songs[n.id] = n; }
+  state.cur = Object.keys(state.songs)[0]; saveLocal(); renderList(); loadForm(); toast(T('„{t}“ gelöscht.', { t: s.title || T('Ohne Titel') }));
 };
 $('bMore').onclick = ev => { ev.stopPropagation(); $('menu').classList.toggle('on'); };
 document.addEventListener('click', ev => { if (!$('menu').contains(ev.target) && ev.target !== $('bMore')) $('menu').classList.remove('on'); });
 const wide = () => matchMedia('(min-width:901px)').matches;
 function setListHidden(hide) { document.querySelector('main').classList.toggle('nolist', hide); $('bList').classList.toggle('on', !hide && wide()); try { localStorage.setItem('liedblatt.nolist', hide ? '1' : ''); } catch (e) { } }
 { let h0 = false; try { h0 = localStorage.getItem('liedblatt.nolist') === '1'; } catch (e) { } setListHidden(h0); }
+// Sprache: Beschriftungen der Oberfläche
+const I18N = { txt: [], att: [] };
+(function collect() {
+  const skip = el => el.closest('script,style,textarea,svg,#songs,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN_DICT[t] != null && !skip(n.parentElement)) I18N.txt.push({ n, de: n.nodeValue, t }); }
+  for (const el of document.body.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const v = el.getAttribute(a); if (v && EN_DICT[v] != null && !skip(el)) I18N.att.push({ el, a, de: v }); }
+})();
+function applyLang(l) {
+  LANG = l === 'en' ? 'en' : 'de';
+  document.documentElement.lang = LANG; document.body.classList.toggle('lang-en', LANG === 'en');
+  for (const x of I18N.txt) x.n.nodeValue = LANG === 'en' ? x.de.replace(x.t, EN_DICT[x.t]) : x.de;
+  for (const x of I18N.att) x.el.setAttribute(x.a, LANG === 'en' ? EN_DICT[x.de] : x.de);
+  $('mLang').textContent = LANG === 'en' ? 'Deutsch' : 'English';
+  if (LS.setLang) LS.setLang(LANG);
+  try { localStorage.setItem(KEY + '.lang', LANG); } catch (e) { }
+  setStatus(lastStatus); renderList(); renderTrans(); renderImgs(); schedule(0);
+}
+applyLang(LANG);
+$('mLang').onclick = () => { $('menu').classList.remove('on'); applyLang(LANG === 'en' ? 'de' : 'en'); };
+
 // Easy / Plus: ändert nur die Eingabemaske, nie das Lied
 const MODE_KEY = KEY + '.mode', DEFAULT_MODE = 'easy';
 function setMode(m) {
@@ -1918,10 +2036,10 @@ $('cNew').onclick = () => {
   const lines = $('cOut').value.split('\n'); const s = blank();
   while (lines.length && !lines[0].trim()) lines.shift();
   if (lines.length && !/[\[|]/.test(lines[0]) && !/:$/.test(lines[0].trim())) s.title = lines.shift().trim();
-  s.body = lines.join('\n').replace(/^\n+/, ''); s.title = s.title || 'Neues Lied';
+  s.body = lines.join('\n').replace(/^\n+/, ''); s.title = s.title || T('Neues Lied');
   settle(); record(s.id, null); base[s.id] = clone(s);
   state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s);
-  $('conv').classList.remove('on'); $('cIn').value = ''; $('cOut').value = ''; toast('Umgewandelt – bitte Akkordpositionen in der Vorschau prüfen.');
+  $('conv').classList.remove('on'); $('cIn').value = ''; $('cOut').value = ''; toast(T('Umgewandelt – bitte Akkordpositionen in der Vorschau prüfen.'));
 };
 $('cIns').onclick = () => {
   const ta = $('body'), p = ta.selectionStart || ta.value.length;
@@ -1937,10 +2055,10 @@ function pushRemote(s) {
   clearTimeout(pending[s.id]);
   pending[s.id] = setTimeout(async () => { try { await COL.doc(s.id).set(strip(s)); setStatus('gespeichert'); } catch (e) { setStatus(e && e.code === 'quota_exceeded' ? 'Speicher voll' : 'nur auf diesem Gerät'); } }, 900);
 }
-async function pushImage(s, n) { if (!IMGCOL) return; try { await IMGCOL.doc(s.id + '_' + n).set({ song: s.id, n: String(n), ...s.images[n] }); } catch (e) { toast('Notenbild nur auf diesem Gerät gespeichert (zu groß für den Abgleich).'); } }
+async function pushImage(s, n) { if (!IMGCOL) return; try { await IMGCOL.doc(s.id + '_' + n).set({ song: s.id, n: String(n), ...s.images[n] }); } catch (e) { toast(T('Bild nur auf diesem Gerät gespeichert (zu groß für den Abgleich).')); } }
 function dropImage(s, n) { if (IMGCOL) IMGCOL.doc(s.id + '_' + n).delete().catch(() => { }); }
 function dropRemote(s) { if (!COL) return; COL.doc(s.id).delete().catch(() => { }); for (const n of Object.keys(s.images || {})) dropImage(s, n); }
-function setStatus(m) { $('status').textContent = m; }
+var lastStatus = ''; function setStatus(m) { lastStatus = m; $('status').textContent = T(m); }
 (async () => {
   if (!window.claude || !window.claude.use) { setStatus('im Browser gespeichert'); return; }
   try {
