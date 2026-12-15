@@ -143,7 +143,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <label class="plus kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten (Klavier)</option></select></label>
       <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
-      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Akkorde in Noten</option></select></label>
+      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
       <label class="plus">Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
       <label class="plus">Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
@@ -206,7 +206,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
       <p>Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
       <p>„Noten (Klavier)“ zeigt alle Akkorde oben im Klaviersystem: rechts die Lage mit Stimmführung (drei Töne ab c'), links der Grundton bzw. bei <code>C/E</code> der Basston, als halbe Noten ohne Rhythmus.</p>
-      <p class="plus">Unter „Ausgabe“ → „Akkorde in Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt, ohne Text – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche.</p>
+      <p class="plus">Unter „Ausgabe“ → „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Noten mit Text“ setzt zusätzlich den Liedtext unter jeden Takt.</p>
       <p class="plus">Unter „Ausgabe“ gibt es außerdem „Akkorde und Griffbilder“: die Akkordstruktur ohne Text, mit einem Griffbild über jedem Akkord (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
@@ -248,7 +248,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Choose guitar or keyboard under “Chord diagrams”. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
       <p>With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
       <p>“Notation (piano)” shows all chords at the top on a grand staff: the right hand in the voice-led position (three notes from middle C up), the left hand with the root or, for <code>C/E</code>, the bass note – half notes without rhythm.</p>
-      <p class="plus">“Output” → “Chords in notation” shows the whole chord progression of the song on a grand staff in the same way, section by section, without lyrics – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines.</p>
+      <p class="plus">“Output” → “Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. “Notation with lyrics” also puts the lyrics under each bar.</p>
       <p class="plus">“Output” also offers “Chords and diagrams”: the chord structure without lyrics, with a diagram above every chord (guitar if nothing is selected under “Chord diagrams”).</p>
       <div class="plus">
       <h3>Time signature and changes</h3>
@@ -1263,25 +1263,35 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           durs(sp.s, e, d).forEach((k, j) => ev.push({ tk: sp.tk, kind: k, sym: j === 0 && !!sp.tk && nm !== lastName }));
           if (nm) lastName = nm;
         });
-        return { ev, l: b ? b.l : null, r: b ? (b.r || '|') : '|', ts: b && b.ts ? b.ts : null, pick };
+        return { ev, l: b ? b.l : null, r: b ? (b.r || '|') : '|', ts: b && b.ts ? b.ts : null, pick, row: curRow };
       };
+      let curRow = -1;
       const sec = () => secs[secs.length - 1];
-      for (const r of rows0) {
+      const segTxt = segs => segs.map(sg => sg.text || '').join('').replace(/\s+/g, ' ').trim();
+      for (let ri = 0; ri < rows0.length; ri++) {
+        const r = rows0[ri]; curRow = ri;
         if (r.type === 'head') { secs.push({ head: r.text, bars: [] }); lastName = null; continue; }
         if (r.type === 'grid') {
+          // Textzeile unter dem Raster: Text je Takt, Auftakt-Text davor
+          let gl = null, glPre = '';
+          const g = rows0[ri + 1];
+          if (g && g.type === 'glyr') { gl = g.bars.slice(); const pi = g.raw.indexOf('|'); if (pi > 0 && (r.pick || g.bars.length > r.bars.length)) { glPre = g.raw.slice(0, pi).replace(/\//g, ' ').trim(); gl = splitBars(g.raw.slice(pi)).map(b => b.c.trim()); } }
+          const n0 = sec().bars.length;
           const toks = arr => arr.filter(t => !TS_RX.test(t));
           if (r.pick) { const pt = r.pick.split(/\s+/).filter(Boolean); const sp = []; pt.forEach((t, i) => { const c = chordTok(t); if (c) { sp.push({ s: i, tk: c }); prev = c; } }); if (sp.length) sec().bars.push(mkBar(sp.map(x => ({ ...x, s: x.s - sp[0].s })), pt.length - sp[0].s, (cur || { d: 4 }).d, null, true)); }
           for (const b of r.bars) {
             if (b.ts) cur = b.ts;
             const tk = toks(b.toks); if (!cur) cur = { n: tk.length || 4, d: 4 };
             if (!firstTs) firstTs = cur;
-            if (tk.length === 1 && (tk[0] === '%' || tk[0] === '*') && sec().bars.length) { const pb = sec().bars[sec().bars.length - 1]; sec().bars.push({ ...pb, ev: pb.ev.map(e => ({ ...e, sym: false })), l: b.l, r: b.r || '|', ts: b.ts }); continue; }
+            if (tk.length === 1 && (tk[0] === '%' || tk[0] === '*') && sec().bars.length) { const pb = sec().bars[sec().bars.length - 1]; sec().bars.push({ ...pb, ev: pb.ev.map(e => ({ ...e, sym: false })), l: b.l, r: b.r || '|', ts: b.ts, row: ri, txt: undefined, pre: undefined }); continue; }
             const n = tk.length || cur.n, sp = [], before = prev;
             tk.forEach((t, i) => { const c = chordTok(t); if (c) { sp.push({ s: i, tk: c }); prev = c; } });
             if (!sp.length || sp[0].s > 0) sp.unshift({ s: 0, tk: before });
             sec().bars.push(mkBar(sp, n, cur.d, b));
           }
+          if (gl) { const nb = sec().bars.slice(n0).filter(b => !b.pick); nb.forEach((b, k) => { if (gl[k]) b.txt = gl[k]; }); if (glPre && nb[0]) nb[0].pre = glPre; }
         } else if (r.type === 'bars') {
+          const n0 = sec().bars.length;
           for (const b of r.bars) {
             if (b.ts) cur = b.ts;
             if (!cur) cur = { n: 4, d: 4 };
@@ -1292,10 +1302,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (!ch.length) sp.push({ s: 0, tk: before });
             else { const lead = b.segs.length && b.segs[0].chord == null && b.segs[0].text.trim(); if (lead) sp.push({ s: 0, tk: before }); ch.forEach((c, i) => { const k = lead ? i + 1 : i, tot = lead ? ch.length + 1 : ch.length; sp.push({ s: Math.floor(k * n / tot), tk: c }); }); prev = ch[ch.length - 1]; }
             const uniq = sp.filter((x, i) => i === 0 || x.s > sp[i - 1].s);
-            sec().bars.push(mkBar(uniq, n, cur.d, b));
+            const nb = mkBar(uniq, n, cur.d, b); nb.txt = segTxt(b.segs); sec().bars.push(nb);
           }
+          if (r.pick && sec().bars[n0]) { const t = segTxt(parseSegs(r.pick)); if (t) sec().bars[n0].pre = t; }
         } else if (r.type === 'chords') {
-          for (const sg of r.segs) { const c = chordTok(sg.chord); if (!c) continue; const nm = chordName(c, song); sec().bars.push({ ev: [{ tk: c, kind: 'h', sym: true }], r: null, free: true }); lastName = nm; prev = c; }
+          let pre = '';
+          for (const sg of r.segs) {
+            const c = chordTok(sg.chord);
+            if (!c) { const lb = sec().bars[sec().bars.length - 1]; if (lb && lb.free && lb.row === ri) lb.txt = ((lb.txt || '') + ' ' + (sg.text || '')).trim(); else pre += sg.text || ''; continue; }
+            const nm = chordName(c, song); sec().bars.push({ ev: [{ tk: c, kind: 'h', sym: true }], r: null, free: true, txt: (sg.text || '').trim(), row: ri, pre: pre.trim() || undefined }); pre = ''; lastName = nm; prev = c;
+          }
         }
       }
       return { secs: secs.filter(s => s.bars.length || s.head), ts: tsOf(song.time) || firstTs };
@@ -1303,6 +1319,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     // Klaviersysteme setzen. bars: Takte eines Abschnitts; o: { key, ts (Taktart vorn zeigen), vo: Lagen, tones, first }
     function scoreSystems(bars, ML, CW, S, song, cp, o) {
       const out = [], xs = ML + 2.6, xe = ML + CW, kmap = keyMap(o.key);
+      o = { ...o, lyr: o.lyr && bars.some(b => b.txt || b.pre) };
       const ySym = cp * MM * 0.95;
       // Töne je Ereignis, Vorzeichen nach Takt-Regel
       for (const b of bars) {
@@ -1319,8 +1336,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let maxTop = 38;
       for (const b of bars) for (const e of b.ev) if (e.tre) { const st = e.tre.map(h => h.step), top = Math.max(...st), bot = Math.min(...st); const up = !((top - 34) >= (34 - bot)); maxTop = Math.max(maxTop, top + (up ? 7 : 1)); }
       const yT = ySym + 3.2 + Math.max(0, (maxTop - 38) * SP / 2 + (maxTop > 38 ? 0.6 : 0));
-      const yB = yT + 4 * SP + 7.6, H = yB + 4 * SP + 3.2;
+      const yB = yT + 4 * SP + 7.6, yL = yB + 4 * SP + 7.2, H = o.lyr ? yL + 3.4 : yB + 4 * SP + 3.2;
       const yTr = s => yT + (38 - s) * SP / 2, yBa = s => yB + (26 - s) * SP / 2;
+      const LP = o.lp || 12;
+      const lyrSegs = t => (t || '').includes('/') ? t.split('/').map(x => x.trim()) : (t || '').trim().split(/\s+/).filter(Boolean);
       const ksN = o.key ? Math.abs(o.key) : 0, ksW = ksN ? ksN * (o.key > 0 ? 1.0 : 0.9) * SP + 1.2 : 0;
       const tsW = ts => ts ? Math.max(...String(ts.n).split('').map(c => TSW[+c] * String(ts.n).length), ...String(ts.d).split('').map(c => TSW[+c] * String(ts.d).length)) * SP + 1.6 : 0;
       const tsDrawM = (it, ts, x) => {
@@ -1341,16 +1360,41 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           b.w += e.w;
         }
         b.w += b.free ? 0 : 0.6;
+        b.extra = 0;
       }
+      bars.forEach((b, i) => {
+        // Platz für den Text, auch für den Auftakt des nächsten Takts
+        const nx = bars[i + 1], preW = o.lyr && nx && nx.pre ? tw('AS', 'normal', LP, nx.pre) + 1.4 : 0;
+        b.preNext = preW;
+        if (o.lyr && (b.txt || preW)) { const sg = lyrSegs(b.txt).filter(Boolean); const need = sg.reduce((a, x) => a + tw('AS', 'normal', LP, x), 0) + 1.6 * Math.max(0, sg.length - 1) + 4.2 + preW; if (need > b.w) { b.extra = need - b.w; b.w = need; } }
+      });
       const prefix = withTs => 1.0 + 2.74 * SP + 1.4 + ksW + (withTs ? tsW(o.ts) : 0) + 0.6;
-      // Systeme füllen
-      const systems = []; let curS = [], used = 0, firstSys = true;
-      for (const b of bars) {
-        const avail = xe - xs - prefix(firstSys && o.ts);
-        if (curS.length && used + b.w > avail) { systems.push({ bars: curS, ts: firstSys && o.ts }); firstSys = false; curS = []; used = 0; }
-        curS.push(b); used += b.w;
+      // Systeme füllen: höchstens 4 Takte, gleichmäßig verteilt (5 → 3 + 2, 6 → 3 + 3)
+      const cnt = b => (b.free || b.pick) ? 0 : 1, nB = bars.reduce((a, b) => a + cnt(b), 0);
+      const fillOf = (list, target) => {
+        const sys = []; let curS = [], used = 0, n = 0, firstSys = true;
+        for (const b of list) {
+          const avail = xe - xs - prefix(firstSys && o.ts);
+          if (curS.length && (used + b.w > avail || (cnt(b) && n + 1 > target))) { sys.push({ bars: curS, ts: firstSys && o.ts }); firstSys = false; curS = []; used = 0; n = 0; }
+          curS.push(b); used += b.w; n += cnt(b);
+        }
+        if (curS.length) sys.push({ bars: curS, ts: firstSys && o.ts });
+        return sys;
+      };
+      // Zeilen des Rasters als Phrasen: kurze Zeilen bis 4 Takte zusammenlegen, lange ausgewogen teilen
+      const balanced = grp => { let res = null; const n = grp.reduce((a, b) => a + cnt(b), 0); for (let m = Math.max(1, Math.ceil(n / 4)); m <= Math.max(1, n); m++) { const t = fillOf(grp, Math.ceil(n / m)); if (t.length <= m) { res = t; break; } } return res || fillOf(grp, 4); };
+      const groups = []; for (const b of bars) { const g = groups[groups.length - 1]; if (g && g.row === b.row) g.bars.push(b); else groups.push({ row: b.row, bars: [b] }); }
+      const availAll = xe - xs - prefix(o.ts);
+      const parts = []; let curP = [], curN = 0, curW = 0;
+      const flushP = () => { if (curP.length) parts.push(curP); curP = []; curN = 0; curW = 0; };
+      for (const g of groups) {
+        const n = g.bars.reduce((a, b) => a + cnt(b), 0), w = g.bars.reduce((a, b) => a + b.w, 0);
+        if (n > 4 || w > availAll || g.bars.every(b => b.free)) { flushP(); for (const t of (g.bars.every(b => b.free) ? fillOf(g.bars, 99) : balanced(g.bars))) parts.push(t.bars); continue; }
+        if (curP.length && (curN + n > 4 || curW + w > availAll)) flushP();
+        curP.push(...g.bars); curN += n; curW += w;
       }
-      if (curS.length) systems.push({ bars: curS, ts: firstSys && o.ts });
+      flushP();
+      let systems = parts.map((p, i) => ({ bars: p, ts: i === 0 && o.ts }));
       const thin = 0.16 * SP, thick = 0.5 * SP;
       const barline = (it, kind, x) => {
         const y1 = yT, y2 = yB + 4 * SP, L = (xx, w) => it.push({ t: 'line', x1: xx, y1, x2: xx, y2, w, col: INK });
@@ -1365,7 +1409,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       systems.forEach((sy, si) => {
         const it = [], last = si === systems.length - 1;
         const nat = sy.bars.reduce((a, b) => a + b.w, 0), x0 = xs + prefix(sy.ts), avail = xe - x0;
-        const just = !last || nat >= avail * 0.5;
+        const just = !last || !sy.bars.every(b => b.free) || nat >= avail * 0.5;
         const totalGap = sy.bars.reduce((a, b) => a + b.ev.reduce((x, e) => x + e.gap, 0), 0);
         const k = just && totalGap ? Math.max(1, (avail - nat + totalGap) / totalGap) : 1;
         const endX = just ? xe : Math.min(xe, x0 + nat + 1.5);
@@ -1381,10 +1425,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         { const fe = sy.bars.flatMap(b => b.ev).find(e => e.tk); if (fe && !fe.sym) fe.sym = true; }
         sy.bars.forEach((b, bi) => {
           if (b.l === '|:' && bi === 0) { barline(it, '|:', x - 0.4); x += 1.6; }
+          if (o.lyr && b.pre) it.push({ t: 'text', x: x - 1.2, y: yL, s: b.pre, f: 'AS', st: 'normal', pt: LP, col: INK, al: 'right' });
           x += 2.4;
           if (b.ts && !b.first) { tsDrawM(it, b.ts, x - 0.6); x += tsW(b.ts); }
+          const tx0 = x;
           for (const e of b.ev) {
-            const ew = e.nat + e.gap * k, step = Math.max(ew, e.w - e.gap + e.gap * k);
+            const ew = e.nat + e.gap * k, step = Math.max(ew, e.w - e.gap + e.gap * k) + (b.extra || 0) / b.ev.length;
             if (!e.tk) { restGlyph(it, e.kind, x, yTr, 34); restGlyph(it, e.kind, x, yBa, 22); }
             else {
               const w1 = engraveChord([], e.tre, 0, yTr, 34, 30, 38, e.kind), w2 = engraveChord([], e.bas, 0, yBa, 22, 18, 26, e.kind);
@@ -1393,6 +1439,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               if (e.sym) it.push(...chordRun(e.tk, x + Math.max(w1, w2) - (KIND[e.kind] && KIND[e.kind].dot ? 0.9 * SP : 0) - NW - (KIND[e.kind] && KIND[e.kind].flag ? 1.0 * SP : 0), ySym, cp, S, song).it);
             }
             x += step;
+          }
+          if (o.lyr && b.txt) {
+            // Text unter dem Takt: Zählzeiten (/) oder Wörter gleichmäßig verteilt, notfalls kleiner
+            const sg = lyrSegs(b.txt), x1 = tx0, x2 = (b.free ? x : (bi === sy.bars.length - 1 && just ? xe : x + 0.6)) - 1.0 - (bi < sy.bars.length - 1 ? b.preNext || 0 : 0), st = (x2 - x1) / Math.max(sg.length, 1);
+            const place = q => { const outp = []; let end = -1; sg.forEach((w, j) => { if (!w) return; const xx = Math.max(x1 + j * st, end + 1.4); outp.push([xx, w]); end = xx + tw('AS', 'normal', q, w); }); return { outp, end }; };
+            let q = LP, pl = place(q);
+            for (let f = 0.95; f >= 0.7 && pl.end > x2 + 0.6; f -= 0.05) { q = LP * f; pl = place(q); }
+            pl.outp.forEach(([xx, w]) => it.push({ t: 'text', x: xx, y: yL, s: w, f: 'AS', st: 'normal', pt: q, col: INK }));
           }
           if (!b.free) {
             x += 0.6;
@@ -1626,7 +1680,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         }
       }
       let lastGrid = null;
-      const NOTESV = song.view === 'notes';
+      const NOTESV = song.view === 'notes' || song.view === 'notesT';
       rows.forEach((r, i) => {
         if (NOTESV) return;
         const si = secOf[i];
@@ -1786,7 +1840,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let curT = sc.ts;
             for (const b of sx.bars) { if (b.ts) { b.first = firstBar && !b.free; } firstBar = firstBar && b.free; }
             const showTs = sx === sc.secs.find(s => s.bars.some(b => !b.free)) ? sc.ts : null;
-            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
+            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', lp: lp * 0.92 }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
           }
         }
       }
@@ -2000,7 +2054,7 @@ const EN_DICT = {
   'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
   'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where',
   'oben (Überblick)': 'at the top (overview)', 'im Lied': 'in the song', 'Ausgabe': 'Output', 'Text und Akkorde': 'Lyrics and chords', 'Akkorde': 'Chords',
-  'Akkorde und Griffbilder': 'Chords and diagrams', 'Noten (Klavier)': 'Notation (piano)', 'Akkorde in Noten': 'Chords in notation', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
+  'Akkorde und Griffbilder': 'Chords and diagrams', 'Noten (Klavier)': 'Notation (piano)', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
   'Takte pro Zeile': 'Bars per line', 'Taktart': 'Time signature', 'Schriftgröße': 'Font size', 'Transponieren': 'Transpose',
   'Einen Halbton tiefer': 'One semitone down', 'Einen Halbton höher': 'One semitone up',
   'Akkord an der Schreibmarke': 'Chord at the cursor', 'eine Zählzeit': 'one beat', 'Taktstrich': 'Bar line', 'Wiederholung Anfang': 'Start repeat',
