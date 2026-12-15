@@ -1519,31 +1519,32 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     }
 
     // ---------- Stimmführung Wechsel für Wechsel (Viterbi über die ganze Akkordfolge) ----------
-    // evs: Akkordnamen in Spielreihenfolge; gibt je Ereignis eine Lage zurück
+    // Tonumfang im Violinschlüssel: höchstens zwei Hilfslinien (a bis c''')
+    const NLO = 57, NHI = 84;
     function voicePath(evs, tonesOf, o) {
-      const two = !!o.two, lo = o.lo, hi = o.hi, center = o.center, cw = o.cw;
+      const two = !!o.two, lo = o.lo, hi = o.hi;
       const cache = {};
       const candsFor = (n, i) => {
-        let c = cache[n] || (cache[n] = two ? kbCands2(tonesOf[n], lo, hi) : kbCands(kbPcs(tonesOf[n], 'k'), lo, hi));
-        if (o.ref && o.ref[i]) {
-          const rv = o.ref[i], rm = (rv[0] + rv[rv.length - 1]) / 2, rp = rv.map(x => x % 12);
-          const f = c.filter(v => { const m = (v[0] + v[v.length - 1]) / 2; return (o.dm > 0 ? m > rm : m < rm) && !v.every(x => rp.includes(x % 12)); });
-          if (f.length) c = f;
-        }
-        return c;
+        if (o.forced && o.forced[i]) return [o.forced[i]];
+        return cache[n] || (cache[n] = two ? kbCands2(tonesOf[n], lo, hi) : kbCands(kbPcs(tonesOf[n], 'k'), lo, hi));
       };
+      if (o.ref) o.refMid = o.ref.reduce((x, v) => x + (v[0] + v[v.length - 1]) / 2, 0) / o.ref.length;
       const own = (v, i) => {
         const mid = (v[0] + v[v.length - 1]) / 2;
         let c = (v.pen || 0);
-        if (o.ref && o.ref[i]) { c += Math.abs(mid - (o.refMid + o.dm)) * 0.12; }
-        else c += Math.abs(mid - center) * cw;
-        if (i === 0 && two && v.third === false) c += 40;
-        if (i === 0 && !two && v[0] % 12 !== tonesOf[evs[0]].root) c += 1.5;
+        if (o.ref && o.ref[i]) {
+          // andere Lage: eigene Linie um die gewünschte Höhe; anders als die normale Lage ist nur ein Wunsch
+          const rv = o.ref[i], rm = (rv[0] + rv[rv.length - 1]) / 2, rp = rv.map(x => x % 12);
+          c += Math.abs(mid - (o.refMid + o.dm)) * 0.12;
+          if (o.dm > 0 ? mid <= rm : mid >= rm) c += 2.5;
+          if (v.every(x => rp.includes(x % 12))) c += 1.5;
+        } else c += Math.abs(mid - o.center) * o.cw;
+        if (i === 0 && two && v.third === false) c += o.ref ? 3 : 40;
+        if (i === 0 && !two && !o.ref && v[0] % 12 !== tonesOf[evs[0]].root) c += 1.5;
         return c;
       };
       // Bewegung: kleine Schritte billig, Sprünge über einen Ganzton hinaus teurer
       const move = (a, b) => { let d = 0; for (let k = 0; k < a.length; k++) { const x = Math.abs(a[k] - b[k]); d += x + Math.max(0, x - 2) * 0.6; } return d; };
-      if (o.ref) o.refMid = o.ref.reduce((x, v) => x + (v[0] + v[v.length - 1]) / 2, 0) / o.ref.length;
       const C = evs.map((n, i) => candsFor(n, i));
       if (C.some(c => !c.length)) return null;
       let cost = C[0].map(v => own(v, 0)), back = [];
@@ -1551,7 +1552,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const nc = [], bk = [];
         for (const v of C[i]) {
           let best = 1e9, bj = 0;
-          C[i - 1].forEach((u, j) => { const x = cost[j] + move(u, v) + (evs[i] === evs[i - 1] && u !== v ? 50 : 0); if (x < best) { best = x; bj = j; } });
+          C[i - 1].forEach((u, j) => { const x = cost[j] + (o.free && o.free[i] ? 0 : move(u, v)) + (evs[i] === evs[i - 1] && u.join() !== v.join() ? 50 : 0); if (x < best) { best = x; bj = j; } });
           nc.push(best + own(v, i)); bk.push(bj);
         }
         cost = nc; back.push(bk);
@@ -1560,25 +1561,37 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       for (let i = evs.length - 1; i >= 0; i--) { path[i] = C[i][j]; if (i) j = back[i - 1][j]; }
       return path;
     }
-    // Akkordfolge des Liedes (alle Ereignisse mit Akkord) und Lagen dazu
+    // Akkordfolge des Liedes und Lagen dazu; wiederholte Zeilen bekommen die Lagen ihres ersten Auftretens
     function songVoices(sc, song, tonesOf, ko) {
       const evs = [];
-      for (const sx of sc.secs) for (const b of sx.bars) for (const e of b.ev) if (e.tk) { const nm = chordName(e.tk, song); if (nm && tonesOf[nm]) evs.push({ e, nm }); }
+      for (const sx of sc.secs) for (const b of sx.bars) for (const e of b.ev) if (e.tk) { const nm = chordName(e.tk, song); if (nm && tonesOf[nm]) evs.push({ e, nm, row: b.row }); }
       if (!evs.length) return null;
       const names = evs.map(x => x.nm), two = ko.two, sh = +ko.shift || 0;
-      let path = two ? voicePath(names, tonesOf, { two, lo: 55, hi: 81, center: 64, cw: 0.16 }) : voicePath(names, tonesOf, { two, lo: 60, hi: 83, center: 64, cw: 0.06 });
-      if (!path) return null;
-      if (sh) {
-        if (two) { const p2 = voicePath(names, tonesOf, { two, lo: sh < 0 ? 52 : 57, hi: sh < 0 ? 78 : 88, ref: path, dm: 5 * sh }); if (p2) path = p2; }
-        else path = path.map(v => shiftV(v, sh));
+      // Wiederholungen: gleiche Akkordfolge in einer Zeile → gleiche Lagen; der Sprung zurück an den Zeilenanfang kostet nichts
+      const rows = []; evs.forEach((x, i) => { const r = rows[rows.length - 1]; if (r && r.row === x.row) r.idx.push(i); else rows.push({ row: x.row, idx: [i] }); });
+      const firstKey = {}, same = new Array(evs.length).fill(-1), free = new Array(evs.length).fill(false);
+      for (const r of rows) {
+        const key = r.idx.map(i => names[i]).join('|');
+        if (firstKey[key] == null) firstKey[key] = r; else { const f = firstKey[key]; r.idx.forEach((i, k) => { same[i] = f.idx[k]; }); free[r.idx[0]] = true; }
       }
+      const solve = base => {
+        let path = null;
+        for (let pass = 0; pass < 3; pass++) {
+          const forced = path ? same.map((s, i) => s >= 0 ? path[s] : null) : null;
+          const p = voicePath(names, tonesOf, { ...base, forced, free });
+          if (!p) return path; path = p;
+        }
+        return path.map((v, i) => same[i] >= 0 ? path[same[i]] : v);
+      };
+      let path = solve(two ? { two, lo: NLO, hi: 81, center: 64, cw: 0.16 } : { two, lo: 60, hi: 83, center: 64, cw: 0.06 });
+      if (!path) return null;
+      if (sh) { const p2 = solve({ two, lo: NLO, hi: NHI, ref: path, dm: (two ? 5 : 4) * sh }); if (p2) path = p2; }
       // häufigste Lage je Akkord (für Griffbilder)
       const count = {};
       evs.forEach((x, i) => { const k = path[i].join(','); const m = count[x.nm] || (count[x.nm] = {}); m[k] = (m[k] || 0) + 1; });
       const fixed = {}; for (const n in count) { const k = Object.entries(count[n]).sort((a, b) => b[1] - a[1])[0][0]; fixed[n] = k.split(',').map(Number); }
       return { evs, path, fixed };
     }
-
     function diagData(song) {
       const mode = song.view === 'cdiag' ? (song.diag || 'g') : song.diag;
       if (!mode || song.view === 'text') return null;
