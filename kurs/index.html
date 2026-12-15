@@ -143,6 +143,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <label class="plus kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten (Klavier)</option></select></label>
       <label class="plus">Klaviertöne<select id="fKv"><option value="">3 (Dreiklang)</option><option value="2">2 (2-Finger)</option></select></label>
+      <label class="plus">Notenzeilen<select id="fStaves"><option value="">Klaviersystem</option><option value="t">nur Violinschlüssel</option><option value="b">nur Bassschlüssel</option></select></label>
       <label class="plus">Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
       <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
       <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
@@ -180,6 +181,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <div class="l-de">
       <h3>Akkorde über dem Text</h3>
       <p>Den Akkord in eckigen Klammern direkt vor die Silbe schreiben, auf die er fällt: <code>You'll re[h]member me when the [G]west wind moves</code></p>
+      <p>Tipp: Ein Lied, bei dem die Akkorde in eigenen Zeilen über dem Text stehen (z. B. aus Word oder einer Webseite), einfach ins Textfeld einfügen – es wird automatisch umgewandelt.</p>
       <h3>Abschnitte</h3>
       <p>Eine Zeile, die mit Doppelpunkt endet, wird Überschrift: <code>Verse 1:</code> oder <code>Chorus:</code>. Auch <code>[Verse 1]</code> geht.</p>
       <div class="plus">
@@ -209,6 +211,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
       <p>„Noten (Klavier)“ zeigt alle Akkorde oben im Klaviersystem: rechts die Lage mit Stimmführung (drei Töne ab c'), links der Grundton bzw. bei <code>C/E</code> der Basston, als halbe Noten ohne Rhythmus.</p>
       <p class="plus">„Klaviertöne“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2 (2-Finger)“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
+      <p class="plus">„Notenzeilen“: Klaviersystem, nur Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
       <p class="plus">Unter „Ausgabe“ → „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Noten mit Text“ setzt zusätzlich den Liedtext unter jeden Takt.</p>
       <p class="plus">Unter „Ausgabe“ gibt es außerdem „Akkorde und Griffbilder“: die Akkordstruktur ohne Text, mit einem Griffbild über jedem Akkord (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
       <div class="plus">
@@ -223,6 +226,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <div class="l-en">
       <h3>Chords above the lyrics</h3>
       <p>Write the chord in square brackets directly before the syllable it falls on: <code>You'll re[Bm]member me when the [G]west wind moves</code></p>
+      <p>Tip: paste a song with the chords on their own lines above the lyrics (e.g. from Word or a web page) straight into the text field – it is converted automatically.</p>
       <h3>Sections</h3>
       <p>A line ending in a colon becomes a heading: <code>Verse 1:</code> or <code>Chorus:</code>. <code>[Verse 1]</code> works too.</p>
       <div class="plus">
@@ -252,6 +256,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
       <p>“Notation (piano)” shows all chords at the top on a grand staff: the right hand in the voice-led position (three notes from middle C up), the left hand with the root or, for <code>C/E</code>, the bass note – half notes without rhythm.</p>
       <p class="plus">“Piano notes” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2 (two-finger)” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
+      <p class="plus">“Staves”: grand staff, treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
       <p class="plus">“Output” → “Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. “Notation with lyrics” also puts the lyrics under each bar.</p>
       <p class="plus">“Output” also offers “Chords and diagrams”: the chord structure without lyrics, with a diagram above every chord (guitar if nothing is selected under “Chord diagrams”).</p>
       <div class="plus">
@@ -1389,10 +1394,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (b.free) { for (const k in stT) delete stT[k]; for (const k in stB) delete stB[k]; }
         }
       }
+      const ST = o.staves || '', TR = ST !== 'b', BA = ST !== 't';
       let maxTop = 38;
-      for (const b of bars) for (const e of b.ev) if (e.tre) { const st = e.tre.map(h => h.step), top = Math.max(...st), bot = Math.min(...st); const up = !((top - 34) >= (34 - bot)); maxTop = Math.max(maxTop, top + (up ? 7 : 1)); }
+      if (TR) for (const b of bars) for (const e of b.ev) if (e.tre) { const st = e.tre.map(h => h.step), top = Math.max(...st), bot = Math.min(...st); const up = !((top - 34) >= (34 - bot)); maxTop = Math.max(maxTop, top + (up ? 7 : 1)); }
       const yT = ySym + 3.2 + Math.max(0, (maxTop - 38) * SP / 2 + (maxTop > 38 ? 0.6 : 0));
-      const yB = yT + 4 * SP + 7.6, yL = yB + 4 * SP + 7.2, H = o.lyr ? yL + 3.4 : yB + 4 * SP + 3.2;
+      const yB = TR ? yT + 4 * SP + 7.6 : yT, yBot = (BA ? yB : yT) + 4 * SP, yL = yBot + 7.2, H = o.lyr ? yL + 3.4 : yBot + 3.2;
       const yTr = s => yT + (38 - s) * SP / 2, yBa = s => yB + (26 - s) * SP / 2;
       const LP = o.lp || 12;
       const lyrSegs = t => (t || '').includes('/') ? t.split('/').map(x => x.trim()) : (t || '').trim().split(/\s+/).filter(Boolean);
@@ -1401,7 +1407,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const tsDrawM = (it, ts, x) => {
         const n = String(ts.n), d = String(ts.d), w = tsW(ts) - 1.6;
         const put = (str, s, yOf) => { let ww = 0; for (const c of str) ww += TSW[+c] * SP; let xx = x + (w - ww) / 2; for (const c of str) { mus(it, c, xx, yOf(s)); xx += TSW[+c] * SP; } };
-        put(n, 36, yTr); put(d, 32, yTr); put(n, 24, yBa); put(d, 20, yBa);
+        if (TR) { put(n, 36, yTr); put(d, 32, yTr); } if (BA) { put(n, 24, yBa); put(d, 20, yBa); }
       };
       const GAP = { h: 8.5, hd: 9.5, q: 5.2, qd: 6.6, e: 3.6 };
       // Breiten
@@ -1409,7 +1415,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         b.w = 2.4 + (b.ts && !b.first ? tsW(b.ts) : 0);
         for (const e of b.ev) {
           let w;
-          if (!e.tk) w = 1.2 * SP; else w = Math.max(engraveChord([], e.tre, 0, yTr, 34, 30, 38, e.kind), engraveChord([], e.bas, 0, yBa, 22, 18, 26, e.kind));
+          if (!e.tk) w = 1.2 * SP; else w = Math.max(TR ? engraveChord([], e.tre, 0, yTr, 34, 30, 38, e.kind) : 0, BA ? engraveChord([], e.bas, 0, yBa, 22, 18, 26, e.kind) : 0);
           e.nat = w; e.gap = GAP[e.kind] || 4;
           if (e.sym && e.tk) { const sw = chordRun(e.tk, 0, 0, cp, S, song).w; e.symW = sw; }
           e.w = Math.max(w + e.gap, (e.symW || 0) + 1.8);
@@ -1453,8 +1459,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let systems = parts.map((p, i) => ({ bars: p, ts: i === 0 && o.ts }));
       const thin = 0.16 * SP, thick = 0.5 * SP;
       const barline = (it, kind, x) => {
-        const y1 = yT, y2 = yB + 4 * SP, L = (xx, w) => it.push({ t: 'line', x1: xx, y1, x2: xx, y2, w, col: INK });
-        const dots = xx => { for (const [s, yo] of [[35, yTr], [33, yTr], [23, yBa], [21, yBa]]) it.push({ t: 'dot', x: xx, y: yo(s), r: 0.2 * SP }); };
+        const y1 = yT, y2 = yBot, L = (xx, w) => it.push({ t: 'line', x1: xx, y1, x2: xx, y2, w, col: INK });
+        const dots = xx => { for (const [s, yo] of [...(TR ? [[35, yTr], [33, yTr]] : []), ...(BA ? [[23, yBa], [21, yBa]] : [])]) it.push({ t: 'dot', x: xx, y: yo(s), r: 0.2 * SP }); };
         if (kind === '||') { L(x - 0.6, thin); L(x, thin); }
         else if (kind === '|.') { L(x - 0.9, thin); L(x - thick / 2, thick); }
         else if (kind === '|!') { L(x - thick / 2, thick); }
@@ -1469,13 +1475,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const totalGap = sy.bars.reduce((a, b) => a + b.ev.reduce((x, e) => x + e.gap, 0), 0);
         const k = just && totalGap ? Math.max(1, (avail - nat + totalGap) / totalGap) : 1;
         const endX = just ? xe : Math.min(xe, x0 + nat + 1.5);
-        for (let i = 0; i < 5; i++) { it.push({ t: 'line', x1: xs, y1: yT + i * SP, x2: endX, y2: yT + i * SP, w: 0.13 * SP, col: INK }); it.push({ t: 'line', x1: xs, y1: yB + i * SP, x2: endX, y2: yB + i * SP, w: 0.13 * SP, col: INK }); }
-        it.push({ t: 'line', x1: xs, y1: yT, x2: xs, y2: yB + 4 * SP, w: thin, col: INK });
-        const bpt = MUSPT * (yB + 4 * SP - yT) / (4 * SP);
-        mus(it, '{', xs - 0.336 * SP * (bpt / MUSPT) - 0.5, yB + 4 * SP, bpt);
-        mus(it, 'G', xs + 1.0, yTr(32)); mus(it, 'F', xs + 1.0, yBa(24));
+        for (let i = 0; i < 5; i++) { if (TR) it.push({ t: 'line', x1: xs, y1: yT + i * SP, x2: endX, y2: yT + i * SP, w: 0.13 * SP, col: INK }); if (BA) it.push({ t: 'line', x1: xs, y1: yB + i * SP, x2: endX, y2: yB + i * SP, w: 0.13 * SP, col: INK }); }
+        it.push({ t: 'line', x1: xs, y1: yT, x2: xs, y2: yBot, w: thin, col: INK });
+        if (TR && BA) { const bpt = MUSPT * (yBot - yT) / (4 * SP); mus(it, '{', xs - 0.336 * SP * (bpt / MUSPT) - 0.5, yBot, bpt); }
+        if (TR) mus(it, 'G', xs + 1.0, yTr(32)); if (BA) mus(it, 'F', xs + 1.0, yBa(24));
         let x = xs + 1.0 + 2.74 * SP + 1.4;
-        if (ksN) { const sg = o.key > 0 ? '#' : 'b', ps = KS_T[o.key > 0 ? 's' : 'f']; for (let i = 0; i < ksN; i++) { const xx = x + i * (o.key > 0 ? 1.0 : 0.9) * SP; mus(it, sg, xx, yTr(ps[i])); mus(it, sg, xx, yBa(ps[i] - 14)); } x += ksW; }
+        if (ksN) { const sg = o.key > 0 ? '#' : 'b', ps = KS_T[o.key > 0 ? 's' : 'f']; for (let i = 0; i < ksN; i++) { const xx = x + i * (o.key > 0 ? 1.0 : 0.9) * SP; if (TR) mus(it, sg, xx, yTr(ps[i])); if (BA) mus(it, sg, xx, yBa(ps[i] - 14)); } x += ksW; }
         if (sy.ts) { tsDrawM(it, o.ts, x); x += tsW(o.ts); }
         x += 0.6;
         { const fe = sy.bars.flatMap(b => b.ev).find(e => e.tk); if (fe && !fe.sym) fe.sym = true; }
@@ -1487,11 +1492,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           const tx0 = x;
           for (const e of b.ev) {
             const ew = e.nat + e.gap * k, step = Math.max(ew, e.w - e.gap + e.gap * k) + (b.extra || 0) / b.ev.length;
-            if (!e.tk) { restGlyph(it, e.kind, x, yTr, 34); restGlyph(it, e.kind, x, yBa, 22); }
+            if (!e.tk) { if (TR) restGlyph(it, e.kind, x, yTr, 34); if (BA) restGlyph(it, e.kind, x, yBa, 22); }
             else {
-              const w1 = engraveChord([], e.tre, 0, yTr, 34, 30, 38, e.kind), w2 = engraveChord([], e.bas, 0, yBa, 22, 18, 26, e.kind);
+              const w1 = TR ? engraveChord([], e.tre, 0, yTr, 34, 30, 38, e.kind) : 0, w2 = BA ? engraveChord([], e.bas, 0, yBa, 22, 18, 26, e.kind) : 0;
               const hx1 = x + Math.max(0, Math.max(w1, w2) - w1), hx2 = x + Math.max(0, Math.max(w1, w2) - w2);
-              engraveChord(it, e.tre, hx1, yTr, 34, 30, 38, e.kind); engraveChord(it, e.bas, hx2, yBa, 22, 18, 26, e.kind);
+              if (TR) engraveChord(it, e.tre, hx1, yTr, 34, 30, 38, e.kind); if (BA) engraveChord(it, e.bas, hx2, yBa, 22, 18, 26, e.kind);
               if (e.sym) it.push(...chordRun(e.tk, x + Math.max(w1, w2) - (KIND[e.kind] && KIND[e.kind].dot ? 0.9 * SP : 0) - NW - (KIND[e.kind] && KIND[e.kind].flag ? 1.0 * SP : 0), ySym, cp, S, song).it);
             }
             x += step;
@@ -1512,7 +1517,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (kind === '|:') { barline(it, '|:', x); x += 1.6; } else barline(it, kind, x);
           }
         });
-        if (sy.bars.every(b => b.free)) it.push({ t: 'line', x1: endX, y1: yT, x2: endX, y2: yB + 4 * SP, w: thin, col: INK });
+        if (sy.bars.every(b => b.free)) it.push({ t: 'line', x1: endX, y1: yT, x2: endX, y2: yBot, w: thin, col: INK });
         out.push({ h: H, it });
       });
       return out;
@@ -1639,7 +1644,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (D.mode === 'n') {
         const bars = D.names.map(n => ({ ev: [{ tk: D.first[n], kind: 'h', sym: true }], free: true }));
         const it = []; let y = 0;
-        for (const b of scoreSystems(bars, ML, CW, S, song, cp, { key: keySig(song), ts: null, vo: D.kb.v, tones: D.tones, first: D.first })) { for (const o of b.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } it.push(q); } y += b.h + 1.5; }
+        for (const b of scoreSystems(bars, ML, CW, S, song, cp, { key: keySig(song), ts: null, vo: D.kb.v, tones: D.tones, first: D.first, staves: song.staves || '' })) { for (const o of b.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } it.push(q); } y += b.h + 1.5; }
         return y ? { it, h: y + 1.5 } : null;
       }
       const { mode, names, first } = D, cells = [];
@@ -1978,7 +1983,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let curT = sc.ts;
             for (const b of sx.bars) { if (b.ts) { b.first = firstBar && !b.free; } firstBar = firstBar && b.free; }
             const showTs = sx === sc.secs.find(s => s.bars.some(b => !b.free)) ? sc.ts : null;
-            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', lp: lp * 0.92 }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
+            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', lp: lp * 0.92, staves: song.staves || '' }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
           }
         }
       }
@@ -2199,7 +2204,7 @@ const EN_DICT = {
   'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
   'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where',
   'oben (Überblick)': 'at the top (overview)', 'im Lied': 'in the song', 'Ausgabe': 'Output', 'Text und Akkorde': 'Lyrics and chords', 'Akkorde': 'Chords',
-  'Akkorde und Griffbilder': 'Chords and diagrams', 'Noten (Klavier)': 'Notation (piano)', 'Klaviertöne': 'Piano notes', '3 (Dreiklang)': '3 (triad)', '2 (2-Finger)': '2 (two-finger)', 'Lage': 'Position', 'tiefer': 'lower', 'höher': 'higher', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
+  'Akkorde und Griffbilder': 'Chords and diagrams', 'Noten (Klavier)': 'Notation (piano)', 'Klaviertöne': 'Piano notes', '3 (Dreiklang)': '3 (triad)', '2 (2-Finger)': '2 (two-finger)', 'Lage': 'Position', 'Notenzeilen': 'Staves', 'Klaviersystem': 'Grand staff', 'nur Violinschlüssel': 'Treble clef only', 'nur Bassschlüssel': 'Bass clef only', 'Akkorde über dem Text erkannt und umgewandelt – ↶ nimmt das Einfügen zurück.': 'Chords above the lyrics recognised and converted – ↶ undoes the paste.', 'tiefer': 'lower', 'höher': 'higher', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
   'Takte pro Zeile': 'Bars per line', 'Taktart': 'Time signature', 'Schriftgröße': 'Font size', 'Transponieren': 'Transpose',
   'Einen Halbton tiefer': 'One semitone down', 'Einen Halbton höher': 'One semitone up',
   'Akkord an der Schreibmarke': 'Chord at the cursor', 'eine Zählzeit': 'one beat', 'Taktstrich': 'Bar line', 'Wiederholung Anfang': 'Start repeat',
@@ -2285,7 +2290,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fKv: 'kvoices', fKl: 'klage', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fTime: 'time', body: 'body' };
 function loadForm() {
   const s = song();
   $('kbar').classList.toggle('on', isCourse(s.id));
@@ -2552,6 +2557,16 @@ $('bList').onclick = () => { if (wide()) { setListHidden(!document.querySelector
 function showTab(t) { $('ed').classList.toggle('on', t === 'ed'); $('pv').classList.toggle('on', t === 'pv'); $('tEd').classList.toggle('on', t === 'ed'); $('tPv').classList.toggle('on', t === 'pv'); }
 $('tEd').onclick = () => showTab('ed'); $('tPv').onclick = () => { showTab('pv'); schedule(0); };
 
+// ---------- Einfügen: Akkorde über dem Text automatisch umwandeln ----------
+$('body').addEventListener('paste', ev => {
+  const txt = (ev.clipboardData || window.clipboardData)?.getData('text');
+  if (!txt || /\[/.test(txt) || !/\n/.test(txt) || isCourse(song().id)) return;
+  const out = LS.fromTwoLine(txt, 6, song().notation !== 'en');
+  if (out === txt || !/\][\p{L}]|[\p{L}]\[/u.test(out)) return;
+  ev.preventDefault(); settle();
+  const ta = $('body'); ta.setRangeText(out, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input'));
+  toast(T('Akkorde über dem Text erkannt und umgewandelt – ↶ nimmt das Einfügen zurück.'));
+});
 // ---------- Umwandeln aus Word ----------
 const convRun = () => { $('cOut').value = LS.fromTwoLine($('cIn').value, +$('cTab').value, !$('cEn').checked); };
 $('cIn').oninput = $('cTab').onchange = $('cEn').onchange = convRun;
