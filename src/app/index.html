@@ -23,8 +23,8 @@ header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;
 header h1{font:30px/1 "LS_al-m",serif;margin:0 10px 0 0;color:var(--acc)}
 header .sp{flex:1}
 header .shop{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;margin:4px 8px 0 -4px;align-self:center}header .shop:hover{color:var(--acc)}
-#credit{font-size:12.5px;color:var(--mut);text-align:center;margin:18px 0 4px;line-height:1.6}#credit a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}#credit a:hover{color:var(--acc)}
-#credit .m{font-style:italic}
+#credit,.credit{font-size:12.5px;color:var(--mut);text-align:center;margin:18px 0 4px;line-height:1.6}.credit a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}.credit a:hover{color:var(--acc)}#credit2{display:none}@media(min-width:901px){main.nopv #credit2{display:block}}
+.credit .m{font-style:italic}
 .seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 .seg button.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 body.easy .plus{display:none!important}
@@ -34,6 +34,7 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
 <header>
   <h1>Liedblatt</h1><a class="shop" href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener" title="Etsy-Shop von Björn Lewin">SpielbarEasyScores</a>
   <button id="bList" aria-label="Liederliste ein- oder ausblenden" title="Liederliste ein- oder ausblenden">☰ Lieder</button>
+  <button id="bPv" aria-label="Vorschau ein- oder ausblenden" title="Vorschau ein- oder ausblenden">Vorschau</button>
   <button id="bNew">Neu</button>
   <span class="seg" role="group" aria-label="Ansicht der Eingabemaske"><button id="mdEasy" title="Einfache Maske: Text mit Akkorden und Takten">Easy</button><button id="mdPlus" title="Volle Maske: Raster, Taktarten, Designs">Plus</button></span>
   <span class="sp"></span>
@@ -61,7 +62,11 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
   <button id="mDel" style="color:var(--acc2)">Lied löschen</button>
 </div>
 <style>
-main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.05fr);gap:0;height:calc(100dvh - 61px)}
+main{display:grid;grid-template-columns:230px minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05fr);gap:0;height:calc(100dvh - 61px)}
+#split{cursor:col-resize;background:var(--line);border-left:3px solid var(--bg);border-right:3px solid var(--bg);touch-action:none}
+#split:hover,#split:focus-visible,#split.drag{background:var(--acc)}
+#bPv.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
+@media(min-width:901px){main.nopv{grid-template-columns:230px minmax(0,1fr)}main.nopv.nolist{grid-template-columns:minmax(0,1fr)}main.nopv #pv,main.nopv #split{display:none}main.nopv #ed{border-right:0}main.nopv #body{min-height:60vh}}
 #list{border-right:1px solid var(--line);overflow:auto;background:var(--panel);padding:10px}
 #list input{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:8px;font-size:16px}
 #songs{list-style:none;margin:0;padding:0}
@@ -72,10 +77,11 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.05fr);gap
 #songs li.on{background:var(--acc);color:light-dark(#fff,#111)}#songs li.on small{color:inherit;opacity:.8}
 #songs li:hover:not(.on){background:var(--bg)}
 #tabs{display:none}
-main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #list{display:none}
+main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05fr)}main.nolist #list{display:none}
 #bList.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 @media(max-width:900px){
   main.nolist{grid-template-columns:minmax(0,1fr)}main.nolist #list{display:block}
+  #split,#bPv{display:none}
   main{grid-template-columns:minmax(0,1fr);height:auto}
   #list{position:fixed;inset:61px auto 0 0;width:min(320px,88vw);z-index:8;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0004}
   #list.on{transform:none}
@@ -89,7 +95,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
   <div id="tabs"><button id="tEd" class="on">Text</button><button id="tPv">Vorschau</button></div>
 <style>
 #ed{overflow:auto;padding:14px 16px 30px;border-right:1px solid var(--line)}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 10px;margin-bottom:10px}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-flow:row dense;gap:8px 10px;margin-bottom:10px}
 .f label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
 .f input,.f select{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px;color:var(--ink)}
 .f .wide{grid-column:span 2}
@@ -124,28 +130,35 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
     </div>
     <div class="f">
       <label class="wide">Titel<input id="fTitle" autocomplete="off"></label>
-      <label class="wide plus">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
+      <label class="wide">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
       <label>InterpretIn / AutorIn<input id="fArtist" autocomplete="off"></label>
       <label>Tonart (Original)<input id="fKey" autocomplete="off" placeholder="z. B. D oder h"></label>
+      <label>Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
       <label>Tempo<input id="fTempo" autocomplete="off" inputmode="numeric" placeholder="105"></label>
       <label>Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
-      <label class="plus">Design<select id="fSeries"></select></label>
-      <label class="plus">Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
-      <label class="plus">Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
-      <label class="plus">Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label class="plus">Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="bold|1">fett mit :</option><option value="caps|">GROSS</option><option value="caps|1">GROSS mit :</option><option value="plain|">normal</option><option value="plain|1">normal mit :</option></select></label>
-      <label class="plus kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+    </div>
+    <div class="f">
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten (Klavier)</option></select></label>
+      <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
       <label class="plus">Klaviertöne<select id="fKv"><option value="">3 (Dreiklang)</option><option value="2">2 (2-Finger)</option></select></label>
+      <label class="plus">Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
       <label class="plus">Notenzeilen<select id="fStaves"><option value="">Klaviersystem</option><option value="t">nur Violinschlüssel</option><option value="b">nur Bassschlüssel</option></select></label>
       <label class="plus">Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
-      <label class="plus">Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
-      <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
-      <label class="plus">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
-      <label class="plus">Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
-      <label class="plus">Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
-      <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
-      <label class="plus">Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+    </div>
+    <div class="tl plus">Schreibweise und Gestaltung</div>
+    <div class="f plus">
+      <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
+      <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
+      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="bold|1">fett mit :</option><option value="caps|">GROSS</option><option value="caps|1">GROSS mit :</option><option value="plain|">normal</option><option value="plain|1">normal mit :</option></select></label>
+      <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
+      <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+      <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+      <label>Design<select id="fSeries"></select></label>
+      <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
+      <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+    </div>
+    <div class="f plus">
+      <label class="wide">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
     </div>
     <div class="tl">Transponieren</div>
     <div id="trans">
@@ -268,6 +281,7 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
       <p>Enter minor chords in lower case (<code>b</code>, <code>e7</code>) or with m (<code>Bm</code>, <code>Em7</code>) – both are recognised; set how they are shown under “Minor”. Bass note with a slash: <code>D/F#</code>. For the right spelling (♯ or ♭) when transposing, enter the original key.</p>
       </div>
     </div>
+    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">Version 1.0 · 2026 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">Version 1.0 · 2026 · developed with Claude (AI by Anthropic)</span></footer>
   </section>
 <style>
 #pv{overflow:auto;padding:16px;background:light-dark(#d9d6d0,#0f1216)}
@@ -276,8 +290,9 @@ main.nolist{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}main.nolist #li
 #note{font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0}
 @media(max-width:600px){header .shop{display:none}header{padding:8px 10px;gap:6px}header h1{font-size:24px}#status{display:none}#tabs{position:static}header button{padding:0 10px}}
 </style>
+  <div id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Trennlinie zwischen Eingabe und Vorschau verschieben" title="Ziehen: Breite ändern · Doppelklick: zurücksetzen"></div>
   <section id="pv"><div id="pages"></div><p id="note"></p>
-    <footer id="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">developed with Claude (AI by Anthropic)</span></footer></section>
+    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">Version 1.0 · 2026 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">Version 1.0 · 2026 · developed with Claude (AI by Anthropic)</span></footer></section>
 </main>
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
@@ -323,7 +338,7 @@ const EN_DICT = {
   'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
   'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where',
   'oben (Überblick)': 'at the top (overview)', 'im Lied': 'in the song', 'Ausgabe': 'Output', 'Text und Akkorde': 'Lyrics and chords', 'Akkorde': 'Chords',
-  'Akkorde und Griffbilder': 'Chords and diagrams', 'Noten (Klavier)': 'Notation (piano)', 'Klaviertöne': 'Piano notes', '3 (Dreiklang)': '3 (triad)', '2 (2-Finger)': '2 (two-finger)', 'Lage': 'Position', 'Notenzeilen': 'Staves', 'Tonnamen': 'Note names', 'ohne': 'none', 'über den Noten': 'above the notes', 'MusicXML speichern (Noten)': 'Save MusicXML (notation)', 'MusicXML fehlgeschlagen: ': 'MusicXML failed: ', 'Keine Akkorde gefunden – MusicXML braucht Akkorde im Lied.': 'No chords found – MusicXML needs chords in the song.', 'Klaviersystem': 'Grand staff', 'nur Violinschlüssel': 'Treble clef only', 'nur Bassschlüssel': 'Bass clef only', 'Akkorde über dem Text erkannt und umgewandelt – ↶ nimmt das Einfügen zurück.': 'Chords above the lyrics recognised and converted – ↶ undoes the paste.', 'tiefer': 'lower', 'höher': 'higher', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
+  'Akkorde und Griffbilder': 'Chords and diagrams', 'Noten (Klavier)': 'Notation (piano)', 'Klaviertöne': 'Piano notes', '3 (Dreiklang)': '3 (triad)', '2 (2-Finger)': '2 (two-finger)', 'Lage': 'Position', 'Notenzeilen': 'Staves', 'Schreibweise und Gestaltung': 'Notation and layout', 'Vorschau ein- oder ausblenden': 'Show or hide the preview', 'Trennlinie zwischen Eingabe und Vorschau verschieben': 'Move the divider between editor and preview', 'Ziehen: Breite ändern · Doppelklick: zurücksetzen': 'Drag: change width · double-click: reset', 'Tonnamen': 'Note names', 'ohne': 'none', 'über den Noten': 'above the notes', 'MusicXML speichern (Noten)': 'Save MusicXML (notation)', 'MusicXML fehlgeschlagen: ': 'MusicXML failed: ', 'Keine Akkorde gefunden – MusicXML braucht Akkorde im Lied.': 'No chords found – MusicXML needs chords in the song.', 'Klaviersystem': 'Grand staff', 'nur Violinschlüssel': 'Treble clef only', 'nur Bassschlüssel': 'Bass clef only', 'Akkorde über dem Text erkannt und umgewandelt – ↶ nimmt das Einfügen zurück.': 'Chords above the lyrics recognised and converted – ↶ undoes the paste.', 'tiefer': 'lower', 'höher': 'higher', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
   'Takte pro Zeile': 'Bars per line', 'Taktart': 'Time signature', 'Schriftgröße': 'Font size', 'Transponieren': 'Transpose',
   'Einen Halbton tiefer': 'One semitone down', 'Einen Halbton höher': 'One semitone up',
   'Akkord an der Schreibmarke': 'Chord at the cursor', 'eine Zählzeit': 'one beat', 'Taktstrich': 'Bar line', 'Wiederholung Anfang': 'Start repeat',
@@ -516,7 +531,9 @@ function renderImgs() {
 let schedT, lastPages = null;
 function schedule(ms) { clearTimeout(schedT); schedT = setTimeout(renderPreview, ms); }
 const NS = 'http://www.w3.org/2000/svg';
+const pvHidden = () => wide() && document.querySelector('main').classList.contains('nopv');
 function renderPreview() {
+  if (pvHidden()) { lastPages = null; return; }
   const s = song(); let pages;
   try { pages = E.layout(s, F); } catch (e) { $('note').textContent = T('Fehler in der Vorschau: ') + e.message; return; }
   lastPages = pages;
@@ -678,6 +695,25 @@ function setMode(m) {
 }
 { let m0 = DEFAULT_MODE; try { m0 = localStorage.getItem(MODE_KEY) || DEFAULT_MODE; } catch (e) { } setMode(m0); }
 $('mdEasy').onclick = () => setMode('easy'); $('mdPlus').onclick = () => setMode('plus');
+// Vorschau ein-/ausblenden (breite Bildschirme) und Trennlinie verschieben
+function setPvHidden(hide) { document.querySelector('main').classList.toggle('nopv', hide); $('bPv').classList.toggle('on', !hide); try { localStorage.setItem('liedblatt.nopv', hide ? '1' : ''); } catch (e) { } if (!hide) schedule(0); }
+{ let h0 = false; try { h0 = localStorage.getItem('liedblatt.nopv') === '1'; } catch (e) { } setPvHidden(h0); }
+$('bPv').onclick = () => setPvHidden(!document.querySelector('main').classList.contains('nopv'));
+{
+  const main = document.querySelector('main'), sp = $('split');
+  const setW = w => { if (w == null) { main.style.removeProperty('--edw'); return; } const mw = main.getBoundingClientRect().width - (main.classList.contains('nolist') ? 0 : 230); w = Math.max(300, Math.min(mw - 300, w)); main.style.setProperty('--edw', Math.round(w) + 'px'); };
+  const save = () => { try { localStorage.setItem('liedblatt.edw', main.style.getPropertyValue('--edw') || ''); } catch (e) { } };
+  try { const w0 = localStorage.getItem('liedblatt.edw'); if (w0) main.style.setProperty('--edw', w0); } catch (e) { }
+  sp.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); sp.setPointerCapture(ev.pointerId); sp.classList.add('drag');
+    const x0 = $('ed').getBoundingClientRect().left;
+    const mv = e => setW(e.clientX - x0);
+    const up = () => { sp.classList.remove('drag'); sp.removeEventListener('pointermove', mv); sp.removeEventListener('pointerup', up); sp.removeEventListener('pointercancel', up); save(); };
+    sp.addEventListener('pointermove', mv); sp.addEventListener('pointerup', up); sp.addEventListener('pointercancel', up);
+  });
+  sp.addEventListener('dblclick', () => { setW(null); save(); });
+  sp.addEventListener('keydown', ev => { if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return; ev.preventDefault(); setW($('ed').getBoundingClientRect().width + (ev.key === 'ArrowLeft' ? -32 : 32)); save(); });
+}
 $('bList').onclick = () => { if (wide()) { setListHidden(!document.querySelector('main').classList.contains('nolist')); schedule(50); } else $('list').classList.toggle('on'); };
 function showTab(t) { $('ed').classList.toggle('on', t === 'ed'); $('pv').classList.toggle('on', t === 'pv'); $('tEd').classList.toggle('on', t === 'ed'); $('tPv').classList.toggle('on', t === 'pv'); }
 $('tEd').onclick = () => showTab('ed'); $('tPv').onclick = () => { showTab('pv'); schedule(0); };
