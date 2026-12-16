@@ -138,6 +138,11 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
     </div>
     <div class="f plus">
+      <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
+      <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
+      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="bold|1">fett mit :</option><option value="caps|">GROSS</option><option value="caps|1">GROSS mit :</option><option value="plain|">normal</option><option value="plain|1">normal mit :</option></select></label>
+    </div>
+    <div class="f plus">
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten (Klavier)</option></select></label>
       <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option></select></label>
       <label>Klaviertöne<select id="fKv"><option value="">3 (Dreiklang)</option><option value="2">2 (2-Finger)</option></select></label>
@@ -146,18 +151,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
     </div>
     <div class="f plus">
-      <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
-      <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="bold|1">fett mit :</option><option value="caps|">GROSS</option><option value="caps|1">GROSS mit :</option><option value="plain|">normal</option><option value="plain|1">normal mit :</option></select></label>
       <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
-      <label>Design<select id="fSeries"></select></label>
-      <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
-      <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
     </div>
     <div class="f plus">
       <label class="wide">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
+      <label>Design<select id="fSeries"></select></label>
+      <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
+      <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
     </div>
     <div class="tl">Transponieren</div>
     <div id="trans">
