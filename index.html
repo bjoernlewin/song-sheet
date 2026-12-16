@@ -1590,6 +1590,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       };
       // Bewegung: kleine Schritte billig, Sprünge über einen Ganzton hinaus teurer
       const move = (a, b) => { let d = 0; for (let k = 0; k < a.length; k++) { const x = Math.abs(a[k] - b[k]); d += x + Math.max(0, x - 2) * 0.6; } return d; };
+      // Quint- und Oktavparallelen gegen den Bass (Grundton oder Basston) und zwischen den Oberstimmen vermeiden
+      const bassOf = n => { const t = tonesOf[n]; return t.bass != null ? t.bass : t.root; };
+      const PP = i => i === 7 || i === 0, md = x => ((x % 12) + 12) % 12;
+      const par = (u, v, n1, n2) => {
+        const b1 = bassOf(n1), b2 = bassOf(n2); let p = 0;
+        if (b1 !== b2) {
+          const dB = md(b2 - b1) <= 6 ? 1 : -1;
+          for (let k = 0; k < v.length; k++) {
+            if (u[k] === v[k] || Math.sign(v[k] - u[k]) !== dB) continue;
+            const i1 = md(u[k] - b1), i2 = md(v[k] - b2);
+            if (PP(i1) && i1 === i2) p += k === v.length - 1 ? 12 : 4;
+          }
+        }
+        for (let k = 0; k < v.length; k++) for (let l = k + 1; l < v.length; l++) {
+          if (u[k] === v[k] || u[l] === v[l] || Math.sign(v[k] - u[k]) !== Math.sign(v[l] - u[l])) continue;
+          const i1 = md(u[l] - u[k]), i2 = md(v[l] - v[k]);
+          if (PP(i1) && i1 === i2) p += 3;
+        }
+        return p;
+      };
       const C = evs.map((n, i) => candsFor(n, i));
       if (C.some(c => !c.length)) return null;
       let cost = C[0].map(v => own(v, 0)), back = [];
@@ -1597,7 +1617,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const nc = [], bk = [];
         for (const v of C[i]) {
           let best = 1e9, bj = 0;
-          C[i - 1].forEach((u, j) => { const x = cost[j] + (o.free && o.free[i] ? 0 : move(u, v)) + (evs[i] === evs[i - 1] && u.join() !== v.join() ? 50 : 0); if (x < best) { best = x; bj = j; } });
+          C[i - 1].forEach((u, j) => { const x = cost[j] + (o.free && o.free[i] ? 0 : move(u, v)) + (evs[i] === evs[i - 1] && u.join() !== v.join() && !(o.free && o.free[i]) ? 50 : 0) + (evs[i] !== evs[i - 1] ? par(u, v, evs[i - 1], evs[i]) : 0); if (x < best) { best = x; bj = j; } });
           nc.push(best + own(v, i)); bk.push(bj);
         }
         cost = nc; back.push(bk);
