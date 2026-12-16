@@ -1,0 +1,66 @@
+"""Baut aus src/app: öffentliche Seite (/), Kursseite (/kurs/) und in dist/ die Offline-Datei und das SCORM-Paket.
+Aufruf im Repo-Ordner: python3 src/build.py   (anderer Ausgabeordner: LIEDBLATT_DIST=/pfad python3 src/build.py)"""
+import re, os, json, zipfile
+GH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP = os.path.join(GH, 'src', 'app')
+DIST = os.environ.get('LIEDBLATT_DIST', os.path.join(GH, 'dist'))
+os.makedirs(os.path.join(DIST, 'Liedblatt Schule'), exist_ok=True)
+src = open(f'{APP}/index.html', encoding='utf-8').read()
+def inline(m):
+    js = open(f'{APP}/{m.group(1)}', encoding='utf-8').read()
+    assert '</script' not in js.lower()
+    return '<script>' + js + '</script>'
+off = re.sub(r'<script src="([^"]+)"></script>', inline, src)
+assert all(f'<script src="{n}"></script>' not in off for n in ('jspdf.umd.min.js', 'fonts.js', 'engine.js'))
+open(f'{DIST}/Liedblatt offline.html', 'w', encoding='utf-8').write(off)
+
+def sub(s, rep):
+    for a, b in rep:
+        assert s.count(a) == 1, a
+        s = s.replace(a, b)
+    return s
+FIRST = "if (!Object.keys(state.songs).length) { const a = SAMPLE(), b = LIEBLINGSBAND(); a.updated -= 2; state.songs[a.id] = a; state.songs[b.id] = b; state.cur = a.id; }"
+FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+SCORM = """<script>
+/* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */
+(function(){try{var w=window,api=null,n=0;while(w&&!api&&n<10){if(w.API)api=w.API;else if(w.opener&&w.opener.API)api=w.opener.API;w=(w.parent&&w.parent!==w)?w.parent:null;n++;}
+if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSCommit('');window.addEventListener('pagehide',function(){try{api.LMSFinish('');}catch(e){}});}}catch(e){}})();
+</script>"""
+def add_end(s, block):
+    i = s.rindex('</script>') + len('</script>')
+    return s[:i] + '\n' + block + s[i:]
+def pwa(s, up, title):
+    head = (f'<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" type="image/png" href="{up}favicon-32.png">\n'
+            f'<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">\n<meta name="theme-color" content="#2c3d4f">\n'
+            f'<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
+            f'<meta name="apple-mobile-web-app-title" content="{title}">\n')
+    s = sub(s, [('</head>', head + '</head>')])
+    reg = ("<script>\n/* Web-App: offline verfügbar */\nif ('serviceWorker' in navigator && location.protocol === 'https:') "
+           f"navigator.serviceWorker.register('{up}sw.js', {{ scope: '{up}' }}).catch(function () {{ }});\n</script>")
+    return add_end(s, reg)
+
+# Kursfassung (Bandkurs): Kursliste, Speicher der Schulfassung, Easy
+kurs = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.schule.v1';"), (FIRST, FIRST_NEW), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';")])
+kurs = add_end(kurs, SCORM)
+open(f'{DIST}/Liedblatt Schule/index.html', 'w', encoding='utf-8').write(kurs)
+os.makedirs(f'{GH}/kurs', exist_ok=True)
+open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Bandkurs'))
+
+# Öffentliche Fassung: ohne Kursliste, eigener Speicher, Easy
+FIRST_PUB = "if (!Object.keys(state.songs).length) { const a = SAMPLE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+pub = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.public.v1';"), (FIRST, FIRST_PUB), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
+                ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
+                ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
+open(f'{GH}/index.html', 'w', encoding='utf-8').write(pwa(pub, '', 'Liedblatt'))
+
+# Manifeste
+icons = lambda up: [{"src": f"{up}icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                    {"src": f"{up}icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]
+base = {"start_url": "./", "scope": "./", "display": "standalone", "background_color": "#eceae6", "theme_color": "#2c3d4f", "lang": "de"}
+json.dump({"name": "Liedblatt – Akkord- und Textblätter", "short_name": "Liedblatt", "description": "Akkord- und Textblätter mit Griffbildern, Transponieren und PDF – kostenlos, von Björn Lewin (SpielbarEasyScores), entwickelt mit Claude.", **base, "icons": icons('')},
+          open(f'{GH}/manifest.webmanifest', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({"name": "Liedblatt – Bandkurs", "short_name": "Bandkurs", "description": "Liedblatt mit der Kurs-Liederliste des Bandkurses.", **base, "icons": icons('../')},
+          open(f'{GH}/kurs/manifest.webmanifest', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+with zipfile.ZipFile(f'{DIST}/Liedblatt Schule/Liedblatt SCORM.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    z.write(f'{GH}/kurs/imsmanifest.xml', 'imsmanifest.xml'); z.write(f'{DIST}/Liedblatt Schule/index.html', 'index.html')
+print('offline', len(off), 'kurs', len(kurs), 'public', len(pub))

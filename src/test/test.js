@@ -1,0 +1,13 @@
+global.window=undefined;
+const { jsPDF } = require('../app/jspdf.umd.min.js');
+const LS=require('../app/engine.js');
+const fs=require('fs');
+const src=fs.readFileSync('../app/fonts.js','utf8'); const F=JSON.parse(src.slice(src.indexOf('=')+1,-1));
+const M=new jsPDF({unit:'mm'}); LS.registerFonts(M,F);
+const E=LS.makeEngine(M);
+const song=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const pages=E.layout(song,F);
+console.log('pages',pages.length, pages.map(p=>p.items.length));
+const doc=LS.toPDF(jsPDF,F,song,pages);
+fs.writeFileSync(process.argv[3], Buffer.from(doc.output('arraybuffer')));
+console.log(LS.toChordPro(song).slice(0,400));
