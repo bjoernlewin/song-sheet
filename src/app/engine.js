@@ -1423,15 +1423,15 @@
             let ry = ty + 2.6;
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
             page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
-            const info = [];
-            if (song.artist) page.items.push(text(ML, ry + 6.3, song.artist, 'AS', 'normal', 14, GREY));
+            const info = [], mpt = +song.mpt || 16, moff = (mpt - 14) * 0.35;
+            if (song.artist) page.items.push(text(ML, ry + 6.3 + moff, song.artist, 'AS', 'normal', mpt, GREY));
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
             if (song.time && String(song.time).trim()) info.push(String(song.time).trim());
             if (song.tempo) info.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
-            if (info.length) page.items.push(text(ML + CW, ry + 6.3, info.join('  ·  '), 'AS', 'normal', 14, GREY, 'right'));
-            y = ry + ((song.artist || info.length) ? 11 : 5);
+            if (info.length) page.items.push(text(ML + CW, ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
+            y = ry + ((song.artist || info.length) ? 11 + moff : 5);
             if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
@@ -1663,6 +1663,46 @@
     return out.join('\n');
   }
 
-  const LS = { setLang, chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
+
+  // Taktstriche entfernen: Text mit [Akkord] bleibt Text; Raster mit Text darunter wird Text mit Akkorden in eckigen Klammern
+  function stripBars(body) {
+    const BAR = /^(\|\.|\|!|\|\||\|:|\|)/, SK = ['-', '*', '%', ''];
+    const lines = (body || '').split(/\r?\n/), out = [];
+    const split = t => splitBars(t);
+    const chordsOf = b => { const toks = b.c.trim().replace(/^\d{1,2}\/\d{1,2}(?=\s|$)\s*/, '').split(/\s+/).filter(x => x !== ''); return toks; };
+    const join = parts => { let r = ''; for (const p of parts) { if (!p) continue; r += (r && !/[-\]]$/.test(r) ? ' ' : '') + p; } return r; };
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i], t = raw.trim();
+      if (!t || t.startsWith('{')) { out.push(raw); continue; }
+      if (t.startsWith('>')) { out.push(join(t.slice(1).split(/[|\/;]/).map(x => x.trim()))); continue; }
+      let pick = null, bt = t;
+      { const pi = t.indexOf('|'); if (pi > 0 && pi <= 40 && t.slice(pi + 1).includes('|') && !/:\s*$/.test(t.slice(0, pi))) { pick = t.slice(0, pi).trim(); bt = t.slice(pi); } }
+      if (!BAR.test(bt)) { out.push(raw); continue; }
+      const bars = split(bt);
+      if (bt.includes('[') || (pick && pick.includes('['))) { out.push(((pick ? pick + ' ' : '') + bars.map(b => b.c.trim()).join(' ')).replace(/\s+/g, ' ').trim()); continue; }
+      // Raster
+      const nxt = lines[i + 1] != null ? lines[i + 1].trim() : '';
+      if (nxt.startsWith('>')) {
+        i++;
+        const gp = split(nxt.slice(1)).map(b => b.c.trim());
+        let pre = '', txt = gp;
+        if (gp.length > bars.length || pick) { if (gp.length > bars.length) { pre = gp[0]; txt = gp.slice(1); } }
+        const parts = [];
+        if (pick || pre) parts.push((pick ? '[' + pick + ']' : '') + pre.replace(/[\/;]/g, ' ').replace(/\s+/g, ' ').trim());
+        bars.forEach((b, k) => {
+          const toks = chordsOf(b), tx = txt[k] || '';
+          let segs;
+          if (tx.includes('/') || tx.includes(';')) segs = tx.split('/').flatMap(sg => sg.split(';'));
+          else { const w = tx.trim().split(/\s+/).filter(Boolean), n = Math.max(toks.length, 1), per = Math.ceil(w.length / n) || 1; segs = []; for (let j = 0; j < n; j++) segs.push(w.slice(j * per, (j + 1) * per).join(' ')); }
+          const n = Math.max(toks.length, segs.length);
+          for (let j = 0; j < n; j++) { const c = toks[j] != null && !SK.includes(toks[j]) ? '[' + toks[j] + ']' : '', sg = (segs[j] || '').trim(); parts.push(c + sg); }
+        });
+        out.push(join(parts));
+      } else out.push(bars.map(b => chordsOf(b).filter(x => !SK.includes(x)).map(x => '[' + x + ']').join(' ')).filter(Boolean).join(' '));
+    }
+    return out.join('\n');
+  }
+
+  const LS = { stripBars, setLang, chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
   if (typeof module !== 'undefined' && module.exports) module.exports = LS; else root.LS = LS;
 })(typeof window !== 'undefined' ? window : this);

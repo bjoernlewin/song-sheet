@@ -160,6 +160,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
       <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+      <label class="plus">Größe Interpret und Tonart<select id="fMpt"><option value="">16 (Standard)</option><option>12</option><option>14</option><option>18</option><option>20</option><option>24</option></select></label>
       <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
       <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
       <label>Design<select id="fSeries"></select></label>
@@ -184,6 +185,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <button data-ins=" |! " title="dicker Taktstrich (Abschnittsende)" class="plus">|!</button>
       <button data-ins=" |." title="Schlussstrich (dünn und dick)" class="plus">|.</button>
       <button data-ins="> " title="Textzeile unter einem Taktraster" class="plus">&gt; Text</button>
+      <button id="bNoBars" title="Alle Taktstriche aus dem Quelltext entfernen; Raster mit Text darunter wird zu Text mit Akkorden in eckigen Klammern. Danach macht derselbe Knopf es rückgängig." class="plus">Taktstriche weg</button>
       <button id="bImg">Bild …</button><input id="fImg" type="file" accept="image/*" hidden>
       <button id="bHelp">Hilfe</button>
       <button id="bUndo" title="Rückgängig (Strg/⌘ + Z)" aria-label="Rückgängig">↶</button>
@@ -209,7 +211,8 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <div class="plus">
       <h3>Text unter dem Raster</h3>
       <p>Eine Zeile mit <code>&gt;</code> direkt unter dem Raster. Takte trennt <code>|</code>, Zählzeiten im Takt trennt <code>/</code>: <code>&gt; Dis- / arm / you / with a | smile</code></p>
-      <p>Ein Semikolon <code>;</code> ist ein halber Schritt, bei Viertelschritten also ein Achtel: <code>&gt; ; Ich / wün- / sche</code> beginnt auf dem „Und“ der ersten Zählzeit (Achtelpause davor), <code>Ma-;ry</code> setzt „ry“ auf das „Und“ derselben Zählzeit. Stehen mehrere Wörter in einer Zählzeit, verteilt das Liedblatt sie gleichmäßig bis zur nächsten Zählzeit und rückt sie nur bei Platzmangel zusammen.</p>
+      <p>Ein Semikolon <code>;</code> ist ein halber Schritt, bei Viertelschritten also ein Achtel: <code>&gt; ; Ich / wün- / sche</code> beginnt auf dem „Und“ der ersten Zählzeit (Achtelpause davor), <code>Ma-;ry</code> setzt „ry“ auf das „Und“ derselben Zählzeit. Schrägstrich und Semikolon sind feste Zellgrenzen: Ein Wort nach dem Schrägstrich steht genau auf seiner Zählzeit, die Schrift ändert sich nie. Ist der Text vor einer Zählzeit zu lang für seine Zelle, beginnt er etwas früher. Passt es in einem Takt so nicht, nimmt das Liedblatt weniger Takte pro Zeile.</p>
+      <p class="plus">Mit dem Knopf „Taktstriche weg“ über dem Textfeld entfernst Du alle Taktstriche auf einmal (zweimal tippen; danach heißt der Knopf „Rückgängig“). Ein Raster mit Text darunter wird dabei zu Text mit Akkorden in eckigen Klammern. „Größe Interpret und Tonart“ stellt die Schrift der grauen Zeile unter dem Titel ein.</p>
       </div>
       <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
@@ -258,7 +261,8 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <div class="plus">
       <h3>Lyrics under the grid</h3>
       <p>A line starting with <code>&gt;</code> directly under the grid. <code>|</code> separates bars, <code>/</code> separates beats within a bar: <code>&gt; Dis- / arm / you / with a | smile</code></p>
-      <p>A semicolon <code>;</code> is half a step, i.e. an eighth when the steps are quarters: <code>&gt; ; I / wan- / na</code> starts on the “and” of the first beat (an eighth rest before it), <code>Ma-;ry</code> puts “ry” on the “and” of the same beat. If a beat holds several words, they are spread evenly up to the next beat and only moved closer together when space runs out.</p>
+      <p>A semicolon <code>;</code> is half a step, i.e. an eighth when the steps are quarters: <code>&gt; ; I / wan- / na</code> starts on the “and” of the first beat (an eighth rest before it), <code>Ma-;ry</code> puts “ry” on the “and” of the same beat. Slash and semicolon are fixed cell borders: a word after a slash sits exactly on its beat, and the font size never changes. If the text before a beat is too long for its cell, it starts a little earlier. If that does not work in a bar, the sheet uses fewer bars per line.</p>
+      <p class="plus">The “Remove bars” button above the text field removes all bar lines at once (tap twice; afterwards the button reads “Undo”). A grid with lyrics below it becomes lyrics with chords in square brackets. “Size of artist and key” sets the font of the grey line under the title.</p>
       </div>
       <div class="plus">
       <h3>Two versions from one song</h3>
@@ -2134,15 +2138,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let ry = ty + 2.6;
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
             page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
-            const info = [];
-            if (song.artist) page.items.push(text(ML, ry + 6.3, song.artist, 'AS', 'normal', 14, GREY));
+            const info = [], mpt = +song.mpt || 16, moff = (mpt - 14) * 0.35;
+            if (song.artist) page.items.push(text(ML, ry + 6.3 + moff, song.artist, 'AS', 'normal', mpt, GREY));
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
             if (song.time && String(song.time).trim()) info.push(String(song.time).trim());
             if (song.tempo) info.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
-            if (info.length) page.items.push(text(ML + CW, ry + 6.3, info.join('  ·  '), 'AS', 'normal', 14, GREY, 'right'));
-            y = ry + ((song.artist || info.length) ? 11 : 5);
+            if (info.length) page.items.push(text(ML + CW, ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
+            y = ry + ((song.artist || info.length) ? 11 + moff : 5);
             if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
@@ -2374,7 +2378,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return out.join('\n');
   }
 
-  const LS = { setLang, chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
+
+  // Taktstriche entfernen: Text mit [Akkord] bleibt Text; Raster mit Text darunter wird Text mit Akkorden in eckigen Klammern
+  function stripBars(body) {
+    const BAR = /^(\|\.|\|!|\|\||\|:|\|)/, SK = ['-', '*', '%', ''];
+    const lines = (body || '').split(/\r?\n/), out = [];
+    const split = t => splitBars(t);
+    const chordsOf = b => { const toks = b.c.trim().replace(/^\d{1,2}\/\d{1,2}(?=\s|$)\s*/, '').split(/\s+/).filter(x => x !== ''); return toks; };
+    const join = parts => { let r = ''; for (const p of parts) { if (!p) continue; r += (r && !/[-\]]$/.test(r) ? ' ' : '') + p; } return r; };
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i], t = raw.trim();
+      if (!t || t.startsWith('{')) { out.push(raw); continue; }
+      if (t.startsWith('>')) { out.push(join(t.slice(1).split(/[|\/;]/).map(x => x.trim()))); continue; }
+      let pick = null, bt = t;
+      { const pi = t.indexOf('|'); if (pi > 0 && pi <= 40 && t.slice(pi + 1).includes('|') && !/:\s*$/.test(t.slice(0, pi))) { pick = t.slice(0, pi).trim(); bt = t.slice(pi); } }
+      if (!BAR.test(bt)) { out.push(raw); continue; }
+      const bars = split(bt);
+      if (bt.includes('[') || (pick && pick.includes('['))) { out.push(((pick ? pick + ' ' : '') + bars.map(b => b.c.trim()).join(' ')).replace(/\s+/g, ' ').trim()); continue; }
+      // Raster
+      const nxt = lines[i + 1] != null ? lines[i + 1].trim() : '';
+      if (nxt.startsWith('>')) {
+        i++;
+        const gp = split(nxt.slice(1)).map(b => b.c.trim());
+        let pre = '', txt = gp;
+        if (gp.length > bars.length || pick) { if (gp.length > bars.length) { pre = gp[0]; txt = gp.slice(1); } }
+        const parts = [];
+        if (pick || pre) parts.push((pick ? '[' + pick + ']' : '') + pre.replace(/[\/;]/g, ' ').replace(/\s+/g, ' ').trim());
+        bars.forEach((b, k) => {
+          const toks = chordsOf(b), tx = txt[k] || '';
+          let segs;
+          if (tx.includes('/') || tx.includes(';')) segs = tx.split('/').flatMap(sg => sg.split(';'));
+          else { const w = tx.trim().split(/\s+/).filter(Boolean), n = Math.max(toks.length, 1), per = Math.ceil(w.length / n) || 1; segs = []; for (let j = 0; j < n; j++) segs.push(w.slice(j * per, (j + 1) * per).join(' ')); }
+          const n = Math.max(toks.length, segs.length);
+          for (let j = 0; j < n; j++) { const c = toks[j] != null && !SK.includes(toks[j]) ? '[' + toks[j] + ']' : '', sg = (segs[j] || '').trim(); parts.push(c + sg); }
+        });
+        out.push(join(parts));
+      } else out.push(bars.map(b => chordsOf(b).filter(x => !SK.includes(x)).map(x => '[' + x + ']').join(' ')).filter(Boolean).join(' '));
+    }
+    return out.join('\n');
+  }
+
+  const LS = { stripBars, setLang, chordTones, guitarShape, kbVoicings, quality, fromTwoLine, SERIES, FONTFILES, MM, parse, parseChord, chordParts, keyLabel, makeEngine, toPDF, toChordPro, registerFonts };
   if (typeof module !== 'undefined' && module.exports) module.exports = LS; else root.LS = LS;
 })(typeof window !== 'undefined' ? window : this);
 </script>
@@ -2412,7 +2456,7 @@ const EN_DICT = {
   'A4 hoch': 'A4 portrait', 'A4 quer': 'A4 landscape', 'Akkordnamen': 'Chord names', 'Deutsch (H, B)': 'German (H, B)', 'Moll': 'Minor',
   'klein (h, e)': 'lower case (b, e)', 'mit m (Hm, Em)': 'with m (Bm, Em)', 'Abschnitt': 'Section', 'fett': 'bold', 'fett mit :': 'bold with :', 'GROSS': 'CAPS', 'GROSS mit :': 'CAPS with :', 'normal': 'regular', 'normal mit :': 'regular with :',
   'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
-  'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where', 'im Lied, über jedem Takt': 'in the song, above every bar', 'Größe Griffbilder': 'Diagram size', 'automatisch': 'automatic',
+  'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where', 'Taktstriche weg': 'Remove bars', 'Wirklich? Nochmal tippen': 'Sure? Tap again', 'Größe Interpret und Tonart': 'Size of artist and key', '16 (Standard)': '16 (default)', 'Alle Taktstriche aus dem Quelltext entfernen; Raster mit Text darunter wird zu Text mit Akkorden in eckigen Klammern. Danach macht derselbe Knopf es rückgängig.': 'Remove all bar lines from the source; a grid with lyrics below becomes lyrics with chords in square brackets. Afterwards the same button undoes it.', 'Keine Taktstriche im Text.': 'No bar lines in the text.', 'Rückgängig': 'Undo', 'im Lied, über jedem Takt': 'in the song, above every bar', 'Größe Griffbilder': 'Diagram size', 'automatisch': 'automatic',
   'oben (Überblick)': 'at the top (overview)', 'im Lied': 'in the song', 'Ausgabe': 'Output', 'Text und Akkorde': 'Lyrics and chords', 'Akkorde': 'Chords',
   'Akkorde und Griffbilder': 'Chords and diagrams',  'Klaviertöne': 'Piano notes', '3 (Dreiklang)': '3 (triad)', '2 (2-Finger)': '2 (two-finger)', 'Lage': 'Position', 'Notenzeilen': 'Staves', 'H, B': 'H, B', 'B, B♭': 'B, B♭', 'klein': 'lower', 'mit m': 'with m', 'oben': 'top', 'tiefer': 'lower', 'höher': 'higher', 'beide': 'both', 'Violin': 'Treble', 'Bass': 'Bass', 'aus': 'off', 'an': 'on', 'verteilt': 'spread', 'links': 'left', 'hoch': 'portrait', 'quer': 'landscape', 'nein': 'no', 'ja': 'yes',
   'Wirkt erst, wenn Griffbilder gewählt sind.': 'Takes effect once chord diagrams are chosen.', 'Bei Ausgabe „Noten“ stehen die Griffbilder immer oben.': 'With output “Notation” the diagrams are always at the top.', 'Wirkt bei Keyboard-Griffbildern (Stimmführung), Noten-Griffbildern oder Ausgabe „Noten“.': 'Takes effect with keyboard diagrams (voice leading), notation diagrams or output “Notation”.', 'Wirkt bei Noten-Griffbildern oder Ausgabe „Noten“.': 'Takes effect with notation diagrams or output “Notation”.', 'Wirkt bei Ausgabe „Noten“ oder „Noten mit Text“.': 'Takes effect with output “Notation” or “Notation with lyrics”.', 'Wirkt nur, wenn die Ausgabe Text enthält.': 'Takes effect only when the output includes lyrics.', 'Schreibweise und Gestaltung': 'Notation and layout', 'Vorschau ein- oder ausblenden': 'Show or hide the preview', 'Trennlinie zwischen Eingabe und Vorschau verschieben': 'Move the divider between editor and preview', 'Ziehen: Breite ändern · Doppelklick: zurücksetzen': 'Drag: change width · double-click: reset', 'Tonnamen': 'Note names', 'ohne': 'none', 'über den Noten': 'above the notes', 'MusicXML speichern (Noten)': 'Save MusicXML (notation)', 'MusicXML fehlgeschlagen: ': 'MusicXML failed: ', 'Keine Akkorde gefunden – MusicXML braucht Akkorde im Lied.': 'No chords found – MusicXML needs chords in the song.', 'Klaviersystem': 'Grand staff', 'nur Violinschlüssel': 'Treble clef only', 'nur Bassschlüssel': 'Bass clef only', 'Akkorde über dem Text erkannt und umgewandelt – ↶ nimmt das Einfügen zurück.': 'Chords above the lyrics recognised and converted – ↶ undoes the paste.', 'tiefer': 'lower', 'höher': 'higher', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
@@ -2501,7 +2545,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
 function updOff() {
   const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
@@ -2574,6 +2618,17 @@ document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => {
   if (ins === '[]') ta.setSelectionRange(a + 1, a + 1);
   ta.focus(); ta.dispatchEvent(new Event('input'));
 });
+let nbArm = 0, nbOld = null, nbSelf = false;
+const nbLabel = () => { $('bNoBars').textContent = T(nbOld != null ? 'Rückgängig' : 'Taktstriche weg'); };
+$('body').addEventListener('input', () => { if (!nbSelf && nbOld != null) { nbOld = null; nbLabel(); } });
+$('bNoBars').onclick = () => {
+  const ta = $('body');
+  if (nbOld != null) { nbSelf = true; ta.value = nbOld; ta.dispatchEvent(new Event('input')); nbSelf = false; nbOld = null; nbLabel(); return; }
+  const nb = LS.stripBars(ta.value);
+  if (nb === ta.value) { $('bNoBars').textContent = T('Keine Taktstriche im Text.'); setTimeout(nbLabel, 2500); return; }
+  if (Date.now() - nbArm > 4000) { nbArm = Date.now(); $('bNoBars').textContent = T('Wirklich? Nochmal tippen'); setTimeout(() => { if (nbOld == null && Date.now() - nbArm >= 3900) nbLabel(); }, 4100); return; }
+  nbArm = 0; nbOld = ta.value; nbSelf = true; ta.value = nb; ta.dispatchEvent(new Event('input')); nbSelf = false; nbLabel();
+};
 $('bHelp').onclick = $('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
 
 // Notenbilder
