@@ -1069,7 +1069,22 @@
       const D = diagData(song), DI = D && D.inline ? D : null;
       let N = DI && DI.mode !== 'g' ? 2 : Math.max(1, +song.bars || 4); const V = song.view === 'cdiag' ? 'chords' : (song.view || '');
       const pts0 = { lp, cp };
-      const rows0 = parse(song.body), rows = [];
+      let rows0 = parse(song.body); const rows = [];
+      if (song.bfix === '1' && +song.bars > 1) {
+        // Bei fester Taktzahl: aufeinanderfolgende Zeilen mit je einem Takt (Raster + Text) zu Zeilen mit mehreren Takten zusammenfassen
+        const NB = +song.bars, out = [];
+        const single = (a, b) => a && b && a.type === 'grid' && b.type === 'glyr' && a.bars.length === 1 && !a.pick && b.bars.length === 1 && !b.raw.includes('|');
+        for (let i = 0; i < rows0.length; i++) {
+          const a = rows0[i], b = rows0[i + 1];
+          if (single(a, b)) {
+            const ga = { ...a, bars: [a.bars[0]] }, gb = { ...b, bars: [b.bars[0]], raw: b.raw };
+            let n = 1, j = i + 2;
+            while (n < NB && single(rows0[j], rows0[j + 1])) { ga.bars.push(rows0[j].bars[0]); gb.bars.push(rows0[j + 1].bars[0]); gb.raw += ' | ' + rows0[j + 1].raw; n++; j += 2; }
+            out.push(ga, gb); i = j - 1;
+          } else out.push(a);
+        }
+        rows0 = out;
+      }
       // Taktarten: Breite eines Takts im Verhältnis zur Grundtaktart
       const tsOf = t => { const m = TS_RX.exec(String(t || '').trim()); return m ? { n: +m[1], d: +m[2] } : null; };
       let ref = tsOf(song.time);
@@ -1305,16 +1320,25 @@
         if (r.type === 'glyr') {
           if (!showT) return;
           const g = lastGrid, bw = g ? g.bw : barGeom(r.bars.length, si), it = [], pt = lp;
+          // feste Taktzahl: Text mit Schrägstrichen, der nicht passt, wird in der ganzen Zeile gleich stark verkleinert (nicht Takt für Takt verschieden)
+          let lineK = 1;
+          if (song.bfix === '1') r.bars.forEach((txt, k) => {
+            const gb = g && g.bars[k], gp = g && g.G && g.G[k]; if (!gb || !gp) return;
+            const n = Math.max(gb.toks.length, 1), pad = (gb.l === '|:' ? 3.2 : 2.4) + (showC ? tsW(gb.ts) : 0);
+            let l0 = bandLayout(txt, n, gp.w, pad, pt, song.spread === 'l');
+            if (!l0.strict) return;
+            for (let kk = 0.95; kk >= 0.75 && !l0.ok; kk -= 0.05) { l0 = bandLayout(txt, n, gp.w, pad, pt * kk, song.spread === 'l'); lineK = Math.min(lineK, kk); }
+          });
           r.bars.forEach((txt, k) => {
             const gb = g && g.bars[k], gp = g && g.G && g.G[k];
             const x0 = gp ? gp.x0 : BX + k * bw, wB = gp ? gp.w : bw, toks = gb ? gb.toks : [];
             const n = Math.max(toks.length, 1), pad = (gb && gb.l === '|:' ? 3.2 : 2.4) + (gb && showC ? tsW(gb.ts) : 0), step = (wB - pad - 1) / n;
             // Schrägstrich und Semikolon setzen feste Zellgrenzen: Schrift bleibt gleich, Wörter wandern höchstens nach links
-            const lay = bandLayout(txt, n, wB, pad, pt, song.spread === 'l');
-            let ptB = pt, pl = { out: lay.pcs.map(e => [x0 + e.x, e.s]), end: x0 + lay.end };
-            if (!lay.strict || (song.bfix === '1' && !lay.ok)) {
+            const lay = bandLayout(txt, n, wB, pad, pt * lineK, song.spread === 'l');
+            let ptB = pt * lineK, pl = { out: lay.pcs.map(e => [x0 + e.x, e.s]), end: x0 + lay.end };
+            if (!lay.strict) {
               // Text ohne Schrägstriche: gleichmäßig verteilt, bei Platzmangel leicht verkleinert (bei fester Taktzahl auch Text mit Schrägstrichen, nur wenn es sonst nicht passt)
-              for (let kk = 0.95; kk >= (lay.strict ? 0.75 : 0.6) && lay.end > wB - 0.6; kk -= 0.05) { ptB = pt * kk; const l2 = bandLayout(txt, n, wB, pad, ptB, song.spread === 'l'); lay.end = l2.end; pl = { out: l2.pcs.map(e => [x0 + e.x, e.s]), end: x0 + l2.end }; }
+              for (let kk = 0.95; kk >= 0.6 && lay.end > wB - 0.6; kk -= 0.05) { ptB = pt * kk; const l2 = bandLayout(txt, n, wB, pad, ptB, song.spread === 'l'); lay.end = l2.end; pl = { out: l2.pcs.map(e => [x0 + e.x, e.s]), end: x0 + l2.end }; }
             }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));
             if (!showC && gb) { if (k === 0 || gb.l) barSep(it, lsep(gb, k), x0, l * 0.1, l * 1.05); barSep(it, gb.r || '|', x0 + wB, l * 0.1, l * 1.05); }
