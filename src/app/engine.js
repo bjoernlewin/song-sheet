@@ -1113,7 +1113,7 @@
           const fitsT = (n, tol) => { const bw = (CW - pw0) / n; return needs.every(x => { if (!x.txt) return (bw * x.f - x.pad - 1) / x.w >= 0.78; const t = bandLayout(x.txt, x.nb, bw * x.f, x.pad, lp, song.spread === 'l'); return t.strict ? t.ok && t.right <= tol : bandLayout(x.txt, x.nb, bw * x.f, x.pad, lp * 0.78, song.spread === 'l').ok; }); };
           const cand = [N]; for (let d = N - 1; d >= 1; d--) if (N % d === 0) cand.push(d); for (let d = N - 1; d >= 1; d--) if (!cand.includes(d)) cand.push(d);
           // zuerst so, dass jedes Stück auf seiner Zählzeit bleibt; sonst mit kleiner Abweichung (3 mm); sonst ein Takt pro Zeile
-          N = cand.find(n => fitsT(n, 0.5)) || cand.find(n => fitsT(n, 3)) || 1;
+          if (song.bfix !== '1') N = cand.find(n => fitsT(n, 0.5)) || cand.find(n => fitsT(n, 3)) || 1;
         }
       }
       const chunks = bars => { const out = []; let a = 0, u = 0; bars.forEach((b, i) => { if (i > a && u + b.f > N + 1e-6) { out.push([a, i]); a = i; u = 0; } u += b.f; }); out.push([a, bars.length]); return out; };
@@ -1312,9 +1312,9 @@
             // Schrägstrich und Semikolon setzen feste Zellgrenzen: Schrift bleibt gleich, Wörter wandern höchstens nach links
             const lay = bandLayout(txt, n, wB, pad, pt, song.spread === 'l');
             let ptB = pt, pl = { out: lay.pcs.map(e => [x0 + e.x, e.s]), end: x0 + lay.end };
-            if (!lay.strict) {
-              // Text ohne Schrägstriche: gleichmäßig verteilt, bei Platzmangel leicht verkleinert
-              for (let kk = 0.95; kk >= 0.6 && lay.end > wB - 0.6; kk -= 0.05) { ptB = pt * kk; const l2 = bandLayout(txt, n, wB, pad, ptB, song.spread === 'l'); lay.end = l2.end; pl = { out: l2.pcs.map(e => [x0 + e.x, e.s]), end: x0 + l2.end }; }
+            if (!lay.strict || (song.bfix === '1' && !lay.ok)) {
+              // Text ohne Schrägstriche: gleichmäßig verteilt, bei Platzmangel leicht verkleinert (bei fester Taktzahl auch Text mit Schrägstrichen, nur wenn es sonst nicht passt)
+              for (let kk = 0.95; kk >= (lay.strict ? 0.75 : 0.6) && lay.end > wB - 0.6; kk -= 0.05) { ptB = pt * kk; const l2 = bandLayout(txt, n, wB, pad, ptB, song.spread === 'l'); lay.end = l2.end; pl = { out: l2.pcs.map(e => [x0 + e.x, e.s]), end: x0 + l2.end }; }
             }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));
             if (!showC && gb) { if (k === 0 || gb.l) barSep(it, lsep(gb, k), x0, l * 0.1, l * 1.05); barSep(it, gb.r || '|', x0 + wB, l * 0.1, l * 1.05); }
