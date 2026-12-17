@@ -1300,13 +1300,23 @@
             // Stücke so nah wie möglich an ihre Zählzeit setzen; wo der Platz fehlt, rücken sie zusammen – nach rechts und, am Taktende, auch nach links
             const place = q => {
               const P = pieces.filter(pc => pc.s).map(pc => ({ s: pc.s, a: posX(pc.j), w: tw('AS', 'normal', q, pc.s) })), R = x0 + wB - 0.6, L = x0 + pad - 0.8, G = 1.2;
-              let prev = -Infinity; P.forEach(e => { e.x = Math.max(e.a, prev + G); prev = e.x + e.w; });
-              let nxt = R; for (let i = P.length - 1; i >= 0; i--) { P[i].x = Math.min(P[i].x, nxt - P[i].w); nxt = P[i].x - G; }
-              const out = P.map(e => [e.x, e.s]);
-              return { out, end: P.length && P[0].x < L ? Infinity : (P.length ? P[P.length - 1].x + P[P.length - 1].w : -1) };
+              if (!P.length) return { out: [], end: -1, disp: 0 };
+              // Abweichung von den Zählzeiten möglichst klein und gleichmäßig verteilt (monotone Regression), dann in den Takt klemmen
+              let o = 0; P.forEach(e => { e.o = o; e.t = e.a - o; o += e.w + G; });
+              const blocks = []; P.forEach(e => { blocks.push({ sum: e.t, n: 1, from: P.indexOf(e) }); while (blocks.length > 1 && blocks[blocks.length - 2].sum / blocks[blocks.length - 2].n > blocks[blocks.length - 1].sum / blocks[blocks.length - 1].n) { const b = blocks.pop(), c = blocks[blocks.length - 1]; c.sum += b.sum; c.n += b.n; } });
+              const last = P[P.length - 1], lo = L, hi = R - last.w - last.o;
+              blocks.forEach(b => { const v = Math.min(Math.max(b.sum / b.n, lo), hi); for (let k = b.from; k < b.from + b.n; k++) P[k].x = v + P[k].o; });
+              const out = P.map(e => [e.x, e.s]), disp = Math.max(...P.map(e => Math.abs(e.x - e.a)));
+              return { out, end: hi < lo ? Infinity : last.x + last.w, disp };
             };
+            const RB = x0 + wB - 0.6;
             let ptB = pt, pl = place(ptB);
-            for (let k = 0.95; k >= 0.6 && pl.end > x0 + wB - 0.6; k -= 0.05) { ptB = pt * k; pl = place(ptB); }
+            if (pl.end > RB || pl.disp > 2) {
+              // erst versuchen, mit etwas kleinerer Schrift jede Zählzeit auf ihrem Platz zu halten (höchstens 2 mm daneben); sonst nur so viel verkleinern, dass der Takt reicht
+              let hit = null; for (let k = 0.95; k >= 0.85 && !hit; k -= 0.05) { const t = place(pt * k); if (t.end <= RB && t.disp <= 2) hit = [pt * k, t]; }
+              if (hit) { ptB = hit[0]; pl = hit[1]; }
+              else { ptB = pt; pl = place(ptB); for (let k = 0.95; k >= 0.6 && pl.end > RB; k -= 0.05) { ptB = pt * k; pl = place(ptB); } }
+            }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));
             if (!showC && gb) { if (k === 0 || gb.l) barSep(it, lsep(gb, k), x0, l * 0.1, l * 1.05); barSep(it, gb.r || '|', x0 + wB, l * 0.1, l * 1.05); }
           });
