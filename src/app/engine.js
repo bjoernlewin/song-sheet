@@ -1078,7 +1078,7 @@
         let pw0 = 0;
         rows0.forEach((r, i) => {
           if ((r.type === 'grid' || r.type === 'bars') && r.pick) pw0 = Math.max(pw0, (r.type === 'bars' ? (layoutSegs(parseSegs(r.pick), 0, 9999, pts0, S, song, false)[0] || { w: 0 }).w : tw('AS', 'bold', cp, r.pick)) + 2.5);
-          if (r.type === 'glyr' && i && rows0[i - 1].type === 'grid') { const pi = r.raw.indexOf('|'); if (pi > 0) pw0 = Math.max(pw0, tw('AS', 'normal', lp, r.raw.slice(0, pi).trim()) + 2.5); }
+          if (r.type === 'glyr' && i && rows0[i - 1].type === 'grid') { const pi = r.raw.indexOf('|'); if (pi > 0 && (rows0[i - 1].pick || r.bars.length > rows0[i - 1].bars.length)) pw0 = Math.max(pw0, tw('AS', 'normal', lp, r.raw.slice(0, pi).trim()) + 2.5); }
         });
         pw0 = pw0 ? Math.min(Math.max(pw0, 7), Math.min(52, CW * 0.3)) : 0;
         const needs = [];
@@ -1093,7 +1093,7 @@
           }
         });
         if (needs.length) {
-          const fits = n => { const bw = (CW - pw0) / n; return needs.every(x => (bw * x.f - x.pad - 1) / x.w >= 0.86); };
+          const fits = n => { const bw = (CW - pw0) / n; return needs.every(x => (bw * x.f - x.pad - 1) / x.w >= 0.78); };
           const cand = [N]; for (let d = N - 1; d >= 1; d--) if (N % d === 0) cand.push(d); for (let d = N - 1; d >= 1; d--) if (!cand.includes(d)) cand.push(d);
           const ok = cand.find(fits); if (ok) N = ok;
         }
@@ -1297,23 +1297,16 @@
             // jedes Stück hat eine Position in Schritten: Schrägstrich = ein Schritt weiter, „+“ = ein halber
             const pieces = []; segs.forEach((sg, j) => sg.split(HALF_SPLIT).forEach((s, h) => pieces.push({ j: j + h * 0.5, s: s.trim() })));
             const slashed = segs.length > 1 || plus, posX = j => x0 + pad + (slashed ? j : 0) * st;
+            // Stücke so nah wie möglich an ihre Zählzeit setzen; wo der Platz fehlt, rücken sie zusammen – nach rechts und, am Taktende, auch nach links
             const place = q => {
-              const out = []; let end = -1;
-              pieces.forEach((pc, pi) => {
-                if (!pc.s) return;
-                const x = Math.max(posX(pc.j), end + 1.2), words = pc.s.split(/\s+/);
-                if (slashed && words.length > 1) {
-                  // mehrere Wörter in einer Zählzeit: gleichmäßig bis zur nächsten Zählzeit verteilen, nur bei Platzmangel zusammenrücken
-                  const nx = pieces.slice(pi + 1).find(z => z.s), nxX = nx ? posX(nx.j) : x0 + wB - 0.6, lim = nxX - (nx ? Math.max(3.5, (nxX - x) * 0.3) : 1.2);
-                  const wd = words.map(w => tw('AS', 'normal', q, w)), sum = wd.reduce((a, b) => a + b, 0);
-                  const nat = tw('AS', 'normal', q, pc.s), gap = lim - x > nat ? Math.min((lim - x - sum) / (words.length - 1), 4) : (nat - sum) / (words.length - 1);
-                  let xx = x; words.forEach((w, i) => { out.push([xx, w]); xx += wd[i] + gap; }); end = xx - gap;
-                } else { out.push([x, pc.s]); end = x + tw('AS', 'normal', q, pc.s); }
-              });
-              return { out, end };
+              const P = pieces.filter(pc => pc.s).map(pc => ({ s: pc.s, a: posX(pc.j), w: tw('AS', 'normal', q, pc.s) })), R = x0 + wB - 0.6, L = x0 + pad - 0.8, G = 1.2;
+              let prev = -Infinity; P.forEach(e => { e.x = Math.max(e.a, prev + G); prev = e.x + e.w; });
+              let nxt = R; for (let i = P.length - 1; i >= 0; i--) { P[i].x = Math.min(P[i].x, nxt - P[i].w); nxt = P[i].x - G; }
+              const out = P.map(e => [e.x, e.s]);
+              return { out, end: P.length && P[0].x < L ? Infinity : (P.length ? P[P.length - 1].x + P[P.length - 1].w : -1) };
             };
             let ptB = pt, pl = place(ptB);
-            for (let k = 0.95; k >= 0.7 && pl.end > x0 + wB - 0.6; k -= 0.05) { ptB = pt * k; pl = place(ptB); }
+            for (let k = 0.95; k >= 0.6 && pl.end > x0 + wB - 0.6; k -= 0.05) { ptB = pt * k; pl = place(ptB); }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));
             if (!showC && gb) { if (k === 0 || gb.l) barSep(it, lsep(gb, k), x0, l * 0.1, l * 1.05); barSep(it, gb.r || '|', x0 + wB, l * 0.1, l * 1.05); }
           });
