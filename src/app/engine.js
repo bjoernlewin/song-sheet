@@ -25,6 +25,8 @@
   }
 
   // ---------- Akkorde ----------
+  // „+“ allein im Text = halber Schritt (Achtel): „+ Text“ beginnt auf dem Und, „Ma- + ry“ setzt „ry“ auf das Und
+  const HALF_RX = /(?:^|\s)\+(?=\s|$)/, HALF_SPLIT = /(?:^|\s)\+(?:\s|$)/, stripHalf = t => (t || '').replace(/(^|\s)\+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
   const SECTION_RX = /^(intro|outro|vers|verse|strophe|refrain|chorus|pre-?chorus|bridge|interlude|zwischenspiel|vorspiel|nachspiel|solo|instrumental|coda|ending|tag|hook|teil|part|[a-d]\b)/i;
   function parseNote(s, de) {
     const m = /^([A-Ha-h])(is|es|s(?!us)|#|♯|b|♭)?/.exec(s);
@@ -738,7 +740,7 @@
       const nameY = (top, k) => (top ? yT - topHead : yB - headB) - 1.5 - k * LH;
       const yTr = s => yT + (38 - s) * SP / 2, yBa = s => yB + (26 - s) * SP / 2;
       const LP = o.lp || 12;
-      const lyrSegs = t => (t || '').includes('/') ? t.split('/').map(x => x.trim()) : (t || '').trim().split(/\s+/).filter(Boolean);
+      const lyrSegs = t => { t = stripHalf(t); return t.includes('/') ? t.split('/').map(x => x.trim()) : t.trim().split(/\s+/).filter(Boolean); };
       const ksN = o.key ? Math.abs(o.key) : 0, ksW = ksN ? ksN * (o.key > 0 ? 1.0 : 0.9) * SP + 1.2 : 0;
       const tsW = ts => ts ? Math.max(...String(ts.n).split('').map(c => TSW[+c] * String(ts.n).length), ...String(ts.d).split('').map(c => TSW[+c] * String(ts.d).length)) * SP + 1.6 : 0;
       const tsDrawM = (it, ts, x) => {
@@ -1085,7 +1087,7 @@
           if (r.type === 'grid' && rows0[i + 1] && rows0[i + 1].type === 'glyr') {
             glyrOf(r, rows0[i + 1]).forEach((txt, k) => {
               const b = r.bars[k]; if (!b || !txt) return;
-              const segs = (txt.includes('/') ? txt.split('/') : txt.trim().split(/\s+/)).map(x => x.trim()).filter(Boolean);
+              const tx = stripHalf(txt), segs = (tx.includes('/') ? tx.split('/') : tx.trim().split(/\s+/)).map(x => x.trim()).filter(Boolean);
               if (segs.length) needs.push({ w: segs.reduce((a, x) => a + tw('AS', 'normal', lp, x), 0) + 1.2 * (segs.length - 1), f: b.f, pad: (b.l === '|:' ? 3.2 : 2.4) + (b.ts ? 4 : 0) });
             });
           }
@@ -1290,8 +1292,11 @@
             const x0 = gp ? gp.x0 : BX + k * bw, wB = gp ? gp.w : bw, toks = gb ? gb.toks : [];
             const n = Math.max(toks.length, 1), pad = (gb && gb.l === '|:' ? 3.2 : 2.4) + (gb && showC ? tsW(gb.ts) : 0), step = (wB - pad - 1) / n;
             let segs = txt.split('/'), st = step;
-            if (segs.length === 1 && song.spread !== 'l') { segs = txt.trim().split(/\s+/); st = (wB - pad - 1) / Math.max(segs.length, 1); }
-            const place = q => { const out = []; let end = -1; segs.forEach((sg, j) => { const s = sg.trim(); if (!s) return; const x = Math.max(x0 + pad + (segs.length > 1 ? j : 0) * st, end + 1.2); out.push([x, s]); end = x + tw('AS', 'normal', q, s); }); return { out, end }; };
+            const plus = HALF_RX.test(txt);
+            if (segs.length === 1 && !plus && song.spread !== 'l') { segs = txt.trim().split(/\s+/); st = (wB - pad - 1) / Math.max(segs.length, 1); }
+            // jedes Stück hat eine Position in Schritten: Schrägstrich = ein Schritt weiter, „+“ = ein halber
+            const pieces = []; segs.forEach((sg, j) => sg.split(HALF_SPLIT).forEach((s, h) => pieces.push({ j: j + h * 0.5, s: s.trim() })));
+            const place = q => { const out = []; let end = -1; pieces.forEach(pc => { if (!pc.s) return; const x = Math.max(x0 + pad + (segs.length > 1 || plus ? pc.j : 0) * st, end + 1.2); out.push([x, pc.s]); end = x + tw('AS', 'normal', q, pc.s); }); return { out, end }; };
             let ptB = pt, pl = place(ptB);
             for (let k = 0.95; k >= 0.7 && pl.end > x0 + wB - 0.6; k -= 0.05) { ptB = pt * k; pl = place(ptB); }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));
