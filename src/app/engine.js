@@ -1073,46 +1073,71 @@
       ref = ref || { n: 4, d: 4 };
       { let cur = ref; for (const r of rows0) if (r.type === 'grid' || r.type === 'bars') for (const b of r.bars) { if (b.ts) cur = b.ts; b.f = (cur.n / cur.d) / (ref.n / ref.d); } }
       // Text eines Takts unter dem Raster: Positionen in mm ab Taktanfang. Mit Schrägstrich oder Semikolon sind die Zählzeiten feste Zellgrenzen (Schrift unverändert, Wörter nur nach links verschoben); ohne gleichmäßig verteilt
-      const bandLayout = (txt, nTok, wB, pad, q, spreadL) => {
+      const bandLayout = (txt, nTok, wB, pad, q, spreadL, cc, ex) => {
         const n = Math.max(nTok, 1), R = wB - 0.6, L = pad - 0.8, G = 1.2;
         let segs = txt.split('/'), st = (wB - pad - 1) / n;
+        const colX = j => cc ? (j <= n ? cc[j] + j * ex : cc[n] + n * ex + (j - n) * (cc[n] - cc[n - 1] + ex)) : j * st;
         const plus = HALF_RX.test(txt), strict = segs.length > 1 || plus;
         if (!strict && !spreadL) { segs = txt.trim().split(/\s+/); st = (wB - pad - 1) / Math.max(segs.length, 1); }
         const slashed = segs.length > 1 || plus, pcs = [];
-        segs.forEach((sg, j) => sg.split(HALF_SPLIT).forEach((t, h) => { t = t.trim(); if (t) pcs.push({ s: t, a: pad + (slashed ? j + h * 0.5 : 0) * st, w: tw('AS', 'normal', q, t) }); }));
+        segs.forEach((sg, j) => sg.split(HALF_SPLIT).forEach((t, h) => { t = t.trim(); if (t) pcs.push({ s: t, a: pad + (slashed ? (cc ? colX(j) + h * 0.5 * (colX(j + 1) - colX(j)) : (j + h * 0.5) * st) : 0), w: tw('AS', 'normal', q, t) }); }));
         if (!pcs.length) return { pcs, end: -1, ok: true, right: 0, strict };
         if (strict) { let nxt = R; for (let i = pcs.length - 1; i >= 0; i--) { pcs[i].x = Math.min(pcs[i].a, nxt - pcs[i].w); nxt = pcs[i].x - G; } let prev = L - G; pcs.forEach(e => { e.x = Math.max(e.x, prev + G); prev = e.x + e.w; }); }
         else { let prev = -Infinity; pcs.forEach(e => { e.x = Math.max(e.a, prev + G); prev = e.x + e.w; }); }
         const last = pcs[pcs.length - 1], end = last.x + last.w, right = Math.max(...pcs.map(e => e.x - e.a));
         return { pcs, end, ok: end <= R + 0.01, right, strict };
       };
+      let pw0 = 0; const Nmax = N;
       // Takte pro Zeile automatisch verringern, wenn Text im Takt sonst stark gestaucht würde
       if (V !== 'chords') {
         const glyrOf = (r, g) => { let gb = g.bars; const pi = g.raw.indexOf('|'); if (pi > 0 && (r.pick || g.bars.length > r.bars.length)) gb = splitBars(g.raw.slice(pi)).map(b => b.c.trim()); return gb; };
-        let pw0 = 0;
+        pw0 = 0;
         rows0.forEach((r, i) => {
           if ((r.type === 'grid' || r.type === 'bars') && r.pick) pw0 = Math.max(pw0, (r.type === 'bars' ? (layoutSegs(parseSegs(r.pick), 0, 9999, pts0, S, song, false)[0] || { w: 0 }).w : tw('AS', 'bold', cp, r.pick)) + 2.5);
           if (r.type === 'glyr' && i && rows0[i - 1].type === 'grid') { const pi = r.raw.indexOf('|'); if (pi > 0 && (rows0[i - 1].pick || r.bars.length > rows0[i - 1].bars.length)) pw0 = Math.max(pw0, tw('AS', 'normal', lp, r.raw.slice(0, pi).trim()) + 2.5); }
         });
         pw0 = pw0 ? Math.min(Math.max(pw0, 7), Math.min(52, CW * 0.3)) : 0;
-        const needs = [];
+        const needs = [], natRows = [];
+        const isStrict = t => t.includes('/') || HALF_RX.test(t);
+        const padOf = b => (b.l === '|:' ? 3.2 : 2.4) + (b.ts ? 4 : 0);
+        // Spaltenbreiten nach Inhalt: jede Zählzeit ist eine Tabellenzelle, so breit wie ihr Text (mindestens der Akkord)
+        const natCols = (txt, b) => {
+          const n = Math.max(b.toks.length, 1), cols = new Array(n).fill(3.2), segs = txt.split('/');
+          b.toks.forEach((tk, j) => { if (!(tk === '-' || tk === '–' || tk === '—')) cols[j] = tw('AS', 'bold', cp, tk) + 1.4; });
+          const pieces = segs.map(sg => { const ps = sg.split(HALF_SPLIT).map(t => t.trim()); const ws = ps.map(t => t ? tw('AS', 'normal', lp, t) + 1.2 : 0); return ps.length > 1 ? ps.length * Math.max(...ws) : ws[0]; });
+          pieces.forEach((w, j) => { if (j >= n) cols[n - 1] += w; else cols[j] = Math.max(cols[j], w); });
+          pieces.forEach((w, j) => { if (j >= n || !w) return; let k = 0; while (j + k + 1 < n && j + k + 1 < pieces.length && !pieces[j + k + 1]) k++; if (!k) return; const sm = cols.slice(j, j + k + 1).reduce((a, v) => a + v, 0); if (sm < w) for (let q = j; q <= j + k; q++) cols[q] += (w - sm) / (k + 1); });
+          const cc = [0]; cols.forEach(w => cc.push(cc[cc.length - 1] + w));
+          return cc;
+        };
         rows0.forEach((r, i) => {
           if (r.type === 'bars') for (const b of r.bars) { const ln = layoutSegs(b.segs, 0, 9999, pts0, S, song, false)[0]; if (ln && ln.w) needs.push({ w: ln.w, f: b.f, pad: (b.l === '|:' ? 3.2 : 2.4) + (b.ts ? 4 : 0) }); }
           if (r.type === 'grid' && rows0[i + 1] && rows0[i + 1].type === 'glyr') {
             glyrOf(r, rows0[i + 1]).forEach((txt, k) => {
               const b = r.bars[k]; if (!b || !txt) return;
-              if (stripHalf(txt)) needs.push({ txt, nb: b.toks.length, f: b.f, pad: (b.l === '|:' ? 3.2 : 2.4) + (b.ts ? 4 : 0) });
+              if (!stripHalf(txt)) return;
+              if (isStrict(txt)) { b.cc = natCols(txt, b); b.nat = padOf(b) + b.cc[b.cc.length - 1] + 1.8; }
+              needs.push({ txt, nb: b.toks.length, f: b.f, pad: padOf(b) });
             });
+            if (r.bars.some(b => b.nat)) natRows.push(r.bars);
           }
         });
-        if (needs.length) {
+        if (needs.length || natRows.length) {
+          const fitsNat = n => { const av = CW - pw0, bw = av / n; return natRows.every(bars => { let a = 0, u = 0, tot = 0; const flush = () => { if (tot > av + 0.3) return false; return true; }; for (let i = 0; i < bars.length; i++) { const b = bars[i]; if (i > a && u + b.f > n + 1e-6) { if (!flush()) return false; a = i; u = 0; tot = 0; } u += b.f; tot += b.nat || bw * b.f; } return flush(); }); };
           const fitsT = (n, tol) => { const bw = (CW - pw0) / n; return needs.every(x => { if (!x.txt) return (bw * x.f - x.pad - 1) / x.w >= 0.78; const t = bandLayout(x.txt, x.nb, bw * x.f, x.pad, lp, song.spread === 'l'); return t.strict ? t.ok && t.right <= tol : bandLayout(x.txt, x.nb, bw * x.f, x.pad, lp * 0.78, song.spread === 'l').ok; }); };
           const cand = [N]; for (let d = N - 1; d >= 1; d--) if (N % d === 0) cand.push(d); for (let d = N - 1; d >= 1; d--) if (!cand.includes(d)) cand.push(d);
           // zuerst so, dass jedes Stück auf seiner Zählzeit bleibt; sonst mit kleiner Abweichung (3 mm); sonst ein Takt pro Zeile
           N = cand.find(n => fitsT(n, 0.5)) || cand.find(n => fitsT(n, 3)) || 1;
         }
       }
-      const chunks = bars => { const out = []; let a = 0, u = 0; bars.forEach((b, i) => { if (i > a && u + b.f > N + 1e-6) { out.push([a, i]); a = i; u = 0; } u += b.f; }); out.push([a, bars.length]); return out; };
+      const chunks = bars => {
+        if (bars.some(b => b.nat)) {
+          // Zeilen nach Textbreite füllen: so viele Takte, wie mit ihrer Spaltenbreite (höchstens N) auf die Zeile passen
+          const av = CW - pw0, bw = av / N, out = []; let a = 0, u = 0, tot = 0;
+          bars.forEach((b, i) => { const w = b.nat || bw * b.f; if (i > a && (u + b.f > Nmax + 1e-6 || tot + w > av + 0.3)) { out.push([a, i]); for (let q = a; q < i; q++) bars[q].full = true; a = i; u = 0; tot = 0; } u += b.f; tot += w; });
+          out.push([a, bars.length]); for (let q = a; q < bars.length; q++) bars[q].full = u >= Nmax - 1e-6; return out;
+        }
+        const out = []; let a = 0, u = 0; bars.forEach((b, i) => { if (i > a && u + b.f > N + 1e-6) { out.push([a, i]); a = i; u = 0; } u += b.f; }); out.push([a, bars.length]); return out; };
       for (let i = 0; i < rows0.length; i++) {
         const r = rows0[i];
         if (r.type === 'grid' && rows0[i + 1] && rows0[i + 1].type === 'glyr') {
@@ -1188,7 +1213,15 @@
       }
       // am Zeilenanfang nur Wiederholungsbeginn zeigen, Schlusszeichen gehören zur Zeile davor
       const lsep = (b, k) => (k === 0 && b.l && b.l !== '|:') ? '|' : (b.l || '|');
-      function barPos(bars) { const bw = barGeom(); let x = BX; return bars.map(b => { const w = bw * (b.f || 1); const o = { x0: x, w }; x += w; return o; }); }
+      function barPos(bars) {
+        const bw = barGeom(); let x = BX;
+        if (bars.some(b => b.nat)) {
+          const av = CW - PW, nom = bars.map(b => bw * (b.f || 1)), un = bars.reduce((a, b, i) => a + (b.nat ? 0 : nom[i]), 0), natS = bars.reduce((a, b) => a + (b.nat || 0), 0), nb = bars.reduce((a, b) => a + (b.nat ? Math.max(b.toks.length, 1) : 0), 0);
+          const units = bars.reduce((a, b) => a + (b.f || 1), 0), W = bars.some(b => b.full) ? av : Math.min(av, Math.max(av * units / Nmax, natS + un)), ex = Math.min((W - un - natS) / nb, 7);
+          return bars.map((b, i) => { const w = b.nat ? b.nat + ex * Math.max(b.toks.length, 1) : nom[i]; const o = { x0: x, w, ex: b.nat ? ex : 0 }; x += w; return o; });
+        }
+        return bars.map(b => { const w = bw * (b.f || 1); const o = { x0: x, w }; x += w; return o; });
+      }
       const TSPT = cp * 0.7, TSH = TSPT * MM * 0.69;
       function tsW(ts) { return ts ? Math.max(tw('AS', 'bold', TSPT, String(ts.n)), tw('AS', 'bold', TSPT, String(ts.d))) + 1.5 : 0; }
       function tsDraw(it, ts, x, yb) {
@@ -1276,13 +1309,13 @@
           r.bars.forEach((b, k) => {
             const dl = [];
             const x0 = G[k].x0, wB = G[k].w, n = Math.max(b.toks.length, 1);
-            const pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + tsW(b.ts), step = (wB - pad - 1) / n;
+            const pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + tsW(b.ts), step = (wB - pad - 1) / n, bex = G[k].ex || 0;
             if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3);
             const gy1 = wl ? c * 0.35 : c * 0.3, gy2 = wl ? h : h - c * 0.15, gsp = dh ? gy2 - gy1 - dh : 0;
             if (k === 0 || b.l) barSep(it, lsep(b, k), x0, gy1, gy2, gsp);
             if (cont[k]) dl.push({ name: cont[k], x: x0 + pad });
             b.toks.forEach((tk, j) => {
-              const x = x0 + pad + j * step, y = wl ? c * 0.95 : c * 1.3;
+              const x = x0 + pad + (b.cc ? b.cc[j] + j * bex : j * step), y = wl ? c * 0.95 : c * 1.3;
               if (tk === '-' || tk === '–' || tk === '—') it.push(text(x, y, '–', 'AS', 'normal', cp, LIGHT));
               else if (tk === '*' || tk === '%' || tk === '/' || tk === '…' || tk === '...') it.push(text(x, y, tk, 'AS', 'bold', cp, INK));
               else {
@@ -1306,7 +1339,7 @@
             const x0 = gp ? gp.x0 : BX + k * bw, wB = gp ? gp.w : bw, toks = gb ? gb.toks : [];
             const n = Math.max(toks.length, 1), pad = (gb && gb.l === '|:' ? 3.2 : 2.4) + (gb && showC ? tsW(gb.ts) : 0), step = (wB - pad - 1) / n;
             // Schrägstrich und Semikolon setzen feste Zellgrenzen: Schrift bleibt gleich, Wörter wandern höchstens nach links
-            const lay = bandLayout(txt, n, wB, pad, pt, song.spread === 'l');
+            const lay = bandLayout(txt, n, wB, pad, pt, song.spread === 'l', gb && gb.cc, gp && gp.ex);
             let ptB = pt, pl = { out: lay.pcs.map(e => [x0 + e.x, e.s]), end: x0 + lay.end };
             if (!lay.strict) {
               // Text ohne Schrägstriche: gleichmäßig verteilt, bei Platzmangel leicht verkleinert
