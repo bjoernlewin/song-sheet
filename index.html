@@ -209,7 +209,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <div class="plus">
       <h3>Text unter dem Raster</h3>
       <p>Eine Zeile mit <code>&gt;</code> direkt unter dem Raster. Takte trennt <code>|</code>, Zählzeiten im Takt trennt <code>/</code>: <code>&gt; Dis- / arm / you / with a | smile</code></p>
-      <p>Ein <code>+</code> allein (mit Leerzeichen) ist ein halber Schritt, bei Viertelschritten also ein Achtel: <code>&gt; + Ich / wün- / sche</code> beginnt auf dem „Und“ der ersten Zählzeit (Achtelpause davor), <code>Ma- + ry</code> setzt „ry“ auf das „Und“ derselben Zählzeit.</p>
+      <p>Ein Semikolon <code>;</code> ist ein halber Schritt, bei Viertelschritten also ein Achtel: <code>&gt; ; Ich / wün- / sche</code> beginnt auf dem „Und“ der ersten Zählzeit (Achtelpause davor), <code>Ma-;ry</code> setzt „ry“ auf das „Und“ derselben Zählzeit. Stehen mehrere Wörter in einer Zählzeit, verteilt das Liedblatt sie gleichmäßig bis zur nächsten Zählzeit und rückt sie nur bei Platzmangel zusammen.</p>
       </div>
       <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
@@ -258,7 +258,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <div class="plus">
       <h3>Lyrics under the grid</h3>
       <p>A line starting with <code>&gt;</code> directly under the grid. <code>|</code> separates bars, <code>/</code> separates beats within a bar: <code>&gt; Dis- / arm / you / with a | smile</code></p>
-      <p>A <code>+</code> on its own (with spaces) is half a step, i.e. an eighth when the steps are quarters: <code>&gt; + I / wan- / na</code> starts on the “and” of the first beat (an eighth rest before it), <code>Ma- + ry</code> puts “ry” on the “and” of the same beat.</p>
+      <p>A semicolon <code>;</code> is half a step, i.e. an eighth when the steps are quarters: <code>&gt; ; I / wan- / na</code> starts on the “and” of the first beat (an eighth rest before it), <code>Ma-;ry</code> puts “ry” on the “and” of the same beat. If a beat holds several words, they are spread evenly up to the next beat and only moved closer together when space runs out.</p>
       </div>
       <div class="plus">
       <h3>Two versions from one song</h3>
@@ -736,8 +736,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
 
   // ---------- Akkorde ----------
-  // „+“ allein im Text = halber Schritt (Achtel): „+ Text“ beginnt auf dem Und, „Ma- + ry“ setzt „ry“ auf das Und
-  const HALF_RX = /(?:^|\s)\+(?=\s|$)/, HALF_SPLIT = /(?:^|\s)\+(?:\s|$)/, stripHalf = t => (t || '').replace(/(^|\s)\+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  // „;“ im Text = halber Schritt (Achtel): „; Text“ beginnt auf dem Und, „Ma-;ry“ setzt „ry“ auf das Und
+  const HALF_RX = /;/, HALF_SPLIT = /;/, stripHalf = t => (t || '').replace(/;/g, ' ').replace(/\s+/g, ' ').trim();
   const SECTION_RX = /^(intro|outro|vers|verse|strophe|refrain|chorus|pre-?chorus|bridge|interlude|zwischenspiel|vorspiel|nachspiel|solo|instrumental|coda|ending|tag|hook|teil|part|[a-d]\b)/i;
   function parseNote(s, de) {
     const m = /^([A-Ha-h])(is|es|s(?!us)|#|♯|b|♭)?/.exec(s);
@@ -2007,7 +2007,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             if (segs.length === 1 && !plus && song.spread !== 'l') { segs = txt.trim().split(/\s+/); st = (wB - pad - 1) / Math.max(segs.length, 1); }
             // jedes Stück hat eine Position in Schritten: Schrägstrich = ein Schritt weiter, „+“ = ein halber
             const pieces = []; segs.forEach((sg, j) => sg.split(HALF_SPLIT).forEach((s, h) => pieces.push({ j: j + h * 0.5, s: s.trim() })));
-            const place = q => { const out = []; let end = -1; pieces.forEach(pc => { if (!pc.s) return; const x = Math.max(x0 + pad + (segs.length > 1 || plus ? pc.j : 0) * st, end + 1.2); out.push([x, pc.s]); end = x + tw('AS', 'normal', q, pc.s); }); return { out, end }; };
+            const slashed = segs.length > 1 || plus, posX = j => x0 + pad + (slashed ? j : 0) * st;
+            const place = q => {
+              const out = []; let end = -1;
+              pieces.forEach((pc, pi) => {
+                if (!pc.s) return;
+                const x = Math.max(posX(pc.j), end + 1.2), words = pc.s.split(/\s+/);
+                if (slashed && words.length > 1) {
+                  // mehrere Wörter in einer Zählzeit: gleichmäßig bis zur nächsten Zählzeit verteilen, nur bei Platzmangel zusammenrücken
+                  const nx = pieces.slice(pi + 1).find(z => z.s), nxX = nx ? posX(nx.j) : x0 + wB - 0.6, lim = nxX - (nx ? Math.max(3.5, (nxX - x) * 0.3) : 1.2);
+                  const wd = words.map(w => tw('AS', 'normal', q, w)), sum = wd.reduce((a, b) => a + b, 0);
+                  const nat = tw('AS', 'normal', q, pc.s), gap = lim - x > nat ? Math.min((lim - x - sum) / (words.length - 1), 4) : (nat - sum) / (words.length - 1);
+                  let xx = x; words.forEach((w, i) => { out.push([xx, w]); xx += wd[i] + gap; }); end = xx - gap;
+                } else { out.push([x, pc.s]); end = x + tw('AS', 'normal', q, pc.s); }
+              });
+              return { out, end };
+            };
             let ptB = pt, pl = place(ptB);
             for (let k = 0.95; k >= 0.7 && pl.end > x0 + wB - 0.6; k -= 0.05) { ptB = pt * k; pl = place(ptB); }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));

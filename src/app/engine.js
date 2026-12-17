@@ -25,8 +25,8 @@
   }
 
   // ---------- Akkorde ----------
-  // „+“ allein im Text = halber Schritt (Achtel): „+ Text“ beginnt auf dem Und, „Ma- + ry“ setzt „ry“ auf das Und
-  const HALF_RX = /(?:^|\s)\+(?=\s|$)/, HALF_SPLIT = /(?:^|\s)\+(?:\s|$)/, stripHalf = t => (t || '').replace(/(^|\s)\+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  // „;“ im Text = halber Schritt (Achtel): „; Text“ beginnt auf dem Und, „Ma-;ry“ setzt „ry“ auf das Und
+  const HALF_RX = /;/, HALF_SPLIT = /;/, stripHalf = t => (t || '').replace(/;/g, ' ').replace(/\s+/g, ' ').trim();
   const SECTION_RX = /^(intro|outro|vers|verse|strophe|refrain|chorus|pre-?chorus|bridge|interlude|zwischenspiel|vorspiel|nachspiel|solo|instrumental|coda|ending|tag|hook|teil|part|[a-d]\b)/i;
   function parseNote(s, de) {
     const m = /^([A-Ha-h])(is|es|s(?!us)|#|♯|b|♭)?/.exec(s);
@@ -1296,7 +1296,22 @@
             if (segs.length === 1 && !plus && song.spread !== 'l') { segs = txt.trim().split(/\s+/); st = (wB - pad - 1) / Math.max(segs.length, 1); }
             // jedes Stück hat eine Position in Schritten: Schrägstrich = ein Schritt weiter, „+“ = ein halber
             const pieces = []; segs.forEach((sg, j) => sg.split(HALF_SPLIT).forEach((s, h) => pieces.push({ j: j + h * 0.5, s: s.trim() })));
-            const place = q => { const out = []; let end = -1; pieces.forEach(pc => { if (!pc.s) return; const x = Math.max(x0 + pad + (segs.length > 1 || plus ? pc.j : 0) * st, end + 1.2); out.push([x, pc.s]); end = x + tw('AS', 'normal', q, pc.s); }); return { out, end }; };
+            const slashed = segs.length > 1 || plus, posX = j => x0 + pad + (slashed ? j : 0) * st;
+            const place = q => {
+              const out = []; let end = -1;
+              pieces.forEach((pc, pi) => {
+                if (!pc.s) return;
+                const x = Math.max(posX(pc.j), end + 1.2), words = pc.s.split(/\s+/);
+                if (slashed && words.length > 1) {
+                  // mehrere Wörter in einer Zählzeit: gleichmäßig bis zur nächsten Zählzeit verteilen, nur bei Platzmangel zusammenrücken
+                  const nx = pieces.slice(pi + 1).find(z => z.s), nxX = nx ? posX(nx.j) : x0 + wB - 0.6, lim = nxX - (nx ? Math.max(3.5, (nxX - x) * 0.3) : 1.2);
+                  const wd = words.map(w => tw('AS', 'normal', q, w)), sum = wd.reduce((a, b) => a + b, 0);
+                  const nat = tw('AS', 'normal', q, pc.s), gap = lim - x > nat ? Math.min((lim - x - sum) / (words.length - 1), 4) : (nat - sum) / (words.length - 1);
+                  let xx = x; words.forEach((w, i) => { out.push([xx, w]); xx += wd[i] + gap; }); end = xx - gap;
+                } else { out.push([x, pc.s]); end = x + tw('AS', 'normal', q, pc.s); }
+              });
+              return { out, end };
+            };
             let ptB = pt, pl = place(ptB);
             for (let k = 0.95; k >= 0.7 && pl.end > x0 + wB - 0.6; k -= 0.05) { ptB = pt * k; pl = place(ptB); }
             pl.out.forEach(([x, s]) => it.push(text(x, l * 0.95, s, 'AS', 'normal', ptB)));
