@@ -971,7 +971,7 @@
       const names = Object.keys(first).filter(n => chordTones(first[n], song));
       if (!names.length) return null;
       const tones = {}; for (const n of names) tones[n] = chordTones(first[n], song);
-      const D = { mode, names, first, tones, inline: mode !== 'n' && (song.dpos === 'i' || song.view === 'cdiag'), has: {} };
+      const D = { mode, names, first, tones, inline: mode !== 'n' && (song.dpos === 'i' || song.dpos === 'a' || song.view === 'cdiag'), has: {} };
       if (mode === 'g') { D.shape = {}; for (const n of names) { const f = guitarShape(tones[n]); if (f) { D.shape[n] = f; D.has[n] = true; } } }
       else { const ko = { two: song.kvoices === '2', shift: +song.klage || 0 };
         const r = mode === 'n' ? kbVoicings(names, tones, seq.filter(n => tones[n]), 'k', [60], ko) : kbVoicings(names, tones, seq.filter(n => tones[n]), mode, null, ko); if (!r) return null; D.kb = r; for (const n of names) D.has[n] = true;
@@ -1019,11 +1019,15 @@
       else { const r = D.kb; for (const n of names) cells.push(x => keyboardCell(first[n], r.v[n], r.start, r.oct === 3 ? 21 : 14, x.x, x.y, S, song)); }
       if (!cells.length) return null;
       const probe = cells[0]({ x: 0, y: 0 }), gap = mode === 'g' ? 4.2 : 4.6;
-      const cw = probe.w + gap, per = Math.max(1, Math.floor((CW + gap) / cw));
+      // Größe: eingestellt (Faktor) oder automatisch über die ganze Seitenbreite (höchstens 2-fach)
+      let k = +song.dsize || 0;
+      if (!k) { const nn = Math.min(cells.length, 6); k = Math.min(2, Math.max(1, (CW - (nn - 1) * gap) / (nn * probe.w))); }
+      const cw = probe.w * k + gap, per = Math.max(1, Math.floor((CW + gap) / cw));
       const it = []; let y = 0, rowH = 0;
       cells.forEach((c, i) => {
         if (i && i % per === 0) { y += rowH + 1.5; rowH = 0; }
-        const r = c({ x: ML + (i % per) * cw, y }); it.push(...r.it); rowH = Math.max(rowH, r.h);
+        const x0 = ML + (i % per) * cw, r = c({ x: x0, y });
+        it.push(...(k === 1 ? r.it : scaleItems(r.it, x0, y, k))); rowH = Math.max(rowH, r.h * k);
       });
       return { it, h: y + rowH + 2.5 };
     }
@@ -1074,7 +1078,7 @@
           if ((r.type === 'grid' || r.type === 'bars') && r.pick) pw0 = Math.max(pw0, (r.type === 'bars' ? (layoutSegs(parseSegs(r.pick), 0, 9999, pts0, S, song, false)[0] || { w: 0 }).w : tw('AS', 'bold', cp, r.pick)) + 2.5);
           if (r.type === 'glyr' && i && rows0[i - 1].type === 'grid') { const pi = r.raw.indexOf('|'); if (pi > 0) pw0 = Math.max(pw0, tw('AS', 'normal', lp, r.raw.slice(0, pi).trim()) + 2.5); }
         });
-        pw0 = pw0 ? Math.min(Math.max(pw0, 7), 24) : 0;
+        pw0 = pw0 ? Math.min(Math.max(pw0, 7), Math.min(52, CW * 0.3)) : 0;
         const needs = [];
         rows0.forEach((r, i) => {
           if (r.type === 'bars') for (const b of r.bars) { const ln = layoutSegs(b.segs, 0, 9999, pts0, S, song, false)[0]; if (ln && ln.w) needs.push({ w: ln.w, f: b.f, pad: (b.l === '|:' ? 3.2 : 2.4) + (b.ts ? 4 : 0) }); }
@@ -1128,10 +1132,13 @@
       }
       const showC = V !== 'text', showT = V !== 'chords', CR = showC ? c * 1.22 : 0, TR = showT ? l * 1.5 : 0;
       // Griffbilder im Lied: beim ersten Auftreten eines Akkords in jedem Teil
-      const DK = DI && DI.mode !== 'g' ? 1 : 0.85, shown = {};
-      let DH = 0, DW = 0;
-      if (DI) { const n0 = DI.names.find(n => DI.has[n]); if (n0) { const pr = inlineDiag(DI, n0, 0, 0, S, song, DK); DW = pr.w + 1.6; DH = (DI.mode === 'g' ? 13.9 : 11) * DK + 1.0; } }
-      const EVERY = song.view === 'cdiag';
+      const DK0 = DI && DI.mode !== 'g' ? 1 : 0.85, shown = {}, ALL = !!DI && song.dpos === 'a';
+      let DK = DK0 * (+song.dsize || 1), DH = 0, DW = 0;
+      const n0 = DI && DI.names.find(n => DI.has[n]);
+      const setDK = k => { DK = k; if (n0) { const pr = inlineDiag(DI, n0, 0, 0, S, song, DK); DW = pr.w + 1.6; DH = (DI.mode === 'g' ? 13.9 : 11) * DK + 1.0; } };
+      setDK(DK);
+      const EVERY = song.view === 'cdiag' || ALL;
+      let curNm = null; // Akkord, der gerade gilt (für Takte ohne eigenen Akkord)
       const needD = (si, nm) => { if (!DI || !nm || !DI.has[nm]) return false; if (EVERY) return true; const st = shown[si] || (shown[si] = new Set()); if (st.has(nm)) return false; st.add(nm); return true; };
       function placeDiags(it, list, top, left, right) {
         if (!list.length) return;
@@ -1154,9 +1161,15 @@
         else w = tw('AS', 'normal', lp, r.pick);
         PW = Math.max(PW, w + 2.5);
       }
-      PW = PW ? Math.min(Math.max(PW, 7), 24) : 0;
+      PW = PW ? Math.min(Math.max(PW, 7), Math.min(52, CW * 0.3)) : 0;
       const BX = ML + PW;
       function barGeom() { return (CW - PW) / N; }
+      if (ALL && !+song.dsize && n0) {
+        // automatisch: Griffbild so breit wie der schmalste Takt
+        let mf = 1; for (const r of rows) if (r.type === 'grid' || r.type === 'bars') for (const b of r.bars) mf = Math.min(mf, b.f || 1);
+        const w1 = inlineDiag(DI, n0, 0, 0, S, song, 1).w;
+        setDK(Math.min(1.7, Math.max(0.5, (barGeom() * mf - 3.4) / w1)));
+      }
       // am Zeilenanfang nur Wiederholungsbeginn zeigen, Schlusszeichen gehören zur Zeile davor
       const lsep = (b, k) => (k === 0 && b.l && b.l !== '|:') ? '|' : (b.l || '|');
       function barPos(bars) { const bw = barGeom(); let x = BX; return bars.map(b => { const w = bw * (b.f || 1); const o = { x0: x, w }; x += w; return o; }); }
@@ -1184,7 +1197,7 @@
             if (showT && p.text.trim()) it.push(text(x0 + p.x, CR + l * 0.95, p.text, 'AS', 'normal', lp));
           }
         } else {
-          const pt = lp; it.push(text(xe - tw('AS', 'normal', pt, r.pick), l * 0.95, r.pick, 'AS', 'normal', pt));
+          const w0 = tw('AS', 'normal', lp, r.pick), pt = w0 > PW - 2.5 ? Math.max(lp * 0.7, lp * (PW - 2.5) / w0) : lp; it.push(text(xe - tw('AS', 'normal', pt, r.pick), l * 0.95, r.pick, 'AS', 'normal', pt));
         }
       }
       let lastGrid = null;
@@ -1235,8 +1248,13 @@
         }
         if (r.type === 'grid') {
           if (!showC) { lastGrid = { bars: r.bars, bw: barGeom(), G: barPos(r.bars) }; return; }
-          const dn = new Set(), dseen = new Set();
-          if (DI) for (const b of r.bars) for (const tk of b.toks) { if (SKIP.includes(tk)) continue; const nm = chordName(tk, song); if (needD(si, nm)) dn.add(nm); }
+          const dn = new Set(), dseen = new Set(), cont = [];
+          if (DI) for (const b of r.bars) {
+            const t0 = b.toks[0], st = t0 != null && !SKIP.includes(t0) && chordName(t0, song);
+            cont.push(ALL && !st && curNm && DI.has[curNm] ? curNm : null);
+            if (cont[cont.length - 1] && needD(si, curNm)) dn.add(curNm);
+            for (const tk of b.toks) { if (SKIP.includes(tk)) continue; const nm = chordName(tk, song); if (nm) curNm = nm; if (needD(si, nm)) dn.add(nm); }
+          }
           const dh = dn.size ? DH : 0;
           const wl = !!r.withLyr, bw = barGeom(r.bars.length, si), h = (wl ? c * 1.22 : c * 1.95) + dh, it = [], G = barPos(r.bars);
           r.bars.forEach((b, k) => {
@@ -1246,6 +1264,7 @@
             if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3);
             const gy1 = wl ? c * 0.35 : c * 0.3, gy2 = wl ? h : h - c * 0.15, gsp = dh ? gy2 - gy1 - dh : 0;
             if (k === 0 || b.l) barSep(it, lsep(b, k), x0, gy1, gy2, gsp);
+            if (cont[k]) dl.push({ name: cont[k], x: x0 + pad });
             b.toks.forEach((tk, j) => {
               const x = x0 + pad + j * step, y = wl ? c * 0.95 : c * 1.3;
               if (tk === '-' || tk === '–' || tk === '—') it.push(text(x, y, '–', 'AS', 'normal', cp, LIGHT));
@@ -1283,8 +1302,13 @@
           return;
         }
         if (r.type === 'bars') {
-          const dn = new Set(), dseen = new Set();
-          if (DI && showC) for (const b of r.bars) for (const sg of b.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) dn.add(nm); }
+          const dn = new Set(), dseen = new Set(), cont = [];
+          if (DI && showC) for (const b of r.bars) {
+            const s0 = b.segs[0], st = s0 && s0.chord != null;
+            cont.push(ALL && !st && curNm && DI.has[curNm] ? curNm : null);
+            if (cont[cont.length - 1] && needD(si, curNm)) dn.add(curNm);
+            for (const sg of b.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (nm) curNm = nm; if (needD(si, nm)) dn.add(nm); }
+          }
           const dh = dn.size ? DH : 0;
           const bw = barGeom(r.bars.length, si), it = [], hh = CR + dh + (showT ? TR : c * 0.45), G = barPos(r.bars);
           r.bars.forEach((b, k) => {
@@ -1310,6 +1334,7 @@
                 });
               }
             }
+            if (cont[k]) dl.push({ name: cont[k], x: x0 + pad });
             for (const p of ln2.pieces) {
               if (showC && p.chord != null) {
                 it.push(...chordRun(p.chord, x0 + pad + p.x, c * 0.95, sp.cp, S, song).it);
