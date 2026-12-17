@@ -211,6 +211,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <div class="plus">
       <h3>Text unter dem Raster</h3>
       <p>Eine Zeile mit <code>&gt;</code> direkt unter dem Raster. Takte trennt <code>|</code>, Zählzeiten im Takt trennt <code>/</code>: <code>&gt; Dis- / arm / you / with a | smile</code></p>
+      <p>Optionale Akkorde stehen in runden Klammern: <code>(Em)</code> im Raster oder <code>[(Em)]</code> im Text. Sie erscheinen in Klammern, werden aber wie jeder andere Akkord transponiert und bekommen ihr Griffbild und ihre Noten.</p>
       <p>Ein Semikolon <code>;</code> ist ein halber Schritt, bei Viertelschritten also ein Achtel: <code>&gt; ; Ich / wün- / sche</code> beginnt auf dem „Und“ der ersten Zählzeit (Achtelpause davor), <code>Ma-;ry</code> setzt „ry“ auf das „Und“ derselben Zählzeit. Schrägstrich und Semikolon sind feste Zellgrenzen: Ein Wort nach dem Schrägstrich steht genau auf seiner Zählzeit, die Schrift ändert sich nie. Ist der Text vor einer Zählzeit zu lang für seine Zelle, beginnt er etwas früher. Passt es in einem Takt so nicht, nimmt das Liedblatt weniger Takte pro Zeile.</p>
       <p class="plus">Mit dem Knopf „Taktstriche weg“ über dem Textfeld entfernst Du alle Taktstriche auf einmal (zweimal tippen; danach heißt der Knopf „Rückgängig“). Ein Raster mit Text darunter wird dabei zu Text mit Akkorden in eckigen Klammern. „Größe Interpret und Tonart“ stellt die Schrift der grauen Zeile unter dem Titel ein.</p>
       </div>
@@ -261,6 +262,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <div class="plus">
       <h3>Lyrics under the grid</h3>
       <p>A line starting with <code>&gt;</code> directly under the grid. <code>|</code> separates bars, <code>/</code> separates beats within a bar: <code>&gt; Dis- / arm / you / with a | smile</code></p>
+      <p>Optional chords go in round brackets: <code>(Em)</code> in the grid or <code>[(Em)]</code> in the text. They are shown in brackets but transposed like any other chord and get their diagram and notes.</p>
       <p>A semicolon <code>;</code> is half a step, i.e. an eighth when the steps are quarters: <code>&gt; ; I / wan- / na</code> starts on the “and” of the first beat (an eighth rest before it), <code>Ma-;ry</code> puts “ry” on the “and” of the same beat. Slash and semicolon are fixed cell borders: a word after a slash sits exactly on its beat, and the font size never changes. If the text before a beat is too long for its cell, it starts a little earlier. If that does not work in a bar, the sheet uses fewer bars per line.</p>
       <p class="plus">The “Remove bars” button above the text field removes all bar lines at once (tap twice; afterwards the button reads “Undo”). A grid with lyrics below it becomes lyrics with chords in square brackets. “Size of artist and key” sets the font of the grey line under the title.</p>
       </div>
@@ -757,6 +759,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function parseChord(tok, de) {
     if (!tok) return null;
     let s = tok.trim(); if (!s) return null;
+    // optionaler Akkord in runden Klammern: (Em) wird wie Em behandelt (transponiert, Griffbild), aber in Klammern gezeigt
+    let opt = false; { const mo = /^\(([^()]+)\)$/.exec(s); if (mo) { opt = true; s = mo[1].trim(); } }
     let bass = null;
     const sl = s.lastIndexOf('/');
     if (sl > 0) {
@@ -770,7 +774,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     else if (/^-(\d|$|\()/.test(suf)) { minor = true; suf = suf.slice(1); }
     if (!/^[0-9A-Za-z#♯b♭+\-°ø△Δ()\/,.*']*$/.test(suf)) return null;
     if (/[a-z]{5,}/i.test(suf.replace(/maj|sus|add|dim|aug|min|alt|omit/gi, ''))) return null;
-    return { pc: r.pc, minor, suf, bass, flat: r.flat || (bass && bass.flat), sharp: r.sharp };
+    return { pc: r.pc, minor, suf, bass, opt, flat: r.flat || (bass && bass.flat), sharp: r.sharp };
   }
   const SH = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
   const FL = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
@@ -802,7 +806,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const bk = tr === 0 ? (c.bass.flat ? 'flat' : c.bass.sharp ? 'sharp' : null) : null;
       bass = spell((c.bass.pc + tr + 120) % 12, flats, de, bk);
     }
-    return { L, acc: r.acc, mn, suf: c.suf, bass };
+    return { L, acc: r.acc, mn, suf: c.suf, bass, opt: c.opt };
   }
   function keyLabel(song) {
     const de = song.notation !== 'en';
@@ -1170,11 +1174,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       let cx = x;
       const put = (s, ff, sst, ppt, dy) => { if (!s) return; it.push({ t: 'text', x: cx, y: y - dy, s, f: ff, st: sst, pt: ppt, col: INK }); cx += tw(ff, sst, ppt, s); };
       if (p.literal != null) { put(p.literal, f, st, pt, 0); return { it, w: cx - x }; }
+      if (p.opt) put('(', f, st, pt, 0);
       put(p.L, f, st, pt, 0);
       if (p.acc) put(p.acc, 'SYM', 'normal', pt * 0.78, pt * MM * 0.32);
       if (p.mn) put(p.mn, f, st, pt, 0);
       if (p.suf) put(p.suf, f, st, pt * 0.72, pt * MM * 0.36);
       if (p.bass) { put('/', f, st, pt * 0.86, 0); put(p.bass.L, f, st, pt * 0.86, 0); if (p.bass.acc) put(p.bass.acc, 'SYM', 'normal', pt * 0.68, pt * MM * 0.26); }
+      if (p.opt) put(')', f, st, pt, 0);
       return { it, w: cx - x };
     }
     function chordW(tok, pt, S, song) { return chordRun(tok, 0, 0, pt, S, song).w; }

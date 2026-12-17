@@ -42,6 +42,8 @@
   function parseChord(tok, de) {
     if (!tok) return null;
     let s = tok.trim(); if (!s) return null;
+    // optionaler Akkord in runden Klammern: (Em) wird wie Em behandelt (transponiert, Griffbild), aber in Klammern gezeigt
+    let opt = false; { const mo = /^\(([^()]+)\)$/.exec(s); if (mo) { opt = true; s = mo[1].trim(); } }
     let bass = null;
     const sl = s.lastIndexOf('/');
     if (sl > 0) {
@@ -55,7 +57,7 @@
     else if (/^-(\d|$|\()/.test(suf)) { minor = true; suf = suf.slice(1); }
     if (!/^[0-9A-Za-z#♯b♭+\-°ø△Δ()\/,.*']*$/.test(suf)) return null;
     if (/[a-z]{5,}/i.test(suf.replace(/maj|sus|add|dim|aug|min|alt|omit/gi, ''))) return null;
-    return { pc: r.pc, minor, suf, bass, flat: r.flat || (bass && bass.flat), sharp: r.sharp };
+    return { pc: r.pc, minor, suf, bass, opt, flat: r.flat || (bass && bass.flat), sharp: r.sharp };
   }
   const SH = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
   const FL = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
@@ -87,7 +89,7 @@
       const bk = tr === 0 ? (c.bass.flat ? 'flat' : c.bass.sharp ? 'sharp' : null) : null;
       bass = spell((c.bass.pc + tr + 120) % 12, flats, de, bk);
     }
-    return { L, acc: r.acc, mn, suf: c.suf, bass };
+    return { L, acc: r.acc, mn, suf: c.suf, bass, opt: c.opt };
   }
   function keyLabel(song) {
     const de = song.notation !== 'en';
@@ -455,11 +457,13 @@
       let cx = x;
       const put = (s, ff, sst, ppt, dy) => { if (!s) return; it.push({ t: 'text', x: cx, y: y - dy, s, f: ff, st: sst, pt: ppt, col: INK }); cx += tw(ff, sst, ppt, s); };
       if (p.literal != null) { put(p.literal, f, st, pt, 0); return { it, w: cx - x }; }
+      if (p.opt) put('(', f, st, pt, 0);
       put(p.L, f, st, pt, 0);
       if (p.acc) put(p.acc, 'SYM', 'normal', pt * 0.78, pt * MM * 0.32);
       if (p.mn) put(p.mn, f, st, pt, 0);
       if (p.suf) put(p.suf, f, st, pt * 0.72, pt * MM * 0.36);
       if (p.bass) { put('/', f, st, pt * 0.86, 0); put(p.bass.L, f, st, pt * 0.86, 0); if (p.bass.acc) put(p.bass.acc, 'SYM', 'normal', pt * 0.68, pt * MM * 0.26); }
+      if (p.opt) put(')', f, st, pt, 0);
       return { it, w: cx - x };
     }
     function chordW(tok, pt, S, song) { return chordRun(tok, 0, 0, pt, S, song).w; }
