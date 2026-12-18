@@ -47,7 +47,7 @@ os.makedirs(f'{GH}/kurs', exist_ok=True)
 open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Bandkurs'))
 
 # Öffentliche Fassung: ohne Kursliste, eigener Speicher, Easy
-FIRST_PUB = "if (!Object.keys(state.songs).length) { const a = SAMPLE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+FIRST_PUB = "if (!Object.keys(state.songs).length) { const a = ALLE_JAHRE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
 pub = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.public.v1';"), (FIRST, FIRST_PUB), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
                 ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
                 ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])

@@ -2574,7 +2574,7 @@ const ALLE_JAHRE = () => Object.assign(blank(), {
 });
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
-if (!Object.keys(state.songs).length) { const a = SAMPLE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }
+if (!Object.keys(state.songs).length) { const a = ALLE_JAHRE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
