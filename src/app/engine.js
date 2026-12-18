@@ -1450,7 +1450,7 @@
         const one = parts.join(' · ');
         return tw('AS', 'normal', FOOT_PT, one) <= CW ? [one] : parts;
       })();
-      const FOOT_H = footLines.length ? footLines.length * 4.6 + 3 : 0;
+      const FOOT_H = footLines.length ? footLines.length * 4.6 + 12 : 0;
       function paginate(limitExtra) {
         const pages = [];
         let page = null, y = 0;
@@ -1512,7 +1512,7 @@
       }
       if (footLines.length) {
         const lp2 = pages[pages.length - 1];
-        footLines.forEach((t, i) => lp2.items.push(text(ML, H - MB - 6 - (footLines.length - 1 - i) * 4.6, t, 'AS', 'normal', FOOT_PT, GREY)));
+        footLines.forEach((t, i) => lp2.items.push(text(ML, H - MB - 15 - (footLines.length - 1 - i) * 4.6, t, 'AS', 'normal', FOOT_PT, INK)));
       }
       return pages;
     }
