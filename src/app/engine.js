@@ -437,7 +437,7 @@
         else rows.push({ type: 'grid', pick, bars: bars.map(b => { const q = tsSplit(b.c.trim()); return { l: b.l, r: b.r, ts: q.ts, toks: q.c ? q.c.split(/\s+/) : [] }; }) });
         continue;
       }
-      if ((m = /^\[([^\]]+)\]:?$/.exec(t)) && !parseChord(m[1], true)) { rows.push({ type: 'head', text: m[1] }); continue; }
+      if ((m = /^\[([^\]]+)\](:?)$/.exec(t)) && (m[2] || !parseChord(m[1], true))) { rows.push({ type: 'head', text: m[1] }); continue; }
       if (!t.includes('[') && /:$/.test(t) && t.length <= 40) { rows.push({ type: 'head', text: t.slice(0, -1) }); continue; }
       if (/^\(.*\)$/.test(t)) { rows.push({ type: 'note', text: t }); continue; }
       if (t.includes('[')) { rows.push({ type: 'chords', segs: parseSegs(L.replace(/^\s+/, m => m)) }); continue; }
@@ -1467,7 +1467,7 @@
         const newPage = first => {
           page = { items: [], W, H }; pages.push(page);
           if (first) {
-            const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + tpt * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? 'left' : 'center';
+            const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + tpt * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? undefined : 'center';
             page.items.push(text(tx, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, tal));
             let ry = ty + 2.6;
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();

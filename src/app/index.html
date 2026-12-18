@@ -596,7 +596,7 @@ function renderPreview() {
         el.setAttribute('x', o.x); el.setAttribute('y', o.y);
         el.setAttribute('font-family', 'LS_' + FACE[o.f + '|' + o.st]); el.setAttribute('font-size', o.pt * LS.MM);
         el.setAttribute('fill', `rgb(${o.col.join(',')})`);
-        if (o.al) el.setAttribute('text-anchor', o.al === 'center' ? 'middle' : 'end');
+        if (o.al) el.setAttribute('text-anchor', o.al === 'center' ? 'middle' : o.al === 'left' ? 'start' : 'end');
         el.setAttribute('xml:space', 'preserve'); el.style.whiteSpace = 'pre';
         el.textContent = o.s;
       } else if (o.t === 'line') {
