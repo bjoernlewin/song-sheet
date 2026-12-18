@@ -185,7 +185,6 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <button data-ins="> " title="Textzeile unter einem Taktraster" class="plus">&gt; Text</button>
       <button id="bNoBars" title="Alle Taktstriche aus dem Quelltext entfernen; Raster mit Text darunter wird zu Text mit Akkorden in eckigen Klammern. Danach macht derselbe Knopf es rückgängig." class="plus">Taktstriche weg</button>
       <button id="bImg">Bild …</button><input id="fImg" type="file" accept="image/*" hidden>
-      <button id="bHelp">Hilfe</button>
       <button id="bUndo" title="Rückgängig (Strg/⌘ + Z)" aria-label="Rückgängig">↶</button>
       <button id="bRedo" title="Wiederholen (Strg/⌘ + Umschalt + Z)" aria-label="Wiederholen">↷</button>
     </div>
@@ -534,7 +533,7 @@ $('bNoBars').onclick = () => {
 const bigFit = () => { if (document.body.classList.contains('editBig')) { const b = $('body'); b.style.top = $('tools').offsetHeight + 'px'; b.style.height = 'auto'; } else { $('body').style.top = ''; $('body').style.height = ''; } };
 $('bBig').onclick = () => { const on = document.body.classList.toggle('editBig'); $('bBig').textContent = T(on ? 'Klein' : 'Groß'); bigFit(); $('body').focus(); };
 window.addEventListener('resize', bigFit);
-$('bHelp').onclick = $('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
+$('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
 
 // Notenbilder
 $('bImg').onclick = () => $('fImg').click();
