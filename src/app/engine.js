@@ -1469,7 +1469,7 @@
         const newPage = first => {
           page = { items: [], W, H }; pages.push(page);
           if (first) {
-            const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + tpt * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? undefined : 'center';
+            const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + 28 * S.sc * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? undefined : 'center';
             page.items.push(text(tx, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, tal));
             let ry = ty + 2.6;
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
