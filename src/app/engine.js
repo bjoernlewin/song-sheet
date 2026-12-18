@@ -1242,7 +1242,7 @@
         const si = secOf[i];
         if (r.type === 'blank') { blocks.push({ h: l * 0.55, it: [], sec: si, blank: true }); lastGrid = null; return; }
         if (r.type === 'head') {
-          let ht = r.text + (song.colon && !/:$/.test(r.text) ? ':' : '');
+          let ht = r.text + (false ? ':' : '');
           const hs = song.hstyle || 'bold';
           if (hs === 'caps') ht = ht.toUpperCase();
           blocks.push({ h: l * 1.65 + 2 * MM, it: [text(ML, l * 1.3, ht, 'AS', hs === 'bold' ? 'bold' : 'normal', hs === 'caps' ? lp * 0.92 : lp, S.col)], keep: true, sec: si, head: true });
@@ -1412,7 +1412,7 @@
           for (const sx of sc.secs) {
             if (sx.head != null) {
               sec++;
-              let ht = sx.head + (song.colon && !/:$/.test(sx.head) ? ':' : '');
+              let ht = sx.head + (false ? ':' : '');
               const hs = song.hstyle || 'bold';
               if (hs === 'caps') ht = ht.toUpperCase();
               blocks.push({ h: l * 1.65 + 2 * MM, it: [text(ML, l * 1.3, ht, 'AS', hs === 'bold' ? 'bold' : 'normal', hs === 'caps' ? lp * 0.92 : lp, S.col)], keep: true, sec, head: true });
@@ -1440,6 +1440,17 @@
       const B = kept.filter((b, i) => !(b.blank && (i === 0 || kept[i - 1].blank)));
 
       const DG = diagBlock(D, S, CW, ML, song, cp);
+      // Angaben (Text, Musik, InterpretIn) stehen unten auf dem Blatt, immer in gleicher Größe (10 pt)
+      const FOOT_PT = 10;
+      const footLines = (() => {
+        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), ar = String(song.artist || '').trim(), en = LANG === 'en';
+        const cr = lw && mu && lw === mu ? (en ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (en ? 'Words: ' : 'Text: ') + lw, mu && (en ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ');
+        const parts = [cr, ar && (en ? 'Performed by: ' : 'Interpretation: ') + ar].filter(Boolean);
+        if (!parts.length) return [];
+        const one = parts.join(' · ');
+        return tw('AS', 'normal', FOOT_PT, one) <= CW ? [one] : parts;
+      })();
+      const FOOT_H = footLines.length ? footLines.length * 4.6 + 3 : 0;
       function paginate(limitExtra) {
         const pages = [];
         let page = null, y = 0;
@@ -1450,18 +1461,17 @@
             page.items.push(text(ML + CW / 2, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, 'center'));
             let ry = ty + 2.6;
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
-            const creditTxt = [song.artist, lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+            const creditTxt = [lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
             page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
             const info = [], mpt = +song.mpt || 16, moff = (mpt - 14) * 0.35;
-            if (creditTxt) page.items.push(text(ML, ry + 6.3 + moff, creditTxt, 'AS', 'normal', mpt, GREY));
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
             if (song.time && String(song.time).trim()) info.push(String(song.time).trim());
             if (song.tempo) info.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
             if (info.length) page.items.push(text(ML + CW, ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
-            y = ry + ((creditTxt || info.length) ? 11 + moff : 5);
+            y = ry + ((info.length) ? 11 + moff : 5);
             if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
@@ -1490,15 +1500,19 @@
         }
         return pages;
       }
-      let pages = paginate(0);
+      let pages = paginate(FOOT_H);
       if (pages.length > 1) {
-        pages = paginate(8);
+        pages = paginate(8 + FOOT_H);
         const short = song.short || song.title || '';
         pages.forEach((p, i) => {
           const fy = H - MB - 0.5;
           p.items.push(text(ML, fy, short, 'AS', 'normal', 9.5, GREY));
           p.items.push(text(ML + CW, fy, (i + 1) + ' / ' + pages.length, 'AS', 'bold', 12, INK, 'right'));
         });
+      }
+      if (footLines.length) {
+        const lp2 = pages[pages.length - 1];
+        footLines.forEach((t, i) => lp2.items.push(text(ML, H - MB - 6 - (footLines.length - 1 - i) * 4.6, t, 'AS', 'normal', FOOT_PT, GREY)));
       }
       return pages;
     }

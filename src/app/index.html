@@ -143,7 +143,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
     <div class="f plus">
       <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
       <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="bold|1">fett mit :</option><option value="caps|">GROSS</option><option value="caps|1">GROSS mit :</option><option value="plain|">normal</option><option value="plain|1">normal mit :</option></select></label>
+      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="caps|">GROSS</option><option value="plain|">normal</option></select></label>
     </div>
     <div class="f plus">
       <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten</option></select></label>
@@ -453,7 +453,7 @@ function loadForm() {
   const s = song();
   $('kbar').classList.toggle('on', isCourse(s.id));
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = s[k] ?? (k === 'bars' ? 4 : k === 'hstyle' ? 'bold' : '');
-  $('fSec').value = (s.hstyle || 'bold') + '|' + (s.colon ? '1' : '');
+  $('fSec').value = (s.hstyle || 'bold') + '|';
   updOff(); renderImgs(); renderTrans(); schedule(0);
 }
 $('fSec').addEventListener('input', () => { const s = song(), [h, c] = $('fSec').value.split('|'); s.hstyle = h; s.colon = c; touch(); });
