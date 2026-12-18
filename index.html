@@ -13,6 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "LS_as-r",sys
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
 button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+body.editBig{overflow:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;bottom:0;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
 button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -178,7 +179,8 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <button id="tReset">Original</button>
       <span id="tInfo"></span>
     </div>
-    <div class="tools">
+    <div class="tools" id="tools">
+      <button id="bBig" title="Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)">Groß</button>
       <button data-ins="[]" title="Akkord an der Schreibmarke">[ Chord ]</button>
       <button data-ins="- " title="eine Zählzeit" class="plus">–</button>
       <button data-ins="| " title="Taktstrich">|</button>
@@ -2528,7 +2530,7 @@ const EN_DICT = {
   'Akkord an der Schreibmarke': 'Chord at the cursor', 'eine Zählzeit': 'one beat', 'Taktstrich': 'Bar line', 'Wiederholung Anfang': 'Start repeat',
   'Wiederholung Ende': 'End repeat', 'Doppelstrich (zwei dünne)': 'Double bar line (two thin)', 'dicker Taktstrich (Abschnittsende)': 'Thick bar line (end of section)',
   'Schlussstrich (dünn und dick)': 'Final bar line (thin and thick)', 'Textzeile unter einem Taktraster': 'Lyric line under a bar grid', 'Bild …': 'Image …',
-  'Hilfe': 'Help', 'Rückgängig (Strg/⌘ + Z)': 'Undo (Ctrl/⌘ + Z)', 'Rückgängig': 'Undo', 'Wiederholen (Strg/⌘ + Umschalt + Z)': 'Redo (Ctrl/⌘ + Shift + Z)',
+  'Hilfe': 'Help', 'Groß': 'Large', 'Klein': 'Small', 'Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)': 'Enlarge the text field to the full screen (and back)', 'Rückgängig (Strg/⌘ + Z)': 'Undo (Ctrl/⌘ + Z)', 'Rückgängig': 'Undo', 'Wiederholen (Strg/⌘ + Umschalt + Z)': 'Redo (Ctrl/⌘ + Shift + Z)',
   'Wiederholen': 'Redo', 'Liedtext mit Akkorden': 'Lyrics with chords',
   'Standard (Volkslieder, Pop)': 'Standard (folk songs, pop)', 'Weihnachten': 'Christmas', 'Kinderlieder': "Children's songs",
   // zur Laufzeit
@@ -2688,6 +2690,9 @@ $('bNoBars').onclick = () => {
   if (Date.now() - nbArm > 4000) { nbArm = Date.now(); $('bNoBars').textContent = T('Wirklich? Nochmal tippen'); setTimeout(() => { if (nbOld == null && Date.now() - nbArm >= 3900) nbLabel(); }, 4100); return; }
   nbArm = 0; nbOld = ta.value; nbSelf = true; ta.value = nb; ta.dispatchEvent(new Event('input')); nbSelf = false; nbLabel();
 };
+const bigFit = () => { if (document.body.classList.contains('editBig')) { const b = $('body'); b.style.top = $('tools').offsetHeight + 'px'; b.style.height = 'auto'; } else { $('body').style.top = ''; $('body').style.height = ''; } };
+$('bBig').onclick = () => { const on = document.body.classList.toggle('editBig'); $('bBig').textContent = T(on ? 'Klein' : 'Groß'); bigFit(); $('body').focus(); };
+window.addEventListener('resize', bigFit);
 $('bHelp').onclick = $('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
 
 // Notenbilder
