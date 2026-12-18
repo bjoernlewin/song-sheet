@@ -2544,15 +2544,11 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const blank = () => ({ id: uid(), type: 'song', title: '', artist: '', key: '', tempo: '', capo: '', series: 'standard', orient: 'p', notation: 'de', minor: 'lower', size: 13, bars: 4, transpose: 0, body: '', images: {}, updated: Date.now() });
 const ALLE_JAHRE = () => Object.assign(blank(), {
   title: 'Alle Jahre wieder', lyr: 'Wilhelm Hey (1837)', mus: 'Friedrich Silcher (1842)', key: 'G', time: '4/4',
-  body: "[Strophe 1]\n[G]Alle Jahre wie[D]der\n[G]kommt das [C]Christus[D]kind\n[G]auf die Erde [C]nieder,\n[G]wo wir [D]Menschen sind.\n\n[Strophe 2]\n|[G]Kehrt mit [(D)]seinem |[G]Se[D]gen|\n|[e]ein in [a]jedes |[D]Haus, |\n|[G]geht auf [(C)]al[G]len |[C]Wegen |\n|[G]mit uns [D]ein [D7]und |[G]aus.|\n\n[Strophe 3]\n|G - - - | G - D/F# - | e - F - | D - - - | G - - - | C - - - | G - D7 - |G - - - |.\n> Ist / ;auch /mir /zur |Sei-/ /te |still /und /un- /er- |kannt, |dass /es /treu /mich |lei- / /te |an /der /lie/ben | Hand."
+  body: "[Strophe 1]\n[G]Alle Jahre wie[D]der\n[G]kommt das [C]Christus[D]kind\n[G]auf die Erde [C]nieder,\n[G]wo wir [D]Menschen [G]sind.\n\n[Strophe 2]\n|[G]Kehrt mit [(D)]seinem |[G]Se[D]gen|\n|[e]ein in [a]jedes |[D]Haus, |\n|[G]geht auf [(C)]al[G]len |[C]Wegen |\n|[G]mit uns [D]ein [D7]und |[G]aus.|\n\n[Strophe 3]\n|G - - - | G - D/F# - | e - F - | D - - - | G - - - | C - - - | G - D7 - |G - - - |.\n> Ist / ;auch /mir /zur |Sei-/ /te |still /und /un- /er- |kannt, |dass /es /treu /mich |lei- / /te |an /der /lie/ben | Hand."
 });
 const SAMPLE = () => Object.assign(blank(), {
   title: 'Oh! Susanna', artist: 'Stephen Foster (1848)', key: 'D', tempo: '112',
   body: "Intro:\n| D - - - | D - A7 - | D - - - | A7 - D - :|\n\nVerse 1:\nI | [D]come from Alabama with a | [A7]banjo on my knee, |\nI'm | [D]goin' to Louisiana, my | [A7]true love for to [D]see. |!\n\nChorus:\n| G - - - | D - A7 - | D - - - | A7 - D - |.\n> Oh! / Su- / sanna, / oh, | don't you / cry for / me, for I | come from / Ala- / bama / with my | banjo / on my / knee." + '\n\n' + T('(Beispiel – kann gelöscht werden)')
-});
-const LIEBLINGSBAND = () => Object.assign(blank(), {
-  title: 'Lieblingsband', orient: 'l', series: 'jazz', key: 'D',
-  body: 'A:\n| D - - - | D - - - | D - - - | D - - - |\n| h - - - | G - A - | D - - - | D - - - |\n\nB:\n| f# - - - | e - - - | f# - - - | e - - - |\n| f# - - - | e - A - | D - - - | D - - - |\n\nC:\n| G7+ - | h * | f# - | G * |\n| G7+ - | h * | f# - | G - | G - | A - - - | A - - * |'
 });
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
