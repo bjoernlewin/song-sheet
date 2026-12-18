@@ -1759,9 +1759,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       else { const r = D.kb; for (const n of names) cells.push(x => keyboardCell(first[n], r.v[n], r.start, r.oct === 3 ? 21 : 14, x.x, x.y, S, song)); }
       if (!cells.length) return null;
       const probe = cells[0]({ x: 0, y: 0 }), gap = mode === 'g' ? 4.2 : 4.6;
-      // Größe: eingestellt (Faktor) oder automatisch über die ganze Seitenbreite (höchstens 2-fach)
+      // Größe: eingestellt (Faktor) oder automatisch: alle Griffbilder in eine Zeile über die Seitenbreite, mindestens 75 %, höchstens 129 %; reicht das nicht, Zeilenumbruch
       let k = +song.dsize || 0;
-      if (!k) { const nn = Math.min(cells.length, 6); k = Math.min(2, Math.max(1, (CW - (nn - 1) * gap) / (nn * probe.w))); }
+      if (!k) { const nn = cells.length; k = Math.min(1.29, Math.max(0.75, (CW - (nn - 1) * gap) / (nn * probe.w))); }
       const cw = probe.w * k + gap, per = Math.max(1, Math.floor((CW + gap) / cw));
       const it = []; let y = 0, rowH = 0;
       cells.forEach((c, i) => {
