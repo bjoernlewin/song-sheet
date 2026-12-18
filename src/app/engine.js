@@ -1210,15 +1210,17 @@
       function barPos(bars) { const bw = barGeom(); let x = BX; return bars.map(b => { const w = bw * (b.f || 1); const o = { x0: x, w }; x += w; return o; }); }
       const TSPT = cp * 0.7, TSH = TSPT * MM * 0.69;
       function tsW(ts) { return ts ? Math.max(tw('AS', 'bold', TSPT, String(ts.n)), tw('AS', 'bold', TSPT, String(ts.d))) + 1.5 : 0; }
-      function tsDraw(it, ts, x, yb, yt, y1, y2, dh) {
+      function tsDraw(it, ts, x, yb, yt) {
         // yb = Grundlinie der Akkordzeile; Bruch mittig auf Höhe der Akkordbuchstaben
         const mid = yb - cp * MM * 0.34, w = tsW(ts) - 1.5;
         if (yt != null) {
-          // mit Text darunter: Bruch über die volle Taktstrich-Höhe (y1 oben bis y2 unten), Zähler oben, Nenner unten
-          const Hd = Math.max(TSH, (((y2 - y1) - (dh || 0)) / 2 - 0.25) * 0.82);
-          const P2 = Hd / (MM * 0.69);
-          it.push(text(x + w / 2, y1 + 0.6 + Hd, String(ts.n), 'AS', 'normal', P2, INK, 'center'));
-          it.push(text(x + w / 2, y2 - 0.6, String(ts.d), 'AS', 'normal', P2, INK, 'center'));
+          // mit Text darunter: Bruch wie im Notenbild eng gestapelt, größer, mittig zwischen Akkord- und Textzeile
+          const m2 = yt - lp * MM * 0.34, M = (mid + m2) / 2, gap = 0.5;
+          const Hd = Math.min((m2 - mid) * 0.85 / 2, TSPT * 2.2 * MM * 0.69 / 1);
+          const P2 = Math.max(TSPT, Math.min(TSPT * 2.2, Hd / (MM * 0.69)));
+          const H2 = P2 * MM * 0.69;
+          it.push(text(x + w / 2, M - gap / 2, String(ts.n), 'AS', 'bold', P2, INK, 'center'));
+          it.push(text(x + w / 2, M + gap / 2 + H2, String(ts.d), 'AS', 'bold', P2, INK, 'center'));
           return;
         }
         it.push(text(x + w / 2, mid - 0.18, String(ts.n), 'AS', 'bold', TSPT, INK, 'center'));
@@ -1304,7 +1306,7 @@
             const dl = [];
             const x0 = G[k].x0, wB = G[k].w, n = Math.max(b.toks.length, 1);
             const pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + tsW(b.ts), step = (wB - pad - 1) / n;
-            if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3, wl ? c * 1.22 + dh + l * 0.95 : null, c * 0.35, h + l * 1.05, dh);
+            if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3, wl ? c * 1.22 + dh + l * 0.95 : null);
             const gy1 = wl ? c * 0.35 : c * 0.3, gy2 = wl ? h : h - c * 0.15, gsp = dh ? gy2 - gy1 - dh : 0;
             if (k === 0 || b.l) barSep(it, lsep(b, k), x0, gy1, gy2, gsp);
             if (cont[k]) dl.push({ name: cont[k], x: x0 + pad });
@@ -1368,7 +1370,7 @@
           r.bars.forEach((b, k) => {
             const dl = [];
             const x0 = G[k].x0, wB = G[k].w, pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + (showC ? tsW(b.ts) : 0);
-            if (b.ts && showC) tsDraw(it, b.ts, x0 + pad0 - 0.6, c * 0.95, showT ? CR + dh + l * 0.95 : null, c * 0.35, hh - l * 0.5, dh);
+            if (b.ts && showC) tsDraw(it, b.ts, x0 + pad0 - 0.6, c * 0.95, showT ? CR + dh + l * 0.95 : null);
             const ln = layoutSegs(b.segs, 0, 9999, pts, S, song, false)[0] || { pieces: [], w: 0 };
             const avail = wB - pad - 1, f = ln.w > avail ? avail / ln.w : 1;
             const sp = { lp: lp * f, cp: cp * Math.max(f, 0.85) };
