@@ -738,7 +738,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   const MM = 0.3527778; // mm pro Punkt
   const SERIES = {
     standard:    { name: 'Standard (Volkslieder, Pop)', tf: 'AS', ts: 'normal', col: [44, 61, 79],  sc: 1,   cf: 'AS',  cs: 'bold' },
-    weihnachten: { name: 'Weihnachten',                 tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold' },
+    weihnachten: { name: 'Weihnachten',                 tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold', left: true },
     kinder:      { name: 'Kinderlieder',                tf: 'BG', ts: 'normal', col: [217, 107, 28], sc: 1.1, cf: 'AS',  cs: 'bold' },
     jazz:        { name: 'Jazz / Real Book',            tf: 'LJT', ts: 'normal', col: [20, 20, 20],  sc: 1,   cf: 'LJC', cs: 'normal' }
   };
@@ -1171,7 +1171,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         else rows.push({ type: 'grid', pick, bars: bars.map(b => { const q = tsSplit(b.c.trim()); return { l: b.l, r: b.r, ts: q.ts, toks: q.c ? q.c.split(/\s+/) : [] }; }) });
         continue;
       }
-      if ((m = /^\[([^\]]+)\]:?$/.exec(t)) && (/\s/.test(m[1]) || SECTION_RX.test(m[1])) && !parseChord(m[1], true)) { rows.push({ type: 'head', text: m[1] }); continue; }
+      if ((m = /^\[([^\]]+)\]:?$/.exec(t)) && !parseChord(m[1], true)) { rows.push({ type: 'head', text: m[1] }); continue; }
       if (!t.includes('[') && /:$/.test(t) && t.length <= 40) { rows.push({ type: 'head', text: t.slice(0, -1) }); continue; }
       if (/^\(.*\)$/.test(t)) { rows.push({ type: 'note', text: t }); continue; }
       if (t.includes('[')) { rows.push({ type: 'chords', segs: parseSegs(L.replace(/^\s+/, m => m)) }); continue; }
@@ -2201,13 +2201,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const newPage = first => {
           page = { items: [], W, H }; pages.push(page);
           if (first) {
-            const tpt = 28 * S.sc, ty = MT + tpt * MM * 0.8;
-            page.items.push(text(ML + CW / 2, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, 'center'));
+            const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + tpt * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? 'left' : 'center';
+            page.items.push(text(tx, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, tal));
             let ry = ty + 2.6;
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
             const creditTxt = [lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
-            if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
-            page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
+            if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(tx, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, tal)); ry += spt * MM * 1.2; }
+            if (!S.left) page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
             const info = [], mpt = +song.mpt || 14, moff = (mpt - 14) * 0.35;
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
