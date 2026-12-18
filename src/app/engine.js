@@ -4,7 +4,8 @@
   const MM = 0.3527778; // mm pro Punkt
   const SERIES = {
     standard:    { name: 'Standard (Volkslieder, Pop)', tf: 'AS', ts: 'normal', col: [44, 61, 79],  sc: 1,   cf: 'AS',  cs: 'bold' },
-    weihnachten: { name: 'Weihnachten',                 tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold', left: true },
+    weihnachten: { name: 'Weihnachten',                 tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold' },
+    weihnachten2: { name: 'Weihnachten 2',               tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold', left: true },
     kinder:      { name: 'Kinderlieder',                tf: 'BG', ts: 'normal', col: [217, 107, 28], sc: 1.1, cf: 'AS',  cs: 'bold' },
     jazz:        { name: 'Jazz / Real Book',            tf: 'LJT', ts: 'normal', col: [20, 20, 20],  sc: 1,   cf: 'LJC', cs: 'normal' }
   };
