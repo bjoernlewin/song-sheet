@@ -298,7 +298,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 #pages{display:flex;flex-direction:column;align-items:center;gap:16px}
 #pages svg{width:100%;max-width:820px;height:auto;background:#fff;box-shadow:0 2px 14px #0003;border-radius:2px;font-kerning:none}
 #note{font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0}
-@media(max-width:600px){header .shop{display:none}header{padding:8px 10px;gap:6px}header h1{font-size:24px}#status{display:none}#tabs{position:static}header button{padding:0 10px}}
+@media(max-width:600px){header .shop{display:none}header{padding:8px 10px;gap:6px}header h1{font-size:24px}#status{display:none}header{position:static}#tabs{top:0}header button{padding:0 10px}}
 </style>
   <div id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Trennlinie zwischen Eingabe und Vorschau verschieben" title="Ziehen: Breite ändern · Doppelklick: zurücksetzen"></div>
   <section id="pv"><div id="pages"></div><p id="note"></p>
@@ -415,7 +415,7 @@ function renderList() {
     grp(T('Kurs-Liederliste'));
     for (const s of kurs) {
       const li = document.createElement('li'); li.tabIndex = 0; li.className = s.id === state.cur ? 'on' : '';
-      li.append(s.title || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
+      li.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
       li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; settle(); state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
       ul.append(li);
     }
@@ -424,7 +424,7 @@ function renderList() {
   for (const s of arr) {
     const li = document.createElement('li'); li.tabIndex = 0;
     li.className = s.id === state.cur ? 'on' : '';
-    li.append(s.title || T('Ohne Titel'));
+    li.append(fullTitle(s) || T('Ohne Titel'));
     if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
     li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
     ul.append(li);
@@ -609,6 +609,7 @@ function renderPreview() {
 
 // ---------- Dateien ----------
 let DL = null;
+function fullTitle(s) { return ((s.title || '') + (s.sub && String(s.sub).trim() ? ' (' + String(s.sub).trim() + ')' : '')).trim(); }
 const safeName = s => (s || 'Liedblatt').replace(/[\\/:*?"<>|#&']/g, '').replace(/\s+/g, ' ').trim() || 'Liedblatt';
 async function saveFile(name, data, mime) {
   if (DL) {
@@ -625,16 +626,16 @@ $('mXml').onclick = () => {
   $('menu').classList.remove('on'); const s = song();
   let x = null; try { x = E.musicXML(s); } catch (e) { toast(T('MusicXML fehlgeschlagen: ') + e.message); return; }
   if (!x) { toast(T('Keine Akkorde gefunden – MusicXML braucht Akkorde im Lied.')); return; }
-  saveFile(safeName(s.title) + '.musicxml', x, 'application/vnd.recordare.musicxml+xml');
+  saveFile(safeName(fullTitle(s)) + '.musicxml', x, 'application/vnd.recordare.musicxml+xml');
 };
 $('bPdf').onclick = () => {
   const s = song(); const pages = lastPages || E.layout(s, F);
   try {
     const doc = LS.toPDF(JS, F, s, pages);
-    saveFile(safeName(s.title) + '.pdf', doc.output('blob'), 'application/pdf');
+    saveFile(safeName(fullTitle(s)) + '.pdf', doc.output('blob'), 'application/pdf');
   } catch (e) { toast(T('PDF fehlgeschlagen: ') + e.message); }
 };
-$('bCho').onclick = () => saveFile(safeName(song().title) + '.txt', LS.toChordPro(song()), 'text/plain');
+$('bCho').onclick = () => saveFile(safeName(fullTitle(song())) + '.txt', LS.toChordPro(song()), 'text/plain');
 $('mCopy').onclick = async () => { $('menu').classList.remove('on'); try { await navigator.clipboard.writeText(LS.toChordPro(song())); toast(T('ChordPro-Text kopiert.')); } catch (e) { toast(T('Kopieren wurde vom Browser abgelehnt.')); } };
 $('kCopy').onclick = () => {
   const c = song(); if (!isCourse(c.id)) return;
