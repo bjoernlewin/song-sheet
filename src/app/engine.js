@@ -1449,17 +1449,19 @@
             const tpt = 28 * S.sc, ty = MT + tpt * MM * 0.8;
             page.items.push(text(ML + CW / 2, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, 'center'));
             let ry = ty + 2.6;
+            const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
+            const creditTxt = [song.artist, lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
             page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
             const info = [], mpt = +song.mpt || 16, moff = (mpt - 14) * 0.35;
-            if (song.artist) page.items.push(text(ML, ry + 6.3 + moff, song.artist, 'AS', 'normal', mpt, GREY));
+            if (creditTxt) page.items.push(text(ML, ry + 6.3 + moff, creditTxt, 'AS', 'normal', mpt, GREY));
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
             if (song.time && String(song.time).trim()) info.push(String(song.time).trim());
             if (song.tempo) info.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
             if (info.length) page.items.push(text(ML + CW, ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
-            y = ry + ((song.artist || info.length) ? 11 + moff : 5);
+            y = ry + ((creditTxt || info.length) ? 11 + moff : 5);
             if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
@@ -1585,7 +1587,7 @@
       });
       const pn = de ? (two ? 'Klavier' : TR ? 'Oberstimme' : 'Bass') : (two ? 'Piano' : TR ? 'Upper part' : 'Bass');
       return '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n'
-        + `<score-partwise version="4.0"><work><work-title>${esc(song.title || '')}</work-title></work><identification>${song.artist ? `<creator type="composer">${esc(song.artist)}</creator>` : ''}<encoding><software>Liedblatt</software></encoding></identification>`
+        + `<score-partwise version="4.0"><work><work-title>${esc(song.title || '')}</work-title></work><identification>${(song.mus || song.artist) ? `<creator type="composer">${esc(song.mus || song.artist)}</creator>` : ''}${song.lyr ? `<creator type="lyricist">${esc(song.lyr)}</creator>` : ''}<encoding><software>Liedblatt</software></encoding></identification>`
         + `<part-list><score-part id="P1"><part-name>${pn}</part-name></score-part></part-list><part id="P1">${out}</part></score-partwise>\n`;
     }
     // für Tests: Lagen Wechsel für Wechsel
@@ -1673,6 +1675,8 @@
     const out = [];
     if (song.title) out.push('{title: ' + song.title + '}');
     if (song.artist) out.push('{artist: ' + song.artist + '}');
+    if (song.lyr) out.push('{lyricist: ' + song.lyr + '}');
+    if (song.mus) out.push('{composer: ' + song.mus + '}');
     if (song.key) out.push('{key: ' + keyLabel(song).replace('♯', '#').replace('♭', 'b') + '}');
     if (song.tempo) out.push('{tempo: ' + song.tempo + '}');
     out.push('');

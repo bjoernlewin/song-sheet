@@ -132,7 +132,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
     <div class="f">
       <label class="wide">Titel<input id="fTitle" autocomplete="off"></label>
       <label class="wide">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
-      <label>InterpretIn / AutorIn<input id="fArtist" autocomplete="off"></label>
+      <label>Text (Autor/in)<input id="fLyr" autocomplete="off"></label>
+      <label>Musik (Komponist/in)<input id="fMus" autocomplete="off"></label>
+      <label class="plus">InterpretIn<input id="fArtist" autocomplete="off"></label>
       <label>Tonart (Original)<input id="fKey" autocomplete="off" placeholder="z. B. D oder h"></label>
       <label>Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
       <label>Tempo<input id="fTempo" autocomplete="off" inputmode="numeric" placeholder="105"></label>
@@ -342,7 +344,7 @@ const EN_DICT = {
   'Tab-Breite': 'Tab width', 'internationale Akkordnamen (B = H)': 'international chord names (B = H)', 'Ergebnis': 'Result',
   'Als neues Lied übernehmen': 'Use as new song', 'Ins aktuelle Lied einfügen': 'Insert into current song', 'Schließen': 'Close',
   'Titel': 'Title', 'Zusatzinfo unter dem Titel (optional)': 'Subtitle (optional)', 'z. B. Auszug, Fassung für Klasse 7, Live-Version': 'e.g. excerpt, version for year 7, live version',
-  'InterpretIn / AutorIn': 'Artist / Author', 'Tonart (Original)': 'Key (original)', 'z. B. D oder h': 'e.g. D or Bm', 'Design': 'Design', 'Format': 'Format',
+  'Text (Autor/in)': 'Words (author)', 'Musik (Komponist/in)': 'Music (composer)', 'InterpretIn': 'Artist', 'Tonart (Original)': 'Key (original)', 'z. B. D oder h': 'e.g. D or Bm', 'Design': 'Design', 'Format': 'Format',
   'A4 hoch': 'A4 portrait', 'A4 quer': 'A4 landscape', 'Akkordnamen': 'Chord names', 'Deutsch (H, B)': 'German (H, B)', 'Moll': 'Minor',
   'klein (h, e)': 'lower case (b, e)', 'mit m (Hm, Em)': 'with m (Bm, Em)', 'Abschnitt': 'Section', 'fett': 'bold', 'fett mit :': 'bold with :', 'GROSS': 'CAPS', 'GROSS mit :': 'CAPS with :', 'normal': 'regular', 'normal mit :': 'regular with :',
   'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
@@ -435,7 +437,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
 function updOff() {
   const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
@@ -676,8 +678,8 @@ $('mImport').onchange = async ev => {
 function fromChordPro(txt, fname) {
   const s = blank(); const body = [];
   for (const line of txt.split(/\r?\n/)) {
-    const m = /^\s*\{\s*(title|t|artist|subtitle|st|key|tempo|capo)\s*:\s*(.*?)\s*\}\s*$/i.exec(line);
-    if (m) { const k = m[1].toLowerCase(); if (k === 'title' || k === 't') s.title = m[2]; else if (k === 'artist' || k === 'subtitle' || k === 'st') s.artist = s.artist || m[2]; else if (k === 'key') s.key = m[2]; else if (k === 'tempo') s.tempo = m[2]; else s.capo = m[2]; continue; }
+    const m = /^\s*\{\s*(title|t|artist|subtitle|st|key|tempo|capo|lyricist|composer)\s*:\s*(.*?)\s*\}\s*$/i.exec(line);
+    if (m) { const k = m[1].toLowerCase(); if (k === 'title' || k === 't') s.title = m[2]; else if (k === 'lyricist') s.lyr = m[2]; else if (k === 'composer') s.mus = m[2]; else if (k === 'artist' || k === 'subtitle' || k === 'st') s.artist = s.artist || m[2]; else if (k === 'key') s.key = m[2]; else if (k === 'tempo') s.tempo = m[2]; else s.capo = m[2]; continue; }
     if (/^\s*\{\s*(eoc|end_of_chorus|eov|end_of_verse|eob|end_of_bridge)\s*\}\s*$/i.test(line)) continue;
     body.push(line);
   }
