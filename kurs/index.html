@@ -1948,10 +1948,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         // yb = Grundlinie der Akkordzeile; Bruch mittig auf Höhe der Akkordbuchstaben
         const mid = yb - cp * MM * 0.34, w = tsW(ts) - 1.5;
         if (yt != null) {
-          // mit Text darunter: Zähler auf Höhe der Akkordzeile, Nenner auf Höhe der Textzeile, größer
-          const P2 = TSPT * 1.35, H2 = P2 * MM * 0.69, m2 = yt - lp * MM * 0.34;
-          it.push(text(x + w / 2, mid + H2 / 2, String(ts.n), 'AS', 'bold', P2, INK, 'center'));
-          it.push(text(x + w / 2, m2 + H2 / 2, String(ts.d), 'AS', 'bold', P2, INK, 'center'));
+          // mit Text darunter: Bruch wie im Notenbild eng gestapelt, größer, mittig zwischen Akkord- und Textzeile
+          const m2 = yt - lp * MM * 0.34, M = (mid + m2) / 2, gap = 0.5;
+          const Hd = Math.min((m2 - mid) * 0.85 / 2, TSPT * 2.2 * MM * 0.69 / 1);
+          const P2 = Math.max(TSPT, Math.min(TSPT * 2.2, Hd / (MM * 0.69)));
+          const H2 = P2 * MM * 0.69;
+          it.push(text(x + w / 2, M - gap / 2, String(ts.n), 'AS', 'bold', P2, INK, 'center'));
+          it.push(text(x + w / 2, M + gap / 2 + H2, String(ts.d), 'AS', 'bold', P2, INK, 'center'));
           return;
         }
         it.push(text(x + w / 2, mid - 0.18, String(ts.n), 'AS', 'bold', TSPT, INK, 'center'));
