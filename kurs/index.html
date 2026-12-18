@@ -1335,14 +1335,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const ledW = 0.4 * SP;
       const ledger = (s, beyond) => {
         const fl = sorted.filter(beyond).some(h => pos.get(h));
-        it.push({ t: 'line', x1: hx - (down && fl ? NW - 0.12 * SP : 0) - ledW, y1: yOf(s), x2: hx + NW + (!down && fl ? NW - 0.12 * SP : 0) + ledW, y2: yOf(s), w: 0.16 * SP, col: INK });
+        it.push({ t: 'line', x1: hx - (down && fl ? NW - 0.12 * SP : 0) - ledW, y1: yOf(s), x2: hx + NW + (!down && fl ? NW - 0.12 * SP : 0) + ledW, y2: yOf(s), w: 0.12 * SP, col: INK });
       };
       for (let s = hi + 2; s <= top; s += 2) ledger(s, h => h.step >= s - 1);
       for (let s = lo - 2; s >= bot; s -= 2) ledger(s, h => h.step <= s + 1);
       for (const h of sorted) { const f = pos.get(h); mus(it, K.g, !f ? hx : (down ? hx - NW + 0.12 * SP : hx + NW - 0.12 * SP), yOf(h.step)); }
       const right = hx + NW + (!down && anyFlip ? NW - 0.12 * SP : 0);
       if (K.dot) { const used = new Set(); for (const h of sorted) { let s = h.step % 2 ? h.step : h.step + 1; if (used.has(s)) s -= 2; used.add(s); mus(it, '.', right + 0.35 * SP, yOf(s)); } }
-      const sw = 0.12 * SP;
+      const sw = 0.1 * SP;
       if (!down) {
         const x = hx + NW - sw / 2, yt = Math.min(yOf(top) - 3.5 * SP, yOf(mid));
         it.push({ t: 'line', x1: x, y1: yOf(bot) - 0.168 * SP, x2: x, y2: yt, w: sw, col: INK });
@@ -1536,7 +1536,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       flushP();
       let systems = parts.map((p, i) => ({ bars: p, ts: i === 0 && o.ts }));
-      const thin = 0.16 * SP, thick = 0.5 * SP;
+      const thin = 0.12 * SP, thick = 0.5 * SP;
       const barline = (it, kind, x) => {
         const y1 = yT, y2 = yBot, L = (xx, w) => it.push({ t: 'line', x1: xx, y1, x2: xx, y2, w, col: INK });
         const dots = xx => { for (const [s, yo] of [...(TR ? [[35, yTr], [33, yTr]] : []), ...(BA ? [[23, yBa], [21, yBa]] : [])]) it.push({ t: 'dot', x: xx, y: yo(s), r: 0.2 * SP }); };
@@ -1555,7 +1555,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const totalGap = sy.bars.reduce((a, b) => a + b.ev.reduce((x, e) => x + e.gap, 0), 0);
         const k = just && totalGap ? Math.max(1, (avail - nat + totalGap) / totalGap) : 1;
         const endX = just ? xe : Math.min(xe, x0 + nat + 1.5);
-        for (let i = 0; i < 5; i++) { if (TR) it.push({ t: 'line', x1: xs, y1: yT + i * SP, x2: endX, y2: yT + i * SP, w: 0.13 * SP, col: INK }); if (BA) it.push({ t: 'line', x1: xs, y1: yB + i * SP, x2: endX, y2: yB + i * SP, w: 0.13 * SP, col: INK }); }
+        for (let i = 0; i < 5; i++) { if (TR) it.push({ t: 'line', x1: xs, y1: yT + i * SP, x2: endX, y2: yT + i * SP, w: 0.09 * SP, col: INK }); if (BA) it.push({ t: 'line', x1: xs, y1: yB + i * SP, x2: endX, y2: yB + i * SP, w: 0.09 * SP, col: INK }); }
         it.push({ t: 'line', x1: xs, y1: yT, x2: xs, y2: yBot, w: thin, col: INK });
         if (TR && BA) { const bpt = MUSPT * (yBot - yT) / (4 * SP); mus(it, '{', xs - 0.336 * SP * (bpt / MUSPT) - 0.5, yBot, bpt); }
         if (TR) mus(it, 'G', xs + 1.0, yTr(32)); if (BA) mus(it, 'F', xs + 1.0, yBa(24));
