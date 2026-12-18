@@ -1166,7 +1166,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       { const pi = t.indexOf('|'); if (pi > 0 && pi <= 40 && t.slice(pi + 1).includes('|') && !/:\s*$/.test(t.slice(0, pi))) { pick = t.slice(0, pi).trim(); bt = t.slice(pi); } }
       if (/^(\|\.|\|!|\|\||\|:|\|)/.test(bt)) {
         const bars = splitBars(bt);
-        const tsSplit = c => { const m = /^(\d{1,2})\/(\d{1,2})(?=\s|$)\s*/.exec(c); return m ? { ts: { n: +m[1], d: +m[2] }, c: c.slice(m[0].length) } : { ts: null, c }; };
+        const tsSplit = c => { const m = /^(\d{1,2})\/(\d{1,2})(?=\s|$|\[)\s*/.exec(c); return m ? { ts: { n: +m[1], d: +m[2] }, c: c.slice(m[0].length) } : { ts: null, c }; };
         if (bt.includes('[') || (pick && pick.includes('['))) rows.push({ type: 'bars', pick, bars: bars.map(b => { const q = tsSplit(b.c.trim()); return { l: b.l, r: b.r, ts: q.ts, segs: parseSegs(q.c) }; }) });
         else rows.push({ type: 'grid', pick, bars: bars.map(b => { const q = tsSplit(b.c.trim()); return { l: b.l, r: b.r, ts: q.ts, toks: q.c ? q.c.split(/\s+/) : [] }; }) });
         continue;
@@ -1944,9 +1944,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function barPos(bars) { const bw = barGeom(); let x = BX; return bars.map(b => { const w = bw * (b.f || 1); const o = { x0: x, w }; x += w; return o; }); }
       const TSPT = cp * 0.7, TSH = TSPT * MM * 0.69;
       function tsW(ts) { return ts ? Math.max(tw('AS', 'bold', TSPT, String(ts.n)), tw('AS', 'bold', TSPT, String(ts.d))) + 1.5 : 0; }
-      function tsDraw(it, ts, x, yb) {
+      function tsDraw(it, ts, x, yb, yt) {
         // yb = Grundlinie der Akkordzeile; Bruch mittig auf Höhe der Akkordbuchstaben
         const mid = yb - cp * MM * 0.34, w = tsW(ts) - 1.5;
+        if (yt != null) {
+          // mit Text darunter: Zähler auf Höhe der Akkordzeile, Nenner auf Höhe der Textzeile, größer
+          const P2 = TSPT * 1.35, H2 = P2 * MM * 0.69, m2 = yt - lp * MM * 0.34;
+          it.push(text(x + w / 2, mid + H2 / 2, String(ts.n), 'AS', 'bold', P2, INK, 'center'));
+          it.push(text(x + w / 2, m2 + H2 / 2, String(ts.d), 'AS', 'bold', P2, INK, 'center'));
+          return;
+        }
         it.push(text(x + w / 2, mid - 0.18, String(ts.n), 'AS', 'bold', TSPT, INK, 'center'));
         it.push(text(x + w / 2, mid + TSH + 0.18, String(ts.d), 'AS', 'bold', TSPT, INK, 'center'));
       }
@@ -2030,7 +2037,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const dl = [];
             const x0 = G[k].x0, wB = G[k].w, n = Math.max(b.toks.length, 1);
             const pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + tsW(b.ts), step = (wB - pad - 1) / n;
-            if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3);
+            if (b.ts) tsDraw(it, b.ts, x0 + pad0 - 0.6, wl ? c * 0.95 : c * 1.3, wl ? c * 1.22 + dh + l * 0.95 : null);
             const gy1 = wl ? c * 0.35 : c * 0.3, gy2 = wl ? h : h - c * 0.15, gsp = dh ? gy2 - gy1 - dh : 0;
             if (k === 0 || b.l) barSep(it, lsep(b, k), x0, gy1, gy2, gsp);
             if (cont[k]) dl.push({ name: cont[k], x: x0 + pad });
@@ -2094,7 +2101,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           r.bars.forEach((b, k) => {
             const dl = [];
             const x0 = G[k].x0, wB = G[k].w, pad0 = b.l === '|:' ? 3.2 : 2.4, pad = pad0 + (showC ? tsW(b.ts) : 0);
-            if (b.ts && showC) tsDraw(it, b.ts, x0 + pad0 - 0.6, c * 0.95);
+            if (b.ts && showC) tsDraw(it, b.ts, x0 + pad0 - 0.6, c * 0.95, showT ? CR + dh + l * 0.95 : null);
             const ln = layoutSegs(b.segs, 0, 9999, pts, S, song, false)[0] || { pieces: [], w: 0 };
             const avail = wB - pad - 1, f = ln.w > avail ? avail / ln.w : 1;
             const sp = { lp: lp * f, cp: cp * Math.max(f, 0.85) };
