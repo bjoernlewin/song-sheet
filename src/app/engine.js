@@ -1147,6 +1147,7 @@
 
       // Abschnitte (für gleiche Taktbreiten)
       const secOf = []; let sec = 0; rows.forEach(r => { if (r.type === 'head') sec++; secOf.push(sec); });
+      const srcFull = {}; rows.forEach((r, i) => { if (r.type !== 'head' && r.type !== 'blank') srcFull[secOf[i]] = true; });
       const maxBars = {}; rows.forEach((r, i) => { if (r.type === 'grid' || r.type === 'bars') maxBars[secOf[i]] = Math.max(maxBars[secOf[i]] || 0, r.bars.length); });
       const hasLyrBars = {}; rows.forEach((r, i) => { if (r.type === 'bars' || r.type === 'glyr') hasLyrBars[secOf[i]] = true; });
 
@@ -1445,7 +1446,7 @@
         }
       }
       // Überschriften ohne Inhalt (z. B. Intro in „nur Text“) weglassen
-      const kept = blocks.filter((b, i) => { if (!b.head) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
+      const kept = blocks.filter((b, i) => { if (!b.head) return true; if (!srcFull[b.sec]) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
       // führende/doppelte Leerzeilen weg
       const B = kept.filter((b, i) => !(b.blank && (i === 0 || kept[i - 1].blank)));
 
