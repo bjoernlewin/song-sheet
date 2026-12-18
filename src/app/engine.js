@@ -1215,10 +1215,10 @@
         const mid = yb - cp * MM * 0.34, w = tsW(ts) - 1.5;
         if (yt != null) {
           // mit Text darunter: Bruch über die volle Taktstrich-Höhe (y1 oben bis y2 unten), Zähler oben, Nenner unten
-          const Hd = Math.max(TSH, ((y2 - y1) - (dh || 0)) / 2 - 0.25);
+          const Hd = Math.max(TSH, (((y2 - y1) - (dh || 0)) / 2 - 0.25) * 0.82);
           const P2 = Hd / (MM * 0.69);
-          it.push(text(x + w / 2, y1 + Hd, String(ts.n), 'AS', 'bold', P2, INK, 'center'));
-          it.push(text(x + w / 2, y2, String(ts.d), 'AS', 'bold', P2, INK, 'center'));
+          it.push(text(x + w / 2, y1 + 0.6 + Hd, String(ts.n), 'AS', 'normal', P2, INK, 'center'));
+          it.push(text(x + w / 2, y2 - 0.6, String(ts.d), 'AS', 'normal', P2, INK, 'center'));
           return;
         }
         it.push(text(x + w / 2, mid - 0.18, String(ts.n), 'AS', 'bold', TSPT, INK, 'center'));
