@@ -1474,7 +1474,7 @@
             const creditTxt = [lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(ML + CW / 2, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, 'center')); ry += spt * MM * 1.2; }
             page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
-            const info = [], mpt = +song.mpt || 16, moff = (mpt - 14) * 0.35;
+            const info = [], mpt = +song.mpt || 14, moff = (mpt - 14) * 0.35;
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
             const left = [];
