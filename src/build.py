@@ -19,7 +19,7 @@ def sub(s, rep):
         assert s.count(a) == 1, a
         s = s.replace(a, b)
     return s
-FIRST = "if (!Object.keys(state.songs).length) { const a = SAMPLE(), b = LIEBLINGSBAND(); a.updated -= 2; state.songs[a.id] = a; state.songs[b.id] = b; state.cur = a.id; }"
+FIRST = "if (!Object.keys(state.songs).length) { const c = ALLE_JAHRE(), a = SAMPLE(), b = LIEBLINGSBAND(); a.updated -= 2; b.updated -= 4; state.songs[c.id] = c; state.songs[a.id] = a; state.songs[b.id] = b; state.cur = c.id; }"
 FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
 SCORM = """<script>
 /* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */

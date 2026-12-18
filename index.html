@@ -2170,7 +2170,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         const one = parts.join(' · ');
         return tw('AS', 'normal', FOOT_PT, one) <= CW ? [one] : parts;
       })();
-      const FOOT_H = footLines.length ? footLines.length * 4.6 + 3 : 0;
+      const FOOT_H = footLines.length ? footLines.length * 4.6 + 12 : 0;
       function paginate(limitExtra) {
         const pages = [];
         let page = null, y = 0;
@@ -2232,7 +2232,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       if (footLines.length) {
         const lp2 = pages[pages.length - 1];
-        footLines.forEach((t, i) => lp2.items.push(text(ML, H - MB - 6 - (footLines.length - 1 - i) * 4.6, t, 'AS', 'normal', FOOT_PT, GREY)));
+        footLines.forEach((t, i) => lp2.items.push(text(ML, H - MB - 15 - (footLines.length - 1 - i) * 4.6, t, 'AS', 'normal', FOOT_PT, INK)));
       }
       return pages;
     }
@@ -2542,6 +2542,10 @@ try { LANG = localStorage.getItem(KEY + '.lang') || ((navigator.language || 'de'
 function T(t, v) { let r = LANG === 'en' && EN_DICT[t] != null ? EN_DICT[t] : t; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const blank = () => ({ id: uid(), type: 'song', title: '', artist: '', key: '', tempo: '', capo: '', series: 'standard', orient: 'p', notation: 'de', minor: 'lower', size: 13, bars: 4, transpose: 0, body: '', images: {}, updated: Date.now() });
+const ALLE_JAHRE = () => Object.assign(blank(), {
+  title: 'Alle Jahre wieder', lyr: 'Wilhelm Hey (1837)', mus: 'Friedrich Silcher (1842)', key: 'G', time: '4/4',
+  body: "[Strophe 1]\n[G]Alle Jahre wie[D]der\n[G]kommt das [C]Christus[D]kind\n[G]auf die Erde [C]nieder,\n[G]wo wir [D]Menschen sind.\n\n[Strophe 2]\n|[G]Kehrt mit [(D)]seinem |[G]Se[D]gen|\n|[e]ein in [a]jedes |[D]Haus, |\n|[G]geht auf [(C)]al[G]len |[C]Wegen |\n|[G]mit uns [D]ein [D7]und |[G]aus.|\n\n[Strophe 3]\n|G - - - | G - D/F# - | e - F - | D - - - | G - - - | C - - - | G - D7 - |G - - - |.\n> Ist / ;auch /mir /zur |Sei-/ /te |still /und /un- /er- |kannt, |dass /es /treu /mich |lei- / /te |an /der /lie/ben | Hand."
+});
 const SAMPLE = () => Object.assign(blank(), {
   title: 'Oh! Susanna', artist: 'Stephen Foster (1848)', key: 'D', tempo: '112',
   body: "Intro:\n| D - - - | D - A7 - | D - - - | A7 - D - :|\n\nVerse 1:\nI | [D]come from Alabama with a | [A7]banjo on my knee, |\nI'm | [D]goin' to Louisiana, my | [A7]true love for to [D]see. |!\n\nChorus:\n| G - - - | D - A7 - | D - - - | A7 - D - |.\n> Oh! / Su- / sanna, / oh, | don't you / cry for / me, for I | come from / Ala- / bama / with my | banjo / on my / knee." + '\n\n' + T('(Beispiel – kann gelöscht werden)')
