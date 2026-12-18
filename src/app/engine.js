@@ -1467,11 +1467,13 @@
             const info = [], mpt = +song.mpt || 16, moff = (mpt - 14) * 0.35;
             const kl = keyLabel(song);
             if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
-            if (song.time && String(song.time).trim()) info.push(String(song.time).trim());
-            if (song.tempo) info.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
+            const left = [];
+            if (song.time && String(song.time).trim()) left.push(String(song.time).trim());
+            if (song.tempo) left.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
+            if (left.length) page.items.push(text(ML, ry + 6.3 + moff, left.join('  ·  '), 'AS', 'normal', mpt, GREY));
             if (info.length) page.items.push(text(ML + CW, ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
-            y = ry + ((info.length) ? 11 + moff : 5);
+            y = ry + ((info.length || left.length) ? 11 + moff : 5);
             if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
