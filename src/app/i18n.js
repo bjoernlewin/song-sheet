@@ -2220,7 +2220,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Turkey (Adana)",
 "Volkslied": "folk song",
-"um ": "c. "
+"um ": "c. ",
+"England": "England",
+"16. Jh.": "16th c."
 },
 "es": {
 "Deutschland": "Alemania",
@@ -2234,7 +2236,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Turquía (Adana)",
 "Volkslied": "canción popular",
-"um ": "h. "
+"um ": "h. ",
+"England": "Inglaterra",
+"16. Jh.": "s. XVI"
 },
 "fr": {
 "Deutschland": "Allemagne",
@@ -2248,7 +2252,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Turquie (Adana)",
 "Volkslied": "chant populaire",
-"um ": "vers "
+"um ": "vers ",
+"England": "Angleterre",
+"16. Jh.": "XVIe s."
 },
 "tr": {
 "Deutschland": "Almanya",
@@ -2262,7 +2268,9 @@ window.I18 = {
 "Portugal": "Portekiz",
 "Türkei (Adana)": "Türkiye (Adana)",
 "Volkslied": "halk türküsü",
-"um ": "yak. "
+"um ": "yak. ",
+"England": "İngiltere",
+"16. Jh.": "16. yy."
 },
 "pl": {
 "Deutschland": "Niemcy",
@@ -2276,7 +2284,9 @@ window.I18 = {
 "Portugal": "Portugalia",
 "Türkei (Adana)": "Turcja (Adana)",
 "Volkslied": "pieśń ludowa",
-"um ": "ok. "
+"um ": "ok. ",
+"England": "Anglia",
+"16. Jh.": "XVI w."
 },
 "uk": {
 "Deutschland": "Німеччина",
@@ -2290,7 +2300,9 @@ window.I18 = {
 "Portugal": "Португалія",
 "Türkei (Adana)": "Туреччина (Адана)",
 "Volkslied": "народна пісня",
-"um ": "бл. "
+"um ": "бл. ",
+"England": "Англія",
+"16. Jh.": "XVI ст."
 },
 "nl": {
 "Deutschland": "Duitsland",
@@ -2304,7 +2316,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Turkije (Adana)",
 "Volkslied": "volkslied",
-"um ": "ca. "
+"um ": "ca. ",
+"England": "Engeland",
+"16. Jh.": "16e eeuw"
 },
 "da": {
 "Deutschland": "Tyskland",
@@ -2318,7 +2332,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Tyrkiet (Adana)",
 "Volkslied": "folkesang",
-"um ": "ca. "
+"um ": "ca. ",
+"England": "England",
+"16. Jh.": "1500-tallet"
 },
 "pt": {
 "Deutschland": "Alemanha",
@@ -2332,7 +2348,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Turquia (Adana)",
 "Volkslied": "canção popular",
-"um ": "c. "
+"um ": "c. ",
+"England": "Inglaterra",
+"16. Jh.": "séc. XVI"
 },
 "sv": {
 "Deutschland": "Tyskland",
@@ -2346,7 +2364,9 @@ window.I18 = {
 "Portugal": "Portugal",
 "Türkei (Adana)": "Turkiet (Adana)",
 "Volkslied": "folkvisa",
-"um ": "ca "
+"um ": "ca ",
+"England": "England",
+"16. Jh.": "1500-talet"
 }
 }
 };

@@ -376,8 +376,10 @@ const WELT = [
   body: "[1.]\n[G]Noite de grande a[D]legria\nCami[G]nhava S. Jo[D]sé\nMais a sa[G]grada Ma[D]ria\n\n[Refrain]\n[G]Linda noite, linda [D]noite\n[G]Linda noite de [D]Natal\n[G]Linda noite, linda [D]noite\n[G]Linda noite de Na[G]tal\n\n[2.]\n[G]Caminhavam p'ra Be[D]lém\nPara [G]lá chegar de [D]dia\nMas [G]quando eles lá che[D]garam\nJá [G]toda a gente dor[D]mia" }),
  () => Object.assign(blank(), { title: 'Şu kışlanın kapısına', sub: 'Türkei (Adana), Volkslied', key: 'Am', notation: 'en', minor: 'm', diag: 'g',
   body: "[1.]\n[Am]Şu kışlanın ka[G]pısına\n[Am]Mail oldum ya[G]pısına\n[Am]Telli kurban bağ[G]layayım\n[Am]Asker yarin ka[G]pısına\n\n[Refrain]\n[C]Yüce dağlar ol[G]masaydı\n[C]Laleleri sol[G]masaydı\n[C]Ölüm Allah'ın em[G]ri de\n[Am]Şu ayrılık ol[G]masaydı[Am]" }),
+ () => Object.assign(blank(), { title: 'We Wish You a Merry Christmas', sub: 'England, 16. Jh.', lyr: 'Traditional', mus: 'Traditional', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[G]We wish you a merry [C]Christmas,\nwe [D]wish you a merry [G]Christmas,\nwe [Am]wish you a merry [D]Christmas\nand a [G]happy [D]New [G]Year.\n\n[Refrain]\n[G]Good tidings we [C]bring to [G]you and your [D]kin,\n[G]good tidings for [C]Christmas and a [D]happy New [G]Year.\n\n[2.]\n[G]Now bring us some [C]figgy pudding,\nnow [D]bring us some figgy [G]pudding,\nnow [Am]bring us some figgy [D]pudding\nand [G]bring it [D]right [G]here.\n\n[3.]\n[G]We won't go until we get [C]some,\nwe [D]won't go until we get [G]some,\nwe [Am]won't go until we get [D]some,\nso [G]bring it [D]right [G]here." }),
 ];
-const WELT_SPRACHE = ['sv', 'fr', 'es', 'pl', 'uk', 'da', 'nl', 'pt', 'tr'];
+const WELT_SPRACHE = ['sv', 'fr', 'es', 'pl', 'uk', 'da', 'nl', 'pt', 'tr', 'en'];
 const START_LIEDER = (() => { const a = WELT_SPRACHE.indexOf(LANG); const f = LANG === 'de' ? ALLE_JAHRE : () => Object.assign(ALLE_JAHRE(), { notation: 'en', minor: 'm' }); const r = [f, ...WELT]; if (a >= 0) r.unshift(r.splice(a + 1, 1)[0]); return r; })();
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
