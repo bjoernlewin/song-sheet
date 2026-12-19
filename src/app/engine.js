@@ -5,6 +5,7 @@
   const SERIES = {
     standard:    { name: 'Standard (Volkslieder, Pop)', tf: 'AS', ts: 'normal', col: [44, 61, 79],  sc: 1,   cf: 'AS',  cs: 'bold' },
     weihnachten: { name: 'Weihnachten',                 tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold' },
+    standard2:   { name: 'Standard 2 (Titel links, Angaben oben rechts)', tf: 'AS', ts: 'normal', col: [44, 61, 79], sc: 1, cf: 'AS', cs: 'bold', left: true, creditsTop: true },
     weihnachten2: { name: 'Weihnachten 2',               tf: 'AL', ts: 'normal', col: [125, 38, 38], sc: 1,   cf: 'AS',  cs: 'bold', left: true },
     kinder:      { name: 'Kinderlieder',                tf: 'BG', ts: 'normal', col: [217, 107, 28], sc: 1.1, cf: 'AS',  cs: 'bold' },
     jazz:        { name: 'Jazz / Real Book',            tf: 'LJT', ts: 'normal', col: [20, 20, 20],  sc: 1,   cf: 'LJC', cs: 'normal' }
@@ -1453,11 +1454,20 @@
 
       const DG = diagBlock(D, S, CW, ML, song, cp);
       // Angaben (Text, Musik, InterpretIn) stehen unten auf dem Blatt, immer in gleicher Größe (10 pt)
+      // Reihe „Standard 2“: Text und Melodie klein und grau oben rechts neben dem Titel (nur wenn sie neben den Titel passen, sonst unten wie sonst)
+      const topCred = (() => {
+        if (!S.creditsTop) return null;
+        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), en = LANG === 'en';
+        const ls = lw && mu && lw === mu ? [(en ? 'Words and music: ' : 'Text und Musik: ') + lw] : [lw && (en ? 'Words: ' : 'Text: ') + lw, mu && (en ? 'Music: ' : 'Musik: ') + mu].filter(Boolean);
+        if (!ls.length) return null;
+        const tt = tw(S.tf, S.ts, 28 * S.sc - 2, song.title || (en ? 'Untitled' : 'Ohne Titel')), cw = Math.max(...ls.map(t => tw('AS', 'normal', 9, t)));
+        return tt + cw + 8 <= CW ? ls : null;
+      })();
       const FOOT_PT = 10;
       const footLines = (() => {
         const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), ar = String(song.artist || '').trim(), en = LANG === 'en';
         const cr = lw && mu && lw === mu ? (en ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (en ? 'Words: ' : 'Text: ') + lw, mu && (en ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ');
-        const parts = [cr, ar && (en ? 'Performed by: ' : 'Interpretation: ') + ar].filter(Boolean);
+        const parts = [topCred ? null : cr, ar && (en ? 'Performed by: ' : 'Interpretation: ') + ar].filter(Boolean);
         if (!parts.length) return [];
         const one = parts.join(' · ');
         return tw('AS', 'normal', FOOT_PT, one) <= CW ? [one] : parts;
@@ -1472,6 +1482,7 @@
             const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + 28 * S.sc * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? undefined : 'center';
             page.items.push(text(tx, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, tal));
             let ry = ty + 2.6;
+            if (topCred) topCred.forEach((t, i) => page.items.push(text(ML + CW, ty - (topCred.length - 1 - i) * 3.9, t, 'AS', 'normal', 9, GREY, 'right')));
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
             const creditTxt = [lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(tx, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, tal)); ry += spt * MM * 1.2; }
