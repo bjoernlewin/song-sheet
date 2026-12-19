@@ -4371,10 +4371,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const dh = dl.length ? DH : 0;
             for (const p of ln.pieces) {
               if (p.chord != null) it.push(...chordRun(p.chord, ML + p.x, c * 0.95, cp, S, song).it);
-              if (showT && p.text.trim()) it.push(text(ML + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', lp));
+              if (showT && p.text.trim()) it.push(text(ML + p.x, (showT ? CR * LSF : CR) + dh + l * 0.95, p.text, 'AS', 'normal', lp));
             }
             placeDiags(it, dl, CR + 0.1, ML - 1, ML + CW);
-            blocks.push({ h: CR + dh + (showT ? l * 1.5 + LD : c * 0.45), it, sec: si });
+            blocks.push({ h: (showT ? CR * LSF : CR) + dh + (showT ? l * 1.5 + LD : c * 0.45), it, sec: si });
           }
           return;
         }
