@@ -2573,12 +2573,33 @@ function T(t, v) { let r = LANG === 'en' && EN_DICT[t] != null ? EN_DICT[t] : t;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const blank = () => ({ id: uid(), type: 'song', title: '', artist: '', key: '', tempo: '', capo: '', series: 'standard', orient: 'p', notation: 'de', minor: 'lower', size: 13, bars: 4, transpose: 0, body: '', images: {}, updated: Date.now() });
 const ALLE_JAHRE = () => Object.assign(blank(), {
-  title: 'Alle Jahre wieder', diag: 'g', lyr: 'Wilhelm Hey (1837)', mus: 'Friedrich Silcher (1842)', key: 'G', time: '4/4',
+  title: 'Alle Jahre wieder', sub: 'Deutschland, 1837', diag: 'g', lyr: 'Wilhelm Hey (1837)', mus: 'Friedrich Silcher (1842)', key: 'G', time: '4/4',
   body: "[Strophe 1]\n[G]Alle Jahre wie[D]der\n[G]kommt das [C]Christus[D]kind\n[G]auf die Erde [C]nieder,\n[G]wo wir [D]Menschen [G]sind.\n\n[Strophe 2]\n|[G]Kehrt mit [(D)]seinem |[G]Se[D]gen|\n|[e]ein in [a]jedes |[D]Haus, |\n|[G]geht auf [(C)]al[G]len |[C]Wegen |\n|[G]mit uns [D]ein [D7]und |[G]aus.|\n\n[Strophe 3]\n|G - - - | G - D/F# - | e - F - | D - - - | G - - - | C - - - | G - D7 - |G - - - |.\n> Ist / ;auch /mir /zur |Sei-/ /te |still /und /un- /er- |kannt, |dass /es /treu /mich |lei- / /te |an /der /lie/ben | Hand."
 });
+
+// Weltweite Start-Lieder (alle gemeinfrei: Volkslieder oder Urheber seit über 70 Jahren tot); Akkorde sind schlichte Vorschläge
+const WELT = [
+ () => Object.assign(blank(), { title: 'Jul, jul, strålande jul', sub: 'Schweden, 1921', lyr: 'Edvard Evers', mus: 'Gustaf Nordqvist', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[G]Jul, jul, strålande [D]jul, glans över [G]vita sko[D]gar,\n[G]himmelens [C]kronor med [G]gnistrande [D]ljus,\n[G]glimmande [C]bågar i [G]alla Guds [D]hus,\n[Em]psalm, som är [C]sjungen från [G]tid till [D]tid,\n[G]eviga [C]längtan till [D]ljus och [G]frid!\n[G]Jul, jul, strål[D]ande jul: [C]glans över [D]vita [G]skogar!" }),
+ () => Object.assign(blank(), { title: 'Il est né, le divin Enfant', sub: 'Frankreich, 1862', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[Refrain]\nIl est [G]né, le di[D]vin En[G]fant,\nJouez [C]hautbois, ré[D]sonnez mu[G]settes;\nIl est [G]né, le di[D]vin En[G]fant,\nChantons [C]tous son avè[D]nement[G]!\n\n[1.]\nDepuis [G]plus de quatre [D]mille [G]ans\nNous le pro[C]mettaient les pro[D]phètes;\nDepuis [G]plus de quatre [D]mille [G]ans\nNous at[C]tendions cet [D]heureux [G]temps." }),
+ () => Object.assign(blank(), { title: 'Campana sobre campana', sub: 'Spanien (Andalusien), Volkslied', key: 'Am', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[Am]Campana sobre cam[E7]pana,\ny sobre cam[Am]pana una;\na[Dm]sómate a la ven[E7]tana,\nverás al ni[Am]ño en la cuna.\n\n[Refrain]\n[Am]Belén, campa[G]nas de Be[C]lén,\nque los [Dm]ángeles to[E7]can;\n¿qué [Am]nuevas me tra[E7]éis? [Am]" }),
+ () => Object.assign(blank(), { title: 'Bóg się rodzi', sub: 'Polen, 1792', lyr: 'Franciszek Karpiński', key: 'D', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[D]Bóg się ro[A]dzi, moc tru[D]chleje,\nPan nie[G]biosów obna[A]żony;\n[D]Ogień krzepnie, [A]blask ciem[D]nieje,\nMa gra[G]nice nieskoń[A]czony;\n[D]Wzgardzony, [G]okryty [D]chwałą,\n[Bm]Śmiertelny [E]Król nad [A]wiekami;\nA [D]Słowo [A]ciałem się [D]stało\nI [G]mieszkało mię[A]dzy na[D]mi." }),
+ () => Object.assign(blank(), { title: 'Щедрик', sub: 'Ukraine, 1916', mus: 'Mykola Leontovych', key: 'Gm', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[Gm]Щедрик, щедрик, [D]щедрівочка,\n[Gm]Прилетіла [D]ластівочка,\n[Gm]Стала собі [D]щебетати,\n[Gm]Господаря [D]викликати:\n[Gm]Вийди, вийди, [D]господарю,\n[Gm]Подивися [D]на кошару,\n[Gm]Там овечки [D]покотились,\n[Gm]А ягнички [D]народились.\n[Gm]Щедрик, щедрик, [D]щедрівочка,\n[Gm]Прилетіла [D]ласті[Gm]вочка." }),
+ () => Object.assign(blank(), { title: 'Højt fra træets grønne top', sub: 'Dänemark, 1847', lyr: 'Peter Faber', mus: 'Emil Horneman', key: 'D', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[D]Højt fra træets [A]grønne [D]top\n[G]stråler [D]ju[A]le[D]glansen,\n[A]spillemand, spil [E]lystigt [A]op,\nnu be[E7]gynder [A]dansen.\n[G]Læg nu smukt din [D]hånd i [A]min,\n[C]ikke [G]rør' ved [D]den ro[G]sin!\n[D]Først skal [G]træet [A]vises,\n[G]siden [Em]skal det [A7]spi[D]ses." }),
+ () => Object.assign(blank(), { title: 'Linda noite de Natal', sub: 'Portugal, Volkslied', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[G]Noite de grande a[D]legria\nCami[G]nhava S. Jo[D]sé\nMais a sa[G]grada Ma[D]ria\n\n[Refrain]\n[G]Linda noite, linda [D]noite\n[G]Linda noite de [D]Natal\n[G]Linda noite, linda [D]noite\n[G]Linda noite de Na[G]tal\n\n[2.]\n[G]Caminhavam p'ra Be[D]lém\nPara [G]lá chegar de [D]dia\nMas [G]quando eles lá che[D]garam\nJá [G]toda a gente dor[D]mia" }),
+ () => Object.assign(blank(), { title: 'Şu kışlanın kapısına', sub: 'Türkei (Adana), Volkslied', key: 'Am', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[Am]Şu kışlanın ka[G]pısına\n[Am]Mail oldum ya[G]pısına\n[Am]Telli kurban bağ[G]layayım\n[Am]Asker yarin ka[G]pısına\n\n[Refrain]\n[C]Yüce dağlar ol[G]masaydı\n[C]Laleleri sol[G]masaydı\n[C]Ölüm Allah'ın em[G]ri de\n[Am]Şu ayrılık ol[G]masaydı[Am]" }),
+];
+const START_LIEDER = [ALLE_JAHRE, ...WELT];
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
-if (!Object.keys(state.songs).length) { const a = ALLE_JAHRE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }
+if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];

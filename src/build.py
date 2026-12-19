@@ -19,7 +19,7 @@ def sub(s, rep):
         assert s.count(a) == 1, a
         s = s.replace(a, b)
     return s
-FIRST = "if (!Object.keys(state.songs).length) { const c = ALLE_JAHRE(); state.songs[c.id] = c; state.cur = c.id; }"
+FIRST = "if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }"
 FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
 SCORM = """<script>
 /* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */
@@ -47,7 +47,7 @@ os.makedirs(f'{GH}/kurs', exist_ok=True)
 open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Bandkurs'))
 
 # Öffentliche Fassung: ohne Kursliste, eigener Speicher, Easy
-FIRST_PUB = "if (!Object.keys(state.songs).length) { const a = ALLE_JAHRE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+FIRST_PUB = "if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }"
 pub = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.public.v1';"), (FIRST, FIRST_PUB), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
                 ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
                 ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
