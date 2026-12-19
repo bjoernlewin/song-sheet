@@ -359,7 +359,8 @@ window.I18 = {
 "im Browser gespeichert": "saved in the browser",
 "verbinde …": "connecting …",
 "Abgleich noch nicht erreichbar": "sync not reachable yet",
-"auf allen Geräten": "on all devices"
+"auf allen Geräten": "on all devices",
+"Zeilenabstand": "Line spacing"
 },
 "es": {
 "(Beispiel – kann gelöscht werden)": "(Ejemplo – se puede borrar)",
@@ -563,7 +564,8 @@ window.I18 = {
 "im Browser gespeichert": "guardado en el navegador",
 "verbinde …": "conectando …",
 "Abgleich noch nicht erreichbar": "la sincronización aún no está disponible",
-"auf allen Geräten": "en todos los dispositivos"
+"auf allen Geräten": "en todos los dispositivos",
+"Zeilenabstand": "Interlineado"
 },
 "fr": {
 "(Beispiel – kann gelöscht werden)": "(Exemple – peut être supprimé)",
@@ -767,7 +769,8 @@ window.I18 = {
 "im Browser gespeichert": "enregistré dans le navigateur",
 "verbinde …": "connexion …",
 "Abgleich noch nicht erreichbar": "synchronisation pas encore disponible",
-"auf allen Geräten": "sur tous les appareils"
+"auf allen Geräten": "sur tous les appareils",
+"Zeilenabstand": "Interligne"
 },
 "tr": {
 "(Beispiel – kann gelöscht werden)": "(Örnek – silinebilir)",
@@ -971,7 +974,8 @@ window.I18 = {
 "im Browser gespeichert": "tarayıcıda kaydedildi",
 "verbinde …": "bağlanıyor …",
 "Abgleich noch nicht erreichbar": "eşitleme henüz ulaşılamıyor",
-"auf allen Geräten": "tüm cihazlarda"
+"auf allen Geräten": "tüm cihazlarda",
+"Zeilenabstand": "Satır aralığı"
 },
 "pl": {
 "(Beispiel – kann gelöscht werden)": "(Przykład – można usunąć)",
@@ -1175,7 +1179,8 @@ window.I18 = {
 "im Browser gespeichert": "zapisano w przeglądarce",
 "verbinde …": "łączenie …",
 "Abgleich noch nicht erreichbar": "synchronizacja jeszcze niedostępna",
-"auf allen Geräten": "na wszystkich urządzeniach"
+"auf allen Geräten": "na wszystkich urządzeniach",
+"Zeilenabstand": "Odstęp między wierszami"
 },
 "uk": {
 "(Beispiel – kann gelöscht werden)": "(Приклад – можна видалити)",
@@ -1379,7 +1384,8 @@ window.I18 = {
 "im Browser gespeichert": "збережено в браузері",
 "verbinde …": "з’єднання …",
 "Abgleich noch nicht erreichbar": "синхронізація ще недоступна",
-"auf allen Geräten": "на всіх пристроях"
+"auf allen Geräten": "на всіх пристроях",
+"Zeilenabstand": "Міжрядковий інтервал"
 },
 "nl": {
 "(Beispiel – kann gelöscht werden)": "(Voorbeeld – kan worden verwijderd)",
@@ -1583,7 +1589,8 @@ window.I18 = {
 "im Browser gespeichert": "in de browser opgeslagen",
 "verbinde …": "verbinden …",
 "Abgleich noch nicht erreichbar": "synchronisatie nog niet bereikbaar",
-"auf allen Geräten": "op alle apparaten"
+"auf allen Geräten": "op alle apparaten",
+"Zeilenabstand": "Regelafstand"
 },
 "da": {
 "(Beispiel – kann gelöscht werden)": "(Eksempel – kan slettes)",
@@ -1787,7 +1794,8 @@ window.I18 = {
 "im Browser gespeichert": "gemt i browseren",
 "verbinde …": "forbinder …",
 "Abgleich noch nicht erreichbar": "synkronisering endnu ikke tilgængelig",
-"auf allen Geräten": "på alle enheder"
+"auf allen Geräten": "på alle enheder",
+"Zeilenabstand": "Linjeafstand"
 },
 "pt": {
 "(Beispiel – kann gelöscht werden)": "(Exemplo – pode ser apagado)",
@@ -1991,7 +1999,8 @@ window.I18 = {
 "im Browser gespeichert": "guardado no navegador",
 "verbinde …": "a ligar …",
 "Abgleich noch nicht erreichbar": "sincronização ainda indisponível",
-"auf allen Geräten": "em todos os dispositivos"
+"auf allen Geräten": "em todos os dispositivos",
+"Zeilenabstand": "Espaçamento entre linhas"
 },
 "sv": {
 "(Beispiel – kann gelöscht werden)": "(Exempel – kan raderas)",
@@ -2195,7 +2204,8 @@ window.I18 = {
 "im Browser gespeichert": "sparad i webbläsaren",
 "verbinde …": "ansluter …",
 "Abgleich noch nicht erreichbar": "synkronisering ännu inte nåbar",
-"auf allen Geräten": "på alla enheter"
+"auf allen Geräten": "på alla enheter",
+"Zeilenabstand": "Radavstånd"
 },
 "sub": {
 "en": {

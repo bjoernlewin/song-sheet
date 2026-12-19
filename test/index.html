@@ -159,6 +159,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
       <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+      <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
       <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
       <label>Design<select id="fSeries"></select></label>
       <label class="wide">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
@@ -1085,7 +1086,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "saved in the browser",
 "verbinde …": "connecting …",
 "Abgleich noch nicht erreichbar": "sync not reachable yet",
-"auf allen Geräten": "on all devices"
+"auf allen Geräten": "on all devices",
+"Zeilenabstand": "Line spacing"
 },
 "es": {
 "(Beispiel – kann gelöscht werden)": "(Ejemplo – se puede borrar)",
@@ -1289,7 +1291,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "guardado en el navegador",
 "verbinde …": "conectando …",
 "Abgleich noch nicht erreichbar": "la sincronización aún no está disponible",
-"auf allen Geräten": "en todos los dispositivos"
+"auf allen Geräten": "en todos los dispositivos",
+"Zeilenabstand": "Interlineado"
 },
 "fr": {
 "(Beispiel – kann gelöscht werden)": "(Exemple – peut être supprimé)",
@@ -1493,7 +1496,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "enregistré dans le navigateur",
 "verbinde …": "connexion …",
 "Abgleich noch nicht erreichbar": "synchronisation pas encore disponible",
-"auf allen Geräten": "sur tous les appareils"
+"auf allen Geräten": "sur tous les appareils",
+"Zeilenabstand": "Interligne"
 },
 "tr": {
 "(Beispiel – kann gelöscht werden)": "(Örnek – silinebilir)",
@@ -1697,7 +1701,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "tarayıcıda kaydedildi",
 "verbinde …": "bağlanıyor …",
 "Abgleich noch nicht erreichbar": "eşitleme henüz ulaşılamıyor",
-"auf allen Geräten": "tüm cihazlarda"
+"auf allen Geräten": "tüm cihazlarda",
+"Zeilenabstand": "Satır aralığı"
 },
 "pl": {
 "(Beispiel – kann gelöscht werden)": "(Przykład – można usunąć)",
@@ -1901,7 +1906,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "zapisano w przeglądarce",
 "verbinde …": "łączenie …",
 "Abgleich noch nicht erreichbar": "synchronizacja jeszcze niedostępna",
-"auf allen Geräten": "na wszystkich urządzeniach"
+"auf allen Geräten": "na wszystkich urządzeniach",
+"Zeilenabstand": "Odstęp między wierszami"
 },
 "uk": {
 "(Beispiel – kann gelöscht werden)": "(Приклад – можна видалити)",
@@ -2105,7 +2111,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "збережено в браузері",
 "verbinde …": "з’єднання …",
 "Abgleich noch nicht erreichbar": "синхронізація ще недоступна",
-"auf allen Geräten": "на всіх пристроях"
+"auf allen Geräten": "на всіх пристроях",
+"Zeilenabstand": "Міжрядковий інтервал"
 },
 "nl": {
 "(Beispiel – kann gelöscht werden)": "(Voorbeeld – kan worden verwijderd)",
@@ -2309,7 +2316,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "in de browser opgeslagen",
 "verbinde …": "verbinden …",
 "Abgleich noch nicht erreichbar": "synchronisatie nog niet bereikbaar",
-"auf allen Geräten": "op alle apparaten"
+"auf allen Geräten": "op alle apparaten",
+"Zeilenabstand": "Regelafstand"
 },
 "da": {
 "(Beispiel – kann gelöscht werden)": "(Eksempel – kan slettes)",
@@ -2513,7 +2521,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "gemt i browseren",
 "verbinde …": "forbinder …",
 "Abgleich noch nicht erreichbar": "synkronisering endnu ikke tilgængelig",
-"auf allen Geräten": "på alle enheder"
+"auf allen Geräten": "på alle enheder",
+"Zeilenabstand": "Linjeafstand"
 },
 "pt": {
 "(Beispiel – kann gelöscht werden)": "(Exemplo – pode ser apagado)",
@@ -2717,7 +2726,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "guardado no navegador",
 "verbinde …": "a ligar …",
 "Abgleich noch nicht erreichbar": "sincronização ainda indisponível",
-"auf allen Geräten": "em todos os dispositivos"
+"auf allen Geräten": "em todos os dispositivos",
+"Zeilenabstand": "Espaçamento entre linhas"
 },
 "sv": {
 "(Beispiel – kann gelöscht werden)": "(Exempel – kan raderas)",
@@ -2921,7 +2931,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "im Browser gespeichert": "sparad i webbläsaren",
 "verbinde …": "ansluter …",
 "Abgleich noch nicht erreichbar": "synkronisering ännu inte nåbar",
-"auf allen Geräten": "på alla enheter"
+"auf allen Geräten": "på alla enheter",
+"Zeilenabstand": "Radavstånd"
 },
 "sub": {
 "en": {
@@ -4140,6 +4151,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const ML = 22, MR = 15, MT = 13, MB = 12, CW = W - ML - MR;
       const lp = +song.size || 13, cp = lp * 0.96;
       const l = lp * MM, c = cp * MM;
+      const LSF = Math.min(3, Math.max(0.6, (+song.ls || 1.15) / 1.15)), LD = l * 1.42 * (LSF - 1);
       const D = diagData(song), DI = D && D.inline ? D : null;
       let N = DI && DI.mode !== 'g' ? 2 : Math.max(1, +song.bars || 4); const V = song.view === 'cdiag' ? 'chords' : (song.view || '');
       const pts0 = { lp, cp };
@@ -4345,11 +4357,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (r.type === 'text') {
           if (!showT) return;
           const lines = layoutSegs([{ chord: null, text: r.text }], 0, CW, pts, S, song, true);
-          for (const ln of lines) blocks.push({ h: l * 1.42, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si });
+          for (const ln of lines) blocks.push({ h: l * 1.42 + LD, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si });
           return;
         }
         if (r.type === 'chords') {
-          if (!showC) { const t = r.segs.map(x => x.text).join(''); if (!t.trim()) return; const lines = layoutSegs([{ chord: null, text: t }], 0, CW, pts, S, song, true); for (const ln of lines) blocks.push({ h: l * 1.42, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si }); return; }
+          if (!showC) { const t = r.segs.map(x => x.text).join(''); if (!t.trim()) return; const lines = layoutSegs([{ chord: null, text: t }], 0, CW, pts, S, song, true); for (const ln of lines) blocks.push({ h: l * 1.42 + LD, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si }); return; }
           let dres = null;
           if (DI) { const ns = new Set(); for (const sg of r.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) ns.add(nm); } if (ns.size) dres = { names: ns, w: DW, every: EVERY }; }
           const lines = layoutSegs(r.segs, 0, CW, pts, S, song, true, dres);
@@ -4362,7 +4374,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               if (showT && p.text.trim()) it.push(text(ML + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', lp));
             }
             placeDiags(it, dl, CR + 0.1, ML - 1, ML + CW);
-            blocks.push({ h: CR + dh + (showT ? l * 1.5 : c * 0.45), it, sec: si });
+            blocks.push({ h: CR + dh + (showT ? l * 1.5 + LD : c * 0.45), it, sec: si });
           }
           return;
         }
@@ -4522,7 +4534,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // Überschriften ohne Inhalt (z. B. Intro in „nur Text“) weglassen
       const kept = blocks.filter((b, i) => { if (!b.head) return true; if (!srcFull[b.sec]) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
       // führende/doppelte Leerzeilen weg
-      const B = kept.filter((b, i) => !(b.blank && (i === 0 || kept[i - 1].blank)));
+      const B = kept.filter((b, i) => !(b.blank && i === 0)).map((b, i, a) => b.blank && i > 0 && a[i - 1].blank ? Object.assign({}, b, { h: l * 1.42 + LD }) : b);
 
       const DG = diagBlock(D, S, CW, ML, song, cp);
       // Angaben (Text, Musik, InterpretIn) stehen unten auf dem Blatt, immer in gleicher Größe (10 pt)
@@ -4936,7 +4948,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
 function updOff() {
   const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
