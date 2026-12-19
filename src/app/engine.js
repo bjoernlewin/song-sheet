@@ -17,6 +17,9 @@
   let LANG = 'de';
   function setLang(l) { LANG = l === 'en' ? 'en' : 'de'; }
   const INK = [20, 20, 20], GREY = [95, 95, 95], LIGHT = [150, 150, 150];
+  // Zierschriften (Kinder, Jazz) enthalten nur westeuropäische Zeichen: bei anderen Zeichen (z. B. Polnisch, Türkisch, Ukrainisch) steht die Standardschrift
+  const NARROW = { BG: 1, LJT: 1, LJC: 1 }, wideCh = s => /[^\u0000-\u00ff\u2000-\u206f]/.test(s);
+  const famOf = (f, s) => (NARROW[f] && wideCh(String(s))) ? 'AS' : f;
 
   function registerFonts(doc, F) {
     for (const [k, fam, st] of FONTFILES) {
@@ -449,7 +452,7 @@
 
   // ---------- Layout ----------
   function makeEngine(measureDoc) {
-    const tw = (f, st, pt, s) => { measureDoc.setFont(f, st); measureDoc.setFontSize(pt); return measureDoc.getTextWidth(s); };
+    const tw = (f, st, pt, s) => { measureDoc.setFont(famOf(f, s), st); measureDoc.setFontSize(pt); return measureDoc.getTextWidth(s); };
 
     function chordRun(tok, x, y, pt, S, song) {
       // gibt Items und Breite zurück; y = Grundlinie
@@ -1154,7 +1157,7 @@
 
       const blocks = []; // {h, it:[] relativ, keep, sec, head}
       const pts = { lp, cp };
-      const text = (x, y, s, f, st, pt, col, al) => ({ t: 'text', x, y, s, f, st, pt, col: col || INK, al });
+      const text = (x, y, s, f, st, pt, col, al) => ({ t: 'text', x, y, s, f: famOf(f, s), st, pt, col: col || INK, al });
       const vline = (x, y1, y2, w) => ({ t: 'line', x1: x, y1, x2: x, y2, w: w || 0.22, col: [60, 60, 60] });
 
       function barSep(it, kind, x, y1, y2, dspan) {
