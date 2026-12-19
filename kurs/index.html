@@ -142,10 +142,10 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label class="wide">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
       <label>Text (Autor/in)<input id="fLyr" autocomplete="off"></label>
       <label>Musik (Komponist/in)<input id="fMus" autocomplete="off"></label>
-      <label class="plus">InterpretIn<input id="fArtist" autocomplete="off"></label>
       <label>Tonart (Original)<input id="fKey" autocomplete="off" placeholder="z. B. D oder h"></label>
-      <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
       <label>Tempo<input id="fTempo" autocomplete="off" inputmode="numeric" placeholder="105"></label>
+      <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
+      <label class="plus">InterpretIn<input id="fArtist" autocomplete="off"></label>
       <label class="plus">Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
       <label class="plus">Größe Infos<select id="fMpt"><option>10</option><option>12</option><option value="">14 (Standard)</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label>
     </div>
@@ -4378,10 +4378,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             const dh = dl.length ? DH : 0;
             for (const p of ln.pieces) {
               if (p.chord != null) it.push(...chordRun(p.chord, ML + p.x, c * 0.95, cp, S, song).it);
-              if (showT && p.text.trim()) it.push(text(ML + p.x, (showT ? CR * LSF : CR) + dh + l * 0.95, p.text, 'AS', 'normal', lp));
+              if (showT && p.text.trim()) it.push(text(ML + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', lp));
             }
             placeDiags(it, dl, CR + 0.1, ML - 1, ML + CW);
-            blocks.push({ h: (showT ? CR * LSF : CR) + dh + (showT ? l * 1.5 + LD : c * 0.45), it, sec: si });
+            blocks.push({ h: CR + dh + (showT ? l * 1.5 + LD : c * 0.45), it, sec: si });
           }
           return;
         }
