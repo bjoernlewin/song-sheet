@@ -15,7 +15,9 @@
     ['ljc', 'LJC', 'normal'], ['sym', 'SYM', 'normal'], ['brav', 'MUS', 'normal'] // Bravura (SIL OFL), Ausschnitt
   ];
   let LANG = 'de';
-  function setLang(l) { LANG = l === 'en' ? 'en' : 'de'; }
+  const LB0 = { lyr: 'Text: ', mus: 'Musik: ', both: 'Text und Musik: ', perf: 'Interpretation: ', none: 'Ohne Titel', im: ['[Bild ', ' fehlt]'] };
+  let LB = LB0;
+  function setLang(l, lab) { LANG = l || 'de'; LB = lab || LB0; }
   const INK = [20, 20, 20], GREY = [95, 95, 95], LIGHT = [150, 150, 150];
   // Zierschriften (Kinder, Jazz) enthalten nur westeuropäische Zeichen: bei anderen Zeichen (z. B. Polnisch, Türkisch, Ukrainisch) steht die Standardschrift
   const NARROW = { BG: 1, LJT: 1, LJC: 1 }, wideCh = s => /[^\u0000-\u00ff\u2000-\u206f]/.test(s);
@@ -1265,7 +1267,7 @@
         }
         if (r.type === 'img') {
           const im = imgs[r.n];
-          if (!im || !im.src) { blocks.push({ h: l * 1.3, it: [text(ML, l, LANG === 'en' ? '[Image ' + r.n + ' missing]' : '[Bild ' + r.n + ' fehlt]', 'AS', 'italic', lp * 0.9, LIGHT)], sec: si }); return; }
+          if (!im || !im.src) { blocks.push({ h: l * 1.3, it: [text(ML, l, LB.im[0] + r.n + LB.im[1], 'AS', 'italic', lp * 0.9, LIGHT)], sec: si }); return; }
           let w = Math.min(CW, (im.w || 1000) / 6.5), h = w * (im.h || 300) / (im.w || 1000);
           if (h > 70) { w = w * 70 / h; h = 70; }
           blocks.push({ h: h + 2.5, it: [{ t: 'img', x: ML + (CW - w) / 2, y: 0.8, w, h, src: im.src }], sec: si });
@@ -1458,9 +1460,9 @@
       // Angaben (Text, Musik, InterpretIn) stehen unten auf dem Blatt, immer in gleicher Größe (10 pt)
       const FOOT_PT = 10;
       const footLines = (() => {
-        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), ar = String(song.artist || '').trim(), en = LANG === 'en';
-        const cr = lw && mu && lw === mu ? (en ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (en ? 'Words: ' : 'Text: ') + lw, mu && (en ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ');
-        const parts = [cr, ar && (en ? 'Performed by: ' : 'Interpretation: ') + ar].filter(Boolean);
+        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), ar = String(song.artist || '').trim();
+        const cr = lw && mu && lw === mu ? LB.both + lw : [lw && LB.lyr + lw, mu && LB.mus + mu].filter(Boolean).join(' · ');
+        const parts = [cr, ar && LB.perf + ar].filter(Boolean);
         if (!parts.length) return [];
         const one = parts.join(' · ');
         return tw('AS', 'normal', FOOT_PT, one) <= CW ? [one] : parts;
@@ -1473,10 +1475,10 @@
           page = { items: [], W, H }; pages.push(page);
           if (first) {
             const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + 28 * S.sc * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? undefined : 'center';
-            page.items.push(text(tx, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, tal));
+            page.items.push(text(tx, ty, song.title || LB.none, S.tf, S.ts, tpt, S.col, tal));
             let ry = ty + 2.6;
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
-            const creditTxt = [lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+            const creditTxt = [lw && mu && lw === mu ? LB.both + lw : [lw && LB.lyr + lw, mu && LB.mus + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(tx, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, tal)); ry += spt * MM * 1.2; }
             if (!S.left) page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
             const info = [], mpt = +song.mpt || 14, moff = (mpt - 14) * 0.35;

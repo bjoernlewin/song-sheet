@@ -11,7 +11,7 @@ def inline(m):
     assert '</script' not in js.lower()
     return '<script>' + js + '</script>'
 off = re.sub(r'<script src="([^"]+)"></script>', inline, src)
-assert all(f'<script src="{n}"></script>' not in off for n in ('jspdf.umd.min.js', 'fonts.js', 'engine.js'))
+assert all(f'<script src="{n}"></script>' not in off for n in ('jspdf.umd.min.js', 'fonts.js', 'i18n.js', 'engine.js'))
 open(f'{DIST}/Liedblatt offline.html', 'w', encoding='utf-8').write(off)
 
 def sub(s, rep):
@@ -20,7 +20,7 @@ def sub(s, rep):
         s = s.replace(a, b)
     return s
 FIRST = "if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }"
-FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG !== 'de') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
 SCORM = """<script>
 /* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */
 (function(){try{var w=window,api=null,n=0;while(w&&!api&&n<10){if(w.API)api=w.API;else if(w.opener&&w.opener.API)api=w.opener.API;w=(w.parent&&w.parent!==w)?w.parent:null;n++;}
