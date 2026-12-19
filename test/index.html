@@ -5221,9 +5221,10 @@ function subLand(sub, to) {
   for (const [loc, k] of pairs) { if (r.includes(loc)) { const m = '\u0001' + mk.length + '\u0002'; mk.push(k); r = r.split(loc).join(m); } }
   return r.replace(/\u0001(\d+)\u0002/g, (_, i) => tgt[mk[+i]]);
 }
+function landSongs() { let ch = false; for (const id in state.songs) { const c = state.songs[id]; if (c.sub && /^[^,]+, ([0-9]{4}|[^,]+)$/.test(c.sub)) { const n = subLand(c.sub, LANG); if (n !== c.sub) { c.sub = n; ch = true; } } } return ch; }
 function applyLang(l) {
   LANG = LANG_CODES.includes(l) ? l : 'en';
-  { let ch = false; for (const id in state.songs) { const c = state.songs[id]; if (c.sub && /^[^,]+, ([0-9]{4}|[^,]+)$/.test(c.sub)) { const n = subLand(c.sub, LANG); if (n !== c.sub) { c.sub = n; ch = true; } } } if (ch) { try { saveLocal(); loadForm(); } catch (e) { } } }
+  if (landSongs()) { try { saveLocal(); loadForm(); } catch (e) { } }
   const D = LANG === 'de' ? null : I18[LANG], tr = k => D && D[k] != null ? D[k] : EN_DICT[k];
   document.documentElement.lang = LANG; document.body.classList.toggle('lang-en', LANG !== 'de');
   for (const x of I18N.txt) x.n.nodeValue = LANG === 'de' ? x.de : x.de.replace(x.t, () => tr(x.t));
@@ -5342,6 +5343,7 @@ var lastStatus = ''; function setStatus(m) { lastStatus = m; $('status').textCon
         if (first) { for (const [k, l] of Object.entries(state.songs)) if (!remote[k] || (l.updated || 0) > (remote[k].updated || 0)) { pushRemote(l); for (const n of Object.keys(l.images || {})) if (l.images[n].src) pushImage(l, n); } first = false; }
         setStatus('auf allen Geräten');
       }
+      if (landSongs()) changed = true;
       if (changed) { saveLocal(); renderList(); const active = document.activeElement && document.activeElement.closest && document.activeElement.closest('#ed'); if (!active) loadForm(); else schedule(200); }
     }, () => { clearTimeout(timer); setStatus('nur auf diesem Gerät'); });
     IMGCOL.onSnapshot(snap => {
