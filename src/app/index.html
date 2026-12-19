@@ -698,8 +698,20 @@ const I18N = { txt: [], att: [] };
   for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN_DICT[t] != null && !skip(n.parentElement)) I18N.txt.push({ n, de: n.nodeValue, t }); }
   for (const el of document.body.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const v = el.getAttribute(a); if (v && EN_DICT[v] != null && !skip(el)) I18N.att.push({ el, a, de: v }); }
 })();
+// Länder- und Herkunftsangaben der Start-Lieder in die gewählte Sprache umsetzen
+function subLand(sub, to) {
+  const de = Object.keys(I18.sub.en), tgt = to === 'de' ? Object.fromEntries(de.map(k => [k, k])) : I18.sub[to];
+  if (!tgt) return sub;
+  const pairs = [];
+  for (const L of ['de', ...Object.keys(I18.sub)]) for (const k of de) pairs.push([L === 'de' ? k : I18.sub[L][k], k]);
+  pairs.sort((a, b) => b[0].length - a[0].length);
+  let r = sub; const mk = [];
+  for (const [loc, k] of pairs) { if (r.includes(loc)) { const m = '\u0001' + mk.length + '\u0002'; mk.push(k); r = r.split(loc).join(m); } }
+  return r.replace(/\u0001(\d+)\u0002/g, (_, i) => tgt[mk[+i]]);
+}
 function applyLang(l) {
   LANG = LANG_CODES.includes(l) ? l : 'en';
+  { let ch = false; for (const id in state.songs) { const c = state.songs[id]; if (c.sub && /^[^,]+, ([0-9]{4}|[^,]+)$/.test(c.sub)) { const n = subLand(c.sub, LANG); if (n !== c.sub) { c.sub = n; ch = true; } } } if (ch) { try { saveLocal(); loadForm(); } catch (e) { } } }
   const D = LANG === 'de' ? null : I18[LANG], tr = k => D && D[k] != null ? D[k] : EN_DICT[k];
   document.documentElement.lang = LANG; document.body.classList.toggle('lang-en', LANG !== 'de');
   for (const x of I18N.txt) x.n.nodeValue = LANG === 'de' ? x.de : x.de.replace(x.t, () => tr(x.t));
