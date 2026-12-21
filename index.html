@@ -32,6 +32,10 @@ html.xmas .credit::before{content:"";display:block;width:60px;height:20px;margin
 const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';
 function xmasOn() { let v = null; try { const q = new URLSearchParams(location.search).get('xmas'); if (q === '0' || q === '1') localStorage.setItem(XMAS_KEY, q); v = localStorage.getItem(XMAS_KEY); } catch (e) { } return v === null ? XMAS_DEFAULT : v === '1'; }
 document.documentElement.classList.toggle('xmas', xmasOn());
+/* Hell/Dunkel: Auto (Geräteeinstellung), Hell, Dunkel – wird im Browser gemerkt */
+const THEME_KEY = 'liedblatt.theme';
+function setTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon-32.png">
@@ -77,6 +81,7 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
   <button id="mConv">Aus Word umwandeln …</button>
   <button id="mCopy">ChordPro-Text kopieren</button>
   <button id="mDup">Lied duplizieren</button>
+  <button id="mTheme">Darstellung: Auto / Hell / Dunkel</button>
   <button id="mXmas">Weihnachtslook an/aus</button>
   <button id="mXml">MusicXML speichern (Noten)</button>
   <button id="mBackup">Sicherung speichern (alle Lieder)</button>
@@ -2549,7 +2554,7 @@ const EN_DICT = {
   'Liedblatt': 'Song Sheet', '☰ Lieder': '☰ Songs', 'Neu': 'New', 'Liederliste ein- oder ausblenden': 'Show or hide song list',
   'Ansicht der Eingabemaske': 'Editor view', 'Einfache Maske: Text mit Akkorden und Takten': 'Simple editor: lyrics with chords and bars',
   'Volle Maske: Raster, Taktarten, Designs': 'Full editor: grids, time signatures, designs', 'Im eigenen Fenster öffnen ↗': 'Open in its own window ↗', 'Mehr …': 'More …',
-  'Aus Word umwandeln …': 'Convert from Word …', 'ChordPro-Text kopieren': 'Copy ChordPro text', 'Lied duplizieren': 'Duplicate song', 'Weihnachtslook an/aus': 'Christmas look on/off',
+  'Aus Word umwandeln …': 'Convert from Word …', 'ChordPro-Text kopieren': 'Copy ChordPro text', 'Lied duplizieren': 'Duplicate song', 'Weihnachtslook an/aus': 'Christmas look on/off', 'Darstellung: Auto / Hell / Dunkel': 'Appearance: Auto / Light / Dark', 'Darstellung': 'Appearance', 'Hell': 'Light', 'Dunkel': 'Dark',
   'Sicherung speichern (alle Lieder)': 'Save backup (all songs)', 'Kursliste-Datei speichern': 'Save course list file',
   'Sicherung oder ChordPro laden …': 'Load backup or ChordPro …', 'Hilfe': 'Help', 'Lied löschen': 'Delete song',
   'Suchen …': 'Search …', 'Lieder durchsuchen': 'Search songs', 'Text': 'Lyrics', 'Vorschau': 'Preview',
@@ -2899,6 +2904,7 @@ function fromChordPro(txt, fname) {
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
 $('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG === 'en') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
 $('mXmas').onclick = () => { $('menu').classList.remove('on'); const on = !document.documentElement.classList.contains('xmas'); document.documentElement.classList.toggle('xmas', on); try { localStorage.setItem(XMAS_KEY, on ? '1' : '0'); } catch (e) { } };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
 let delArm = 0;
