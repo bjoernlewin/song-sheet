@@ -16,8 +16,13 @@
     ['ljc', 'LJC', 'normal'], ['sym', 'SYM', 'normal'], ['brav', 'MUS', 'normal'] // Bravura (SIL OFL), Ausschnitt
   ];
   let LANG = 'de';
-  function setLang(l) { LANG = l === 'en' ? 'en' : 'de'; }
+  const LB0 = { lyr: 'Text: ', mus: 'Musik: ', both: 'Text und Musik: ', perf: 'Interpretation: ', none: 'Ohne Titel', im: ['[Bild ', ' fehlt]'] };
+  let LB = LB0;
+  function setLang(l, lab) { LANG = l || 'de'; LB = lab || LB0; }
   const INK = [20, 20, 20], GREY = [95, 95, 95], LIGHT = [150, 150, 150];
+  // Zierschriften (Kinder, Jazz) enthalten nur westeuropäische Zeichen: bei anderen Zeichen (z. B. Polnisch, Türkisch, Ukrainisch) steht die Standardschrift
+  const NARROW = { BG: 1, LJT: 1, LJC: 1 }, wideCh = s => /[^\u0000-\u00ff\u2000-\u206f]/.test(s);
+  const famOf = (f, s) => (NARROW[f] && wideCh(String(s))) ? 'AS' : f;
 
   function registerFonts(doc, F) {
     for (const [k, fam, st] of FONTFILES) {
@@ -450,7 +455,7 @@
 
   // ---------- Layout ----------
   function makeEngine(measureDoc) {
-    const tw = (f, st, pt, s) => { measureDoc.setFont(f, st); measureDoc.setFontSize(pt); return measureDoc.getTextWidth(s); };
+    const tw = (f, st, pt, s) => { measureDoc.setFont(famOf(f, s), st); measureDoc.setFontSize(pt); return measureDoc.getTextWidth(s); };
 
     function chordRun(tok, x, y, pt, S, song) {
       // gibt Items und Breite zurück; y = Grundlinie
@@ -1068,6 +1073,7 @@
       const ML = 22, MR = 15, MT = 13, MB = 12, CW = W - ML - MR;
       const lp = +song.size || 13, cp = lp * 0.96;
       const l = lp * MM, c = cp * MM;
+      const LSF = Math.min(3, Math.max(0.6, (+song.ls || 1.15) / 1.15)), LD = l * 1.42 * (LSF - 1);
       const D = diagData(song), DI = D && D.inline ? D : null;
       let N = DI && DI.mode !== 'g' ? 2 : Math.max(1, +song.bars || 4); const V = song.view === 'cdiag' ? 'chords' : (song.view || '');
       const pts0 = { lp, cp };
@@ -1155,7 +1161,7 @@
 
       const blocks = []; // {h, it:[] relativ, keep, sec, head}
       const pts = { lp, cp };
-      const text = (x, y, s, f, st, pt, col, al) => ({ t: 'text', x, y, s, f, st, pt, col: col || INK, al });
+      const text = (x, y, s, f, st, pt, col, al) => ({ t: 'text', x, y, s, f: famOf(f, s), st, pt, col: col || INK, al });
       const vline = (x, y1, y2, w) => ({ t: 'line', x1: x, y1, x2: x, y2, w: w || 0.22, col: [60, 60, 60] });
 
       function barSep(it, kind, x, y1, y2, dspan) {
@@ -1263,7 +1269,7 @@
         }
         if (r.type === 'img') {
           const im = imgs[r.n];
-          if (!im || !im.src) { blocks.push({ h: l * 1.3, it: [text(ML, l, LANG === 'en' ? '[Image ' + r.n + ' missing]' : '[Bild ' + r.n + ' fehlt]', 'AS', 'italic', lp * 0.9, LIGHT)], sec: si }); return; }
+          if (!im || !im.src) { blocks.push({ h: l * 1.3, it: [text(ML, l, LB.im[0] + r.n + LB.im[1], 'AS', 'italic', lp * 0.9, LIGHT)], sec: si }); return; }
           let w = Math.min(CW, (im.w || 1000) / 6.5), h = w * (im.h || 300) / (im.w || 1000);
           if (h > 70) { w = w * 70 / h; h = 70; }
           blocks.push({ h: h + 2.5, it: [{ t: 'img', x: ML + (CW - w) / 2, y: 0.8, w, h, src: im.src }], sec: si });
@@ -1273,11 +1279,11 @@
         if (r.type === 'text') {
           if (!showT) return;
           const lines = layoutSegs([{ chord: null, text: r.text }], 0, CW, pts, S, song, true);
-          for (const ln of lines) blocks.push({ h: l * 1.42, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si });
+          for (const ln of lines) blocks.push({ h: l * 1.42 + LD, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si });
           return;
         }
         if (r.type === 'chords') {
-          if (!showC) { const t = r.segs.map(x => x.text).join(''); if (!t.trim()) return; const lines = layoutSegs([{ chord: null, text: t }], 0, CW, pts, S, song, true); for (const ln of lines) blocks.push({ h: l * 1.42, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si }); return; }
+          if (!showC) { const t = r.segs.map(x => x.text).join(''); if (!t.trim()) return; const lines = layoutSegs([{ chord: null, text: t }], 0, CW, pts, S, song, true); for (const ln of lines) blocks.push({ h: l * 1.42 + LD, it: ln.pieces.map(p => text(ML + p.x, l * 0.95, p.text, 'AS', 'normal', lp)), sec: si }); return; }
           let dres = null;
           if (DI) { const ns = new Set(); for (const sg of r.segs) if (sg.chord != null) { const nm = chordName(sg.chord, song); if (needD(si, nm)) ns.add(nm); } if (ns.size) dres = { names: ns, w: DW, every: EVERY }; }
           const lines = layoutSegs(r.segs, 0, CW, pts, S, song, true, dres);
@@ -1290,7 +1296,7 @@
               if (showT && p.text.trim()) it.push(text(ML + p.x, CR + dh + l * 0.95, p.text, 'AS', 'normal', lp));
             }
             placeDiags(it, dl, CR + 0.1, ML - 1, ML + CW);
-            blocks.push({ h: CR + dh + (showT ? l * 1.5 : c * 0.45), it, sec: si });
+            blocks.push({ h: CR + dh + (showT ? l * 1.5 + LD : c * 0.45), it, sec: si });
           }
           return;
         }
@@ -1450,24 +1456,24 @@
       // Überschriften ohne Inhalt (z. B. Intro in „nur Text“) weglassen
       const kept = blocks.filter((b, i) => { if (!b.head) return true; if (!srcFull[b.sec]) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
       // führende/doppelte Leerzeilen weg
-      const B = kept.filter((b, i) => !(b.blank && (i === 0 || kept[i - 1].blank)));
+      const B = kept.filter((b, i) => !(b.blank && i === 0)).map((b, i, a) => b.blank && i > 0 && a[i - 1].blank ? Object.assign({}, b, { h: l * 1.42 + LD }) : b);
 
       const DG = diagBlock(D, S, CW, ML, song, cp);
       // Angaben (Text, Musik, InterpretIn) stehen unten auf dem Blatt, immer in gleicher Größe (10 pt)
       // Reihe „Standard 2“: Text und Melodie klein und grau oben rechts neben dem Titel (nur wenn sie neben den Titel passen, sonst unten wie sonst)
       const topCred = (() => {
         if (!S.creditsTop) return null;
-        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), en = LANG === 'en';
-        const ls = lw && mu && lw === mu ? [(en ? 'Words and music: ' : 'Text und Musik: ') + lw] : [lw && (en ? 'Words: ' : 'Text: ') + lw, mu && (en ? 'Music: ' : 'Musik: ') + mu].filter(Boolean);
+        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
+        const ls = lw && mu && lw === mu ? [LB.both + lw] : [lw && LB.lyr + lw, mu && LB.mus + mu].filter(Boolean);
         if (!ls.length) return null;
-        const tt = tw(S.tf, S.ts, 28 * S.sc - 2, song.title || (en ? 'Untitled' : 'Ohne Titel')), cw = Math.max(...ls.map(t => tw('AS', 'normal', 9, t)));
+        const tt = tw(S.tf, S.ts, 28 * S.sc - 2, song.title || LB.none), cw = Math.max(...ls.map(t => tw('AS', 'normal', 9, t)));
         return tt + cw + 8 <= CW ? ls : null;
       })();
       const FOOT_PT = 10;
       const footLines = (() => {
-        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), ar = String(song.artist || '').trim(), en = LANG === 'en';
-        const cr = lw && mu && lw === mu ? (en ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (en ? 'Words: ' : 'Text: ') + lw, mu && (en ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ');
-        const parts = [topCred ? null : cr, ar && (en ? 'Performed by: ' : 'Interpretation: ') + ar].filter(Boolean);
+        const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim(), ar = String(song.artist || '').trim();
+        const cr = lw && mu && lw === mu ? LB.both + lw : [lw && LB.lyr + lw, mu && LB.mus + mu].filter(Boolean).join(' · ');
+        const parts = [topCred ? null : cr, ar && LB.perf + ar].filter(Boolean);
         if (!parts.length) return [];
         const one = parts.join(' · ');
         return tw('AS', 'normal', FOOT_PT, one) <= CW ? [one] : parts;
@@ -1480,11 +1486,11 @@
           page = { items: [], W, H }; pages.push(page);
           if (first) {
             const tpt = 28 * S.sc - (S.left ? 2 : 0), ty = MT + 28 * S.sc * MM * 0.8, tx = S.left ? ML : ML + CW / 2, tal = S.left ? undefined : 'center';
-            page.items.push(text(tx, ty, song.title || (LANG === 'en' ? 'Untitled' : 'Ohne Titel'), S.tf, S.ts, tpt, S.col, tal));
+            page.items.push(text(tx, ty, song.title || LB.none, S.tf, S.ts, tpt, S.col, tal));
             let ry = ty + 2.6;
             if (topCred) topCred.forEach((t, i) => page.items.push(text(ML + CW, ty - (topCred.length - 1 - i) * 3.9, t, 'AS', 'normal', 9, GREY, 'right')));
             const lw = String(song.lyr || '').trim(), mu = String(song.mus || '').trim();
-            const creditTxt = [lw && mu && lw === mu ? (LANG === 'en' ? 'Words and music: ' : 'Text und Musik: ') + lw : [lw && (LANG === 'en' ? 'Words: ' : 'Text: ') + lw, mu && (LANG === 'en' ? 'Music: ' : 'Musik: ') + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+            const creditTxt = [lw && mu && lw === mu ? LB.both + lw : [lw && LB.lyr + lw, mu && LB.mus + mu].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
             if (song.sub && String(song.sub).trim()) { const spt = 15; page.items.push(text(tx, ty + spt * MM * 1.25, String(song.sub).trim(), 'AS', 'bold', spt, S.col, tal)); ry += spt * MM * 1.2; }
             if (!S.left) page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
             const info = [], mpt = +song.mpt || 14, moff = (mpt - 14) * 0.35;

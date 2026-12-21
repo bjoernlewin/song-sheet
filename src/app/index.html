@@ -67,7 +67,7 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
 </header>
 <style>
 #menu{position:fixed;right:12px;top:62px;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:none;flex-direction:column;gap:4px;box-shadow:0 8px 30px #0003;width:250px}
-#menu.on{display:flex}#menu button{text-align:left;border:0}
+#menu.on{display:flex}#menu button{text-align:left;border:0}#menu select{margin:4px 10px;min-height:36px;font:inherit}
 #menu label{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:8px;cursor:pointer}#menu label:hover{background:var(--bg)}
 </style>
 <div id="menu" role="menu">
@@ -81,7 +81,7 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
   <button id="mKurs" class="plus kurs">Kursliste-Datei speichern</button>
   <label>Sicherung oder ChordPro laden …<input id="mImport" type="file" accept=".json,.txt,.cho,.chordpro,.pro,.crd" hidden multiple></label>
   <button id="mHelp">Hilfe</button>
-  <button id="mLang">English</button>
+  <select id="mLang" aria-label="Sprache / Language"></select>
   <button id="mDel" style="color:var(--acc2)">Lied löschen</button>
 </div>
 <style>
@@ -157,10 +157,10 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label class="wide">Zusatzinfo unter dem Titel (optional)<input id="fSub" autocomplete="off" placeholder="z. B. Auszug, Fassung für Klasse 7, Live-Version"></label>
       <label>Text (Autor/in)<input id="fLyr" autocomplete="off"></label>
       <label>Musik (Komponist/in)<input id="fMus" autocomplete="off"></label>
-      <label class="plus">InterpretIn<input id="fArtist" autocomplete="off"></label>
       <label>Tonart (Original)<input id="fKey" autocomplete="off" placeholder="z. B. D oder h"></label>
-      <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
       <label>Tempo<input id="fTempo" autocomplete="off" inputmode="numeric" placeholder="105"></label>
+      <label class="plus">Taktart<input id="fTime" autocomplete="off" placeholder="4/4"></label>
+      <label class="plus">InterpretIn<input id="fArtist" autocomplete="off"></label>
       <label class="plus">Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
       <label class="plus">Größe Infos<select id="fMpt"><option>10</option><option>12</option><option value="">14 (Standard)</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label>
     </div>
@@ -181,6 +181,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
       <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+      <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
       <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
       <label>Design<select id="fSeries"></select></label>
       <label class="wide">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
@@ -348,6 +349,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="jspdf.umd.min.js"></script>
 <script src="fonts.js"></script>
+<script src="i18n.js"></script>
 <script src="engine.js"></script>
 <script>
 {
@@ -364,67 +366,46 @@ const M = new JS({ unit: 'mm' }); LS.registerFonts(M, F);
 const E = LS.makeEngine(M);
 
 const KEY = 'liedblatt.v1';
-const EN_DICT = {
-  '(Beispiel – kann gelöscht werden)': '(Example – can be deleted)',
-  'Etsy-Shop von Björn Lewin': "Björn Lewin's Etsy shop",
-  'Liedblatt': 'Song Sheet', '☰ Lieder': '☰ Songs', 'Neu': 'New', 'Liederliste ein- oder ausblenden': 'Show or hide song list',
-  'Ansicht der Eingabemaske': 'Editor view', 'Einfache Maske: Text mit Akkorden und Takten': 'Simple editor: lyrics with chords and bars',
-  'Volle Maske: Raster, Taktarten, Designs': 'Full editor: grids, time signatures, designs', 'Im eigenen Fenster öffnen ↗': 'Open in its own window ↗', 'Mehr …': 'More …',
-  'Aus Word umwandeln …': 'Convert from Word …', 'ChordPro-Text kopieren': 'Copy ChordPro text', 'Lied duplizieren': 'Duplicate song', 'Weihnachtslook an/aus': 'Christmas look on/off', 'Darstellung: Auto / Hell / Dunkel': 'Appearance: Auto / Light / Dark', 'Darstellung': 'Appearance', 'Hell': 'Light', 'Dunkel': 'Dark',
-  'Sicherung speichern (alle Lieder)': 'Save backup (all songs)', 'Kursliste-Datei speichern': 'Save course list file',
-  'Sicherung oder ChordPro laden …': 'Load backup or ChordPro …', 'Hilfe': 'Help', 'Lied löschen': 'Delete song',
-  'Suchen …': 'Search …', 'Lieder durchsuchen': 'Search songs', 'Text': 'Lyrics', 'Vorschau': 'Preview',
-  'Lied aus der Kurs-Liederliste. Du kannst es ansehen, transponieren und als PDF speichern; Änderungen werden hier nicht gespeichert.': 'Song from the course list. You can view it, transpose it and save it as a PDF; changes are not saved here.',
-  'In meine Lieder übernehmen': 'Copy to my songs', 'Akkordblatt aus Word umwandeln': 'Convert a chord sheet from Word', 'Hier einfügen …': 'Paste here …',
-  'Tab-Breite': 'Tab width', 'internationale Akkordnamen (B = H)': 'international chord names (B = H)', 'Ergebnis': 'Result',
-  'Als neues Lied übernehmen': 'Use as new song', 'Ins aktuelle Lied einfügen': 'Insert into current song', 'Schließen': 'Close',
-  'Titel': 'Title', 'Zusatzinfo unter dem Titel (optional)': 'Subtitle (optional)', 'z. B. Auszug, Fassung für Klasse 7, Live-Version': 'e.g. excerpt, version for year 7, live version',
-  'Text (Autor/in)': 'Words (author)', 'Musik (Komponist/in)': 'Music (composer)', 'InterpretIn': 'Artist', 'Tonart (Original)': 'Key (original)', 'z. B. D oder h': 'e.g. D or Bm', 'Design': 'Design', 'Format': 'Format',
-  'A4 hoch': 'A4 portrait', 'A4 quer': 'A4 landscape', 'Akkordnamen': 'Chord names', 'Deutsch (H, B)': 'German (H, B)', 'Moll': 'Minor',
-  'klein (h, e)': 'lower case (b, e)', 'mit m (Hm, Em)': 'with m (Bm, Em)', 'Abschnitt': 'Section', 'fett': 'bold', 'fett mit :': 'bold with :', 'GROSS': 'CAPS', 'GROSS mit :': 'CAPS with :', 'normal': 'regular', 'normal mit :': 'regular with :',
-  'Für Kursliste': 'For course list', 'nein': 'no', 'vormerken': 'mark', 'Griffbilder': 'Chord diagrams', 'keine': 'none', 'Gitarre': 'Guitar',
-  'Keyboard (Stimmführung)': 'Keyboard (voice leading)', 'Keyboard (Grundstellung)': 'Keyboard (root position)', 'Griffbilder wo': 'Diagrams where', 'Taktstriche weg': 'Remove bars', 'Wirklich? Nochmal tippen': 'Sure? Tap again', 'Größe Infos': 'Size of info', '14 (Standard)': '14 (default)', 'Alle Taktstriche aus dem Quelltext entfernen; Raster mit Text darunter wird zu Text mit Akkorden in eckigen Klammern. Danach macht derselbe Knopf es rückgängig.': 'Remove all bar lines from the source; a grid with lyrics below becomes lyrics with chords in square brackets. Afterwards the same button undoes it.', 'Keine Taktstriche im Text.': 'No bar lines in the text.', 'Rückgängig': 'Undo', 'im Lied, über jedem Takt': 'in the song, above every bar', 'Größe Griffbilder': 'Diagram size', 'automatisch': 'automatic',
-  'oben (Überblick)': 'at the top (overview)', 'im Lied': 'in the song', 'Ausgabe': 'Output', 'Text und Akkorde': 'Lyrics and chords', 'Akkorde': 'Chords',
-  'Akkorde und Griffbilder': 'Chords and diagrams',  'Klaviertöne': 'Piano notes', '3 (Dreiklang)': '3 (triad)', '2 (2-Finger)': '2 (two-finger)', 'Lage': 'Position', 'Notenzeilen': 'Staves', 'H, B': 'H, B', 'B, B♭': 'B, B♭', 'klein': 'lower', 'mit m': 'with m', 'oben': 'top', 'tiefer': 'lower', 'höher': 'higher', 'beide': 'both', 'Violin': 'Treble', 'Bass': 'Bass', 'aus': 'off', 'an': 'on', 'verteilt': 'spread', 'links': 'left', 'hoch': 'portrait', 'quer': 'landscape', 'nein': 'no', 'ja': 'yes',
-  'Wirkt erst, wenn Griffbilder gewählt sind.': 'Takes effect once chord diagrams are chosen.', 'Bei Ausgabe „Noten“ stehen die Griffbilder immer oben.': 'With output “Notation” the diagrams are always at the top.', 'Wirkt bei Keyboard-Griffbildern (Stimmführung), Noten-Griffbildern oder Ausgabe „Noten“.': 'Takes effect with keyboard diagrams (voice leading), notation diagrams or output “Notation”.', 'Wirkt bei Noten-Griffbildern oder Ausgabe „Noten“.': 'Takes effect with notation diagrams or output “Notation”.', 'Wirkt bei Ausgabe „Noten“ oder „Noten mit Text“.': 'Takes effect with output “Notation” or “Notation with lyrics”.', 'Wirkt nur, wenn die Ausgabe Text enthält.': 'Takes effect only when the output includes lyrics.', 'Schreibweise und Gestaltung': 'Notation and layout', 'Vorschau ein- oder ausblenden': 'Show or hide the preview', 'Trennlinie zwischen Eingabe und Vorschau verschieben': 'Move the divider between editor and preview', 'Ziehen: Breite ändern · Doppelklick: zurücksetzen': 'Drag: change width · double-click: reset', 'Tonnamen': 'Note names', 'ohne': 'none', 'über den Noten': 'above the notes', 'MusicXML speichern (Noten)': 'Save MusicXML (notation)', 'MusicXML fehlgeschlagen: ': 'MusicXML failed: ', 'Keine Akkorde gefunden – MusicXML braucht Akkorde im Lied.': 'No chords found – MusicXML needs chords in the song.', 'Klaviersystem': 'Grand staff', 'nur Violinschlüssel': 'Treble clef only', 'nur Bassschlüssel': 'Bass clef only', 'Akkorde über dem Text erkannt und umgewandelt – ↶ nimmt das Einfügen zurück.': 'Chords above the lyrics recognised and converted – ↶ undoes the paste.', 'tiefer': 'lower', 'höher': 'higher', 'Noten': 'Notation', 'Noten mit Text': 'Notation with lyrics', 'Text im Takt': 'Lyrics in the bar', 'gleichmäßig verteilt': 'spread evenly', 'linksbündig': 'left-aligned',
-  'Takte pro Zeile': 'Bars per line', 'Zahl der Takte': 'Number of bars', 'höchstens (automatisch weniger)': 'at most (fewer automatically)', 'genau so viele erzwingen': 'force exactly that many', 'Taktart': 'Time signature', 'Schriftgröße': 'Font size', 'Transponieren': 'Transpose',
-  'Einen Halbton tiefer': 'One semitone down', 'Einen Halbton höher': 'One semitone up',
-  'Akkord an der Schreibmarke': 'Chord at the cursor', 'eine Zählzeit': 'one beat', 'Taktstrich': 'Bar line', 'Wiederholung Anfang': 'Start repeat',
-  'Wiederholung Ende': 'End repeat', 'Doppelstrich (zwei dünne)': 'Double bar line (two thin)', 'dicker Taktstrich (Abschnittsende)': 'Thick bar line (end of section)',
-  'Schlussstrich (dünn und dick)': 'Final bar line (thin and thick)', 'Textzeile unter einem Taktraster': 'Lyric line under a bar grid', 'Bild …': 'Image …',
-  'Hilfe': 'Help', 'Groß': 'Large', 'Klein': 'Small', 'Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)': 'Enlarge the text field to the full screen (and back)', 'Rückgängig (Strg/⌘ + Z)': 'Undo (Ctrl/⌘ + Z)', 'Rückgängig': 'Undo', 'Wiederholen (Strg/⌘ + Umschalt + Z)': 'Redo (Ctrl/⌘ + Shift + Z)',
-  'Wiederholen': 'Redo', 'Liedtext mit Akkorden': 'Lyrics with chords',
-  'Standard (Volkslieder, Pop)': 'Standard (folk songs, pop)', 'Weihnachten': 'Christmas', 'Weihnachten 2': 'Christmas 2', 'Standard 2 (Titel links, Angaben oben rechts)': 'Standard 2 (title left, credits top right)', 'Kinderlieder': "Children's songs",
-  // zur Laufzeit
-  'Speicher im Browser ist voll – Bilder verkleinern oder eine Sicherung speichern.': 'Browser storage is full – make images smaller or save a backup.',
-  'Kurs-Liederliste': 'Course song list', 'Meine Lieder': 'My songs', 'Ohne Titel': 'Untitled', 'Neues Lied': 'New song', 'Mein erstes Lied': 'My first song',
-  'Nichts mehr rückgängig zu machen.': 'Nothing to undo.', 'Nichts zum Wiederholen.': 'Nothing to redo.', ' Halbt.': ' semit.',
-  'Tonart jetzt {k} (Original {o})': 'Key now {k} (original {o})', 'Tonart {k}': 'Key {k}', 'Original-Tonart eintragen für passende ♯/♭': 'Enter the original key for correct ♯/♭',
-  'Das Bild ließ sich nicht laden.': 'The image could not be loaded.', 'bild': 'image', 'Bild': 'Image', 'entfernen': 'remove',
-  'Fehler in der Vorschau: ': 'Preview error: ', 'Seite': 'page', 'Seiten': 'pages', 'hoch': 'portrait', 'quer': 'landscape', 'Seitenvorschau': 'Page preview',
-  'Bitte kurz warten und noch einmal versuchen.': 'Please wait a moment and try again.', 'Speichern ist hier nicht möglich.': 'Saving is not possible here.',
-  'PDF fehlgeschlagen: ': 'PDF failed: ', 'ChordPro-Text kopiert.': 'ChordPro text copied.', 'Kopieren wurde vom Browser abgelehnt.': 'The browser refused to copy.',
-  '„{t}“ ist jetzt in Deinen Liedern.': '“{t}” is now in your songs.', 'Noch kein Lied vorgemerkt – bei „Für Kursliste“ auf „vormerken“ stellen.': 'No song marked yet – set “For course list” to “mark”.',
-  '{n} Lied in kursliste.json gespeichert.': '{n} song saved in kursliste.json.', '{n} Lieder in kursliste.json gespeichert.': '{n} songs saved in kursliste.json.',
-  '„{f}“ konnte nicht gelesen werden.': '“{f}” could not be read.', '{n} Lied geladen.': '{n} song loaded.', '{n} Lieder geladen.': '{n} songs loaded.',
-  'Wirklich löschen? Nochmal tippen': 'Really delete? Tap again', '„{t}“ gelöscht.': '“{t}” deleted.',
-  'Umgewandelt – bitte Akkordpositionen in der Vorschau prüfen.': 'Converted – please check the chord positions in the preview.',
-  'Bild nur auf diesem Gerät gespeichert (zu groß für den Abgleich).': 'Image saved on this device only (too large to sync).',
-  'gespeichert': 'saved', 'Speicher voll': 'storage full', 'nur auf diesem Gerät': 'this device only', 'im Browser gespeichert': 'saved in the browser',
-  'verbinde …': 'connecting …', 'Abgleich noch nicht erreichbar': 'sync not reachable yet', 'auf allen Geräten': 'on all devices'
-};
+const EN_DICT = I18.en;
+const LANG_CODES = I18.langs.map(x => x[0]);
 let LANG = 'de';
-try { LANG = localStorage.getItem(KEY + '.lang') || ((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en'); } catch (e) { }
-function T(t, v) { let r = LANG === 'en' && EN_DICT[t] != null ? EN_DICT[t] : t; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
+try { const sv = localStorage.getItem(KEY + '.lang'); const nv = (navigator.language || 'de').toLowerCase().split('-')[0]; LANG = LANG_CODES.includes(sv) ? sv : LANG_CODES.includes(nv) ? nv : 'en'; } catch (e) { }
+function T(t, v) { const d = LANG === 'de' ? null : I18[LANG]; let r = d && d[t] != null ? d[t] : LANG !== 'de' && EN_DICT[t] != null ? EN_DICT[t] : t; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const blank = () => ({ id: uid(), type: 'song', title: '', artist: '', key: '', tempo: '', capo: '', series: 'standard', orient: 'p', notation: 'de', minor: 'lower', size: 13, bars: 4, transpose: 0, body: '', images: {}, updated: Date.now() });
 const ALLE_JAHRE = () => Object.assign(blank(), {
-  title: 'Alle Jahre wieder', diag: 'g', lyr: 'Wilhelm Hey (1837)', mus: 'Friedrich Silcher (1842)', key: 'G', time: '4/4',
+  title: 'Alle Jahre wieder', sub: 'Deutschland, 1837', diag: 'g', lyr: 'Wilhelm Hey (1837)', mus: 'Friedrich Silcher (1842)', key: 'G', time: '4/4',
   body: "[Strophe 1]\n[G]Alle Jahre wie[D]der\n[G]kommt das [C]Christus[D]kind\n[G]auf die Erde [C]nieder,\n[G]wo wir [D]Menschen [G]sind.\n\n[Strophe 2]\n|[G]Kehrt mit [(D)]seinem |[G]Se[D]gen|\n|[e]ein in [a]jedes |[D]Haus, |\n|[G]geht auf [(C)]al[G]len |[C]Wegen |\n|[G]mit uns [D]ein [D7]und |[G]aus.|\n\n[Strophe 3]\n|G - - - | G - D/F# - | e - F - | D - - - | G - - - | C - - - | G - D7 - |G - - - |.\n> Ist / ;auch /mir /zur |Sei-/ /te |still /und /un- /er- |kannt, |dass /es /treu /mich |lei- / /te |an /der /lie/ben | Hand."
 });
+
+// Weltweite Start-Lieder (alle gemeinfrei: Volkslieder oder Urheber seit über 70 Jahren tot); Akkorde sind schlichte Vorschläge
+const WELT = [
+ () => Object.assign(blank(), { title: 'Jul, jul, strålande jul', sub: 'Schweden, 1921', lyr: 'Edvard Evers', mus: 'Gustaf Nordqvist', key: 'C', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[C]Jul, [Fm]jul, [C]strålande [Fm]jul,\n[C]glans över [F]vita [G7]sko[C]gar,\n[F]himmelens [G]kronor med [F]gnistrande [G]ljus,\n[Dm]glimmande [E]bågar i [Dm]alla Guds [E]hus,\n[Am]psalm, som är [C]sjungen från [Em]tid till [Am]tid,\n[Dm]eviga [Am]längtan till [Dm]ljus och [E]frid!\n[C]Jul, [Fm]jul, [C]strålande [Fm]jul:\n[C]glans över [F]vita [G7]sko[C]gar!" }),
+ () => Object.assign(blank(), { title: 'Il est né, le divin Enfant', sub: 'Frankreich, 1862', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[Refrain]\n[G]Il est né, le divin En[Em]fant,\nJouez [Am]hautbois, résonnez [D]musettes;\n[G]Il est né, le divin En[Em]fant,\nChantons [Am7]tous son avène[G]ment!\n\n[1.]\n[G]Depuis plus de [C]quatre mille [G]ans\n[Em]Nous le pro[Am]mettaient les pro[D]phètes;\n[G]Depuis plus de [C]quatre mille [G]ans\n[Em]Nous attendions [Am]cet heureux [D7]temps[G]." }),
+ () => Object.assign(blank(), { title: 'Campana sobre campana', sub: 'Spanien (Andalusien), Volkslied', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[G]Campana sobre cam[D]pana\ny sobre campana [G]una;\nasómate a la [D]ventana,\nverás al niño en la [G]cuna.\n\n[Refrain]\n[G]Belén, cam[C]panas de Belén,\n[G]que los [C]ángeles to[G]can;\n¿qué [D]nuevas nos tra[G]éis?" }),
+ () => Object.assign(blank(), { title: 'Bóg się rodzi', sub: 'Polen, 1792', lyr: 'Franciszek Karpiński', key: 'C', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[C]Bóg się rodzi, moc [F]truchleje,\nPan [C]niebiosów ob[G]nażony;\n[C]Ogień krzepnie, blask [F]ciemnieje,\nma [C]granice nie[G]skończony;\n[Dm]Wzgardzony, okryty [C]chwałą,\n[Dm]Śmiertelny, Król nad [C]wiekami;\nA [Dm]Słowo [C]Ciałem się [A7]stało\ni [Dm]mieszkało [G]między [C]nami.\n\n[2.]\nCóż masz, niebo, nad ziemiany?\nBóg porzucił szczęście twoje,\nWszedł między lud ukochany,\ndzieląc z nim trudy i znoje;\nNiemało cierpiał, niemało,\nżeśmy byli winni sami.\nA Słowo Ciałem się stało\ni mieszkało między nami." }),
+ () => Object.assign(blank(), { title: 'Щедрик', sub: 'Ukraine, 1916', mus: 'Mykola Leontovych', key: 'Gm', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[Gm]Щедрик, щедрик, [D]щедрівочка,\n[Gm]Прилетіла [D]ластівочка,\n[Gm]Стала собі [D]щебетати,\n[Gm]Господаря [D]викликати:\n[Gm]Вийди, вийди, [D]господарю,\n[Gm]Подивися [D]на кошару,\n[Gm]Там овечки [D]покотились,\n[Gm]А ягнички [D]народились.\n[Gm]Щедрик, щедрик, [D]щедрівочка,\n[Gm]Прилетіла [D]ласті[Gm]вочка." }),
+ () => Object.assign(blank(), { title: 'Højt fra træets grønne top', sub: 'Dänemark, 1847', lyr: 'Peter Faber', mus: 'Emil Horneman', key: 'D', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[D]Højt fra træets [A]grønne [D]top\n[G]stråler [D]ju[A]le[D]glansen,\n[A]spillemand, spil [E]lystigt [A]op,\nnu be[E7]gynder [A]dansen.\n[G]Læg nu smukt din [D]hånd i [A]min,\n[C]ikke [G]rør' ved [D]den ro[G]sin!\n[D]Først skal [G]træet [A]vises,\n[G]siden [Em]skal det [A7]spi[D]ses." }),
+ () => Object.assign(blank(), { title: 'Hoe leit dit kindeken', sub: 'Flandern, um 1650', key: 'Am', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[Am]Hoe leit dit kindeken [E]hier in de [Am]kou,\nZiet eens hoe [Dm]alle zijn ledekens [E]beven,\nZiet eens hoe [Am]dat het weent en krijt van [E]rouw!\n\n[Refrain]\n[Am]Na, na, na, na, na, na, [E]kindeken [Am]teer,\nEi, zwijgt toch stil, [Dm]sus, sus, en [E]krijt niet [Am]meer.\n\n[2.]\n[Am]Sa, ras dan, herderkens, [E]komt naar de [Am]stal,\nSpeelt een zoet [Dm]liedeken voor dit teer [E]lammeken,\nMij dunkt [Am]dat het nu wel haast slapen [E]zal." }),
+ () => Object.assign(blank(), { title: 'Linda noite de Natal', sub: 'Portugal, Volkslied', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[G]Noite de grande a[D]legria\nCami[G]nhava S. Jo[D]sé\nMais a sa[G]grada Ma[D]ria\n\n[Refrain]\n[G]Linda noite, linda [D]noite\n[G]Linda noite de [D]Natal\n[G]Linda noite, linda [D]noite\n[G]Linda noite de Na[G]tal\n\n[2.]\n[G]Caminhavam p'ra Be[D]lém\nPara [G]lá chegar de [D]dia\nMas [G]quando eles lá che[D]garam\nJá [G]toda a gente dor[D]mia" }),
+ () => Object.assign(blank(), { title: 'Şu kışlanın kapısına', sub: 'Türkei (Adana), Volkslied', key: 'Am', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[Am]Şu kışlanın ka[G]pısına\n[Am]Mail oldum ya[G]pısına\n[Am]Telli kurban bağ[G]layayım\n[Am]Asker yarin ka[G]pısına\n\n[Refrain]\n[C]Yüce dağlar ol[G]masaydı\n[C]Laleleri sol[G]masaydı\n[C]Ölüm Allah'ın em[G]ri de\n[Am]Şu ayrılık ol[G]masaydı[Am]" }),
+ () => Object.assign(blank(), { title: 'We Wish You a Merry Christmas', sub: 'England, 16. Jh.', lyr: 'Traditional', mus: 'Traditional', key: 'G', notation: 'en', minor: 'm', diag: 'g',
+  body: "[1.]\n[G]We wish you a merry [C]Christmas,\nwe [D]wish you a merry [G]Christmas,\nwe [Am]wish you a merry [D]Christmas\nand a [G]happy [D]New [G]Year.\n\n[Refrain]\n[G]Good tidings we [C]bring to [G]you and your [D]kin,\n[G]good tidings for [C]Christmas and a [D]happy New [G]Year.\n\n[2.]\n[G]Now bring us some [C]figgy pudding,\nnow [D]bring us some figgy [G]pudding,\nnow [Am]bring us some figgy [D]pudding\nand [G]bring it [D]right [G]here.\n\n[3.]\n[G]We won't go until we get [C]some,\nwe [D]won't go until we get [G]some,\nwe [Am]won't go until we get [D]some,\nso [G]bring it [D]right [G]here." }),
+];
+const WELT_SPRACHE = ['sv', 'fr', 'es', 'pl', 'uk', 'da', 'nl', 'pt', 'tr', 'en'];
+const START_LIEDER = (() => { const a = WELT_SPRACHE.indexOf(LANG); const f = LANG === 'de' ? ALLE_JAHRE : () => Object.assign(ALLE_JAHRE(), { notation: 'en', minor: 'm' }); const r = [f, ...WELT]; if (a >= 0) r.unshift(r.splice(a + 1, 1)[0]); return r; })();
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
-if (!Object.keys(state.songs).length) { const c = ALLE_JAHRE(); state.songs[c.id] = c; state.cur = c.id; }
+if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
@@ -468,7 +449,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
 function updOff() {
   const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
@@ -719,7 +700,7 @@ function fromChordPro(txt, fname) {
   }
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
-$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG === 'en') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG !== 'de') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
 $('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
 $('mXmas').onclick = () => { $('menu').classList.remove('on'); const on = !document.documentElement.classList.contains('xmas'); document.documentElement.classList.toggle('xmas', on); try { localStorage.setItem(XMAS_KEY, on ? '1' : '0'); } catch (e) { } };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
@@ -744,18 +725,33 @@ const I18N = { txt: [], att: [] };
   for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN_DICT[t] != null && !skip(n.parentElement)) I18N.txt.push({ n, de: n.nodeValue, t }); }
   for (const el of document.body.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const v = el.getAttribute(a); if (v && EN_DICT[v] != null && !skip(el)) I18N.att.push({ el, a, de: v }); }
 })();
+// Länder- und Herkunftsangaben der Start-Lieder in die gewählte Sprache umsetzen
+function subLand(sub, to) {
+  const de = Object.keys(I18.sub.en), tgt = to === 'de' ? Object.fromEntries(de.map(k => [k, k])) : I18.sub[to];
+  if (!tgt) return sub;
+  const pairs = [];
+  for (const L of ['de', ...Object.keys(I18.sub)]) for (const k of de) pairs.push([L === 'de' ? k : I18.sub[L][k], k]);
+  pairs.sort((a, b) => b[0].length - a[0].length);
+  let r = sub; const mk = [];
+  for (const [loc, k] of pairs) { if (r.includes(loc)) { const m = '\u0001' + mk.length + '\u0002'; mk.push(k); r = r.split(loc).join(m); } }
+  return r.replace(/\u0001(\d+)\u0002/g, (_, i) => tgt[mk[+i]]);
+}
+function landSongs() { let ch = false; for (const id in state.songs) { const c = state.songs[id]; if (c.sub && /^[^,]+, ([0-9]{4}|[^,]+)$/.test(c.sub)) { const n = subLand(c.sub, LANG); if (n !== c.sub) { c.sub = n; ch = true; } } } return ch; }
 function applyLang(l) {
-  LANG = l === 'en' ? 'en' : 'de';
-  document.documentElement.lang = LANG; document.body.classList.toggle('lang-en', LANG === 'en');
-  for (const x of I18N.txt) x.n.nodeValue = LANG === 'en' ? x.de.replace(x.t, EN_DICT[x.t]) : x.de;
-  for (const x of I18N.att) x.el.setAttribute(x.a, LANG === 'en' ? EN_DICT[x.de] : x.de);
-  $('mLang').textContent = LANG === 'en' ? 'Deutsch' : 'English';
-  if (LS.setLang) LS.setLang(LANG);
+  LANG = LANG_CODES.includes(l) ? l : 'en';
+  if (landSongs()) { try { saveLocal(); loadForm(); } catch (e) { } }
+  const D = LANG === 'de' ? null : I18[LANG], tr = k => D && D[k] != null ? D[k] : EN_DICT[k];
+  document.documentElement.lang = LANG; document.body.classList.toggle('lang-en', LANG !== 'de');
+  for (const x of I18N.txt) x.n.nodeValue = LANG === 'de' ? x.de : x.de.replace(x.t, () => tr(x.t));
+  for (const x of I18N.att) x.el.setAttribute(x.a, LANG === 'de' ? x.de : tr(x.de));
+  $('mLang').value = LANG;
+  if (LS.setLang) LS.setLang(LANG, I18.eng[LANG]);
   try { localStorage.setItem(KEY + '.lang', LANG); } catch (e) { }
   setStatus(lastStatus); renderList(); renderTrans(); renderImgs(); schedule(0);
 }
+for (const [c, n] of I18.langs) { const o = document.createElement('option'); o.value = c; o.textContent = n; $('mLang').appendChild(o); }
 applyLang(LANG);
-$('mLang').onclick = () => { $('menu').classList.remove('on'); applyLang(LANG === 'en' ? 'de' : 'en'); };
+$('mLang').onchange = () => { $('menu').classList.remove('on'); applyLang($('mLang').value); };
 
 // Easy / Plus: ändert nur die Eingabemaske, nie das Lied
 const MODE_KEY = KEY + '.mode', DEFAULT_MODE = 'plus';
@@ -862,6 +858,7 @@ var lastStatus = ''; function setStatus(m) { lastStatus = m; $('status').textCon
         if (first) { for (const [k, l] of Object.entries(state.songs)) if (!remote[k] || (l.updated || 0) > (remote[k].updated || 0)) { pushRemote(l); for (const n of Object.keys(l.images || {})) if (l.images[n].src) pushImage(l, n); } first = false; }
         setStatus('auf allen Geräten');
       }
+      if (landSongs()) changed = true;
       if (changed) { saveLocal(); renderList(); const active = document.activeElement && document.activeElement.closest && document.activeElement.closest('#ed'); if (!active) loadForm(); else schedule(200); }
     }, () => { clearTimeout(timer); setStatus('nur auf diesem Gerät'); });
     IMGCOL.onSnapshot(snap => {
