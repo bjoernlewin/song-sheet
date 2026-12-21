@@ -12,7 +12,7 @@ Die Anwendung steckt jeweils in einer einzigen Datei (`index.html`). Sie braucht
 
 Der Name steht im Fuß der Seite, im Kopf des Quelltexts (`src/app/index.html`, `src/app/engine.js`, `src/build.py`) und in den Metadaten der Seite. Wer den Code weitergibt oder weiterentwickelt, behält diesen Urhebervermerk bitte bei.
 
-Eine Lizenz ist bisher nicht festgelegt (es gibt keine Datei `LICENSE`). Drittkomponenten behalten ihre eigenen Lizenzen: jsPDF (MIT), Bravura (OFL 1.1, `licenses/`) und die unten genannten Schriften.
+Lizenz: MIT, siehe `LICENSE`. Der Urhebervermerk „Copyright (c) 2026 Björn Lewin“ muss bei jeder Weitergabe mitgeliefert werden. Drittkomponenten behalten ihre eigenen Lizenzen: jsPDF (MIT), Bravura (OFL 1.1, `licenses/`) und die unten genannten Schriften.
 
 ## Adressen
 
