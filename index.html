@@ -15,8 +15,28 @@ button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:va
 button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 body.editBig{overflow:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;bottom:0;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
 button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
+/* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
+html.xmas{--acc:light-dark(#7b1e2e,#e0959f);--gold:light-dark(#b8902f,#d9b54a)}
+html.xmas button,html.xmas select,html.xmas #menu{border-color:var(--gold)}
+html.xmas button:hover{border-color:var(--acc);box-shadow:0 0 0 1px var(--gold)}
+html.xmas button.pri,html.xmas .seg button.on,html.xmas #bPv.on,html.xmas #bList.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+html.xmas header{border-bottom:2px solid var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='60'%3E%3Cg transform='translate(30 14) scale(0.9)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(95 40) scale(0.6)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(160 18) scale(0.7)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(235 44) scale(1)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(290 12) scale(0.6)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(350 36) scale(0.8)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(400 10) scale(0.5)' opacity='.7'%3E%3Cg stroke='%239fb6cf' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-5v10M-4.3-2.5l8.6 5M-4.3 2.5l8.6-5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 0}
+html.xmas header h1::after{content:"";display:inline-block;width:12px;height:22px;margin-left:6px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 30'%3E%3Cpath d='M8 1c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z' fill='%23f5a623'/%3E%3Cpath d='M8 5c1.4 2 2 3 2 4a2 2 0 0 1-4 0c0-1 .6-2 2-4z' fill='%23ffe08a'/%3E%3Crect x='4' y='13' width='8' height='15' rx='1' fill='%23f3ead8' stroke='%23b8902f' stroke-width='1'/%3E%3Cpath d='M2 29h12' stroke='%23b8902f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html.xmas .credit::before{content:"";display:block;width:60px;height:20px;margin:0 auto 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cg stroke='%232f6b3a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 10h54'/%3E%3Cpath d='M12 10l-5-6M12 10l-5 6M24 10l-5-7M24 10l-5 7M36 10l-5-7M36 10l-5 7M48 10l-4-6M48 10l-4 6'/%3E%3C/g%3E%3Ccircle cx='46' cy='10' r='2.6' fill='%23a3222f'/%3E%3Ccircle cx='50' cy='8' r='2.2' fill='%23a3222f'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:600px){html.xmas header{background-image:none}html.xmas .credit::before{width:44px;height:15px}}
+@media print{html.xmas header{background-image:none}html.xmas header h1::after,html.xmas .credit::before{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Weihnachtslook an/aus: XMAS_DEFAULT = false schaltet ihn für alle ab. Einzelne Person: Menü „Weihnachtslook“ oder ?xmas=0 / ?xmas=1 */
+const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';
+function xmasOn() { let v = null; try { const q = new URLSearchParams(location.search).get('xmas'); if (q === '0' || q === '1') localStorage.setItem(XMAS_KEY, q); v = localStorage.getItem(XMAS_KEY); } catch (e) { } return v === null ? XMAS_DEFAULT : v === '1'; }
+document.documentElement.classList.toggle('xmas', xmasOn());
+/* Hell/Dunkel: Auto (Geräteeinstellung), Hell, Dunkel – wird im Browser gemerkt */
+const THEME_KEY = 'liedblatt.theme';
+function setTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -61,6 +81,8 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
   <button id="mConv">Aus Word umwandeln …</button>
   <button id="mCopy">ChordPro-Text kopieren</button>
   <button id="mDup">Lied duplizieren</button>
+  <button id="mTheme">Darstellung: Auto / Hell / Dunkel</button>
+  <button id="mXmas">Weihnachtslook an/aus</button>
   <button id="mXml">MusicXML speichern (Noten)</button>
   <button id="mBackup">Sicherung speichern (alle Lieder)</button>
   <button id="mKurs" class="plus kurs">Kursliste-Datei speichern</button>
@@ -2532,7 +2554,7 @@ const EN_DICT = {
   'Liedblatt': 'Song Sheet', '☰ Lieder': '☰ Songs', 'Neu': 'New', 'Liederliste ein- oder ausblenden': 'Show or hide song list',
   'Ansicht der Eingabemaske': 'Editor view', 'Einfache Maske: Text mit Akkorden und Takten': 'Simple editor: lyrics with chords and bars',
   'Volle Maske: Raster, Taktarten, Designs': 'Full editor: grids, time signatures, designs', 'Im eigenen Fenster öffnen ↗': 'Open in its own window ↗', 'Mehr …': 'More …',
-  'Aus Word umwandeln …': 'Convert from Word …', 'ChordPro-Text kopieren': 'Copy ChordPro text', 'Lied duplizieren': 'Duplicate song',
+  'Aus Word umwandeln …': 'Convert from Word …', 'ChordPro-Text kopieren': 'Copy ChordPro text', 'Lied duplizieren': 'Duplicate song', 'Weihnachtslook an/aus': 'Christmas look on/off', 'Darstellung: Auto / Hell / Dunkel': 'Appearance: Auto / Light / Dark', 'Darstellung': 'Appearance', 'Hell': 'Light', 'Dunkel': 'Dark',
   'Sicherung speichern (alle Lieder)': 'Save backup (all songs)', 'Kursliste-Datei speichern': 'Save course list file',
   'Sicherung oder ChordPro laden …': 'Load backup or ChordPro …', 'Hilfe': 'Help', 'Lied löschen': 'Delete song',
   'Suchen …': 'Search …', 'Lieder durchsuchen': 'Search songs', 'Text': 'Lyrics', 'Vorschau': 'Preview',
@@ -2882,6 +2904,8 @@ function fromChordPro(txt, fname) {
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
 $('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG === 'en') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
+$('mXmas').onclick = () => { $('menu').classList.remove('on'); const on = !document.documentElement.classList.contains('xmas'); document.documentElement.classList.toggle('xmas', on); try { localStorage.setItem(XMAS_KEY, on ? '1' : '0'); } catch (e) { } };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
 let delArm = 0;
 $('mDel').onclick = () => {
