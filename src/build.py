@@ -1,3 +1,4 @@
+# © 2026 Björn Lewin (SpielbarEasyScores) – https://github.com/bjoernlewin/song-sheet
 """Baut aus src/app: öffentliche Seite (/), Kursseite (/kurs/) und in dist/ die Offline-Datei und das SCORM-Paket.
 Aufruf im Repo-Ordner: python3 src/build.py   (anderer Ausgabeordner: LIEDBLATT_DIST=/pfad python3 src/build.py)"""
 import re, os, json, zipfile

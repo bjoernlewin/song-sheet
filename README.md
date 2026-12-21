@@ -6,6 +6,14 @@ Von Björn Lewin ([SpielbarEasyScores](https://www.etsy.com/shop/SpielbarEasySco
 
 Die Anwendung steckt jeweils in einer einzigen Datei (`index.html`). Sie braucht kein Konto und sendet keine Daten: Lieder werden nur im Browser der jeweiligen Person gespeichert (Sicherung über „Mehr …“). Als Web-App lässt sie sich installieren (iPhone/iPad: Teilen → „Zum Home-Bildschirm“; Windows: in Chrome oder Edge „App installieren“) und startet dann auch ohne Internet.
 
+## Urheber und Namensnennung
+
+© 2026 Björn Lewin (SpielbarEasyScores). Idee, Konzept und Gestaltung: Björn Lewin; Programmierung mit Claude (KI von Anthropic).
+
+Der Name steht im Fuß der Seite, im Kopf des Quelltexts (`src/app/index.html`, `src/app/engine.js`, `src/build.py`) und in den Metadaten der Seite. Wer den Code weitergibt oder weiterentwickelt, behält diesen Urhebervermerk bitte bei.
+
+Lizenz: MIT, siehe `LICENSE`. Der Urhebervermerk „Copyright (c) 2026 Björn Lewin“ muss bei jeder Weitergabe mitgeliefert werden. Drittkomponenten behalten ihre eigenen Lizenzen: jsPDF (MIT), Bravura (OFL 1.1, `licenses/`) und die unten genannten Schriften.
+
 ## Adressen
 
 Öffentliche Fassung: https://bjoernlewin.github.io/song-sheet/

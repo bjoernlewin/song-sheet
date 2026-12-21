@@ -1,3 +1,5 @@
+/* © 2026 Björn Lewin (SpielbarEasyScores) – https://github.com/bjoernlewin/song-sheet
+   Entwickelt mit Claude (KI von Anthropic). Urhebervermerk bitte beibehalten. */
 /* Liedblatt – Satz-Engine: Parser, Akkorde, Transponieren, Layout, PDF.
    Läuft im Browser (window.LS) und in Node (module.exports). */
 (function (root) {
