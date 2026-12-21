@@ -1,3 +1,4 @@
+# © 2026 Björn Lewin (SpielbarEasyScores) – https://github.com/bjoernlewin/song-sheet
 """Baut aus src/app: öffentliche Seite (/), Kursseite (/kurs/) und in dist/ die Offline-Datei und das SCORM-Paket.
 Aufruf im Repo-Ordner: python3 src/build.py   (anderer Ausgabeordner: LIEDBLATT_DIST=/pfad python3 src/build.py)"""
 import re, os, json, zipfile
@@ -11,7 +12,7 @@ def inline(m):
     assert '</script' not in js.lower()
     return '<script>' + js + '</script>'
 off = re.sub(r'<script src="([^"]+)"></script>', inline, src)
-assert all(f'<script src="{n}"></script>' not in off for n in ('jspdf.umd.min.js', 'fonts.js', 'engine.js'))
+assert all(f'<script src="{n}"></script>' not in off for n in ('jspdf.umd.min.js', 'fonts.js', 'i18n.js', 'engine.js'))
 open(f'{DIST}/Liedblatt offline.html', 'w', encoding='utf-8').write(off)
 
 def sub(s, rep):
@@ -19,8 +20,8 @@ def sub(s, rep):
         assert s.count(a) == 1, a
         s = s.replace(a, b)
     return s
-FIRST = "if (!Object.keys(state.songs).length) { const c = ALLE_JAHRE(); state.songs[c.id] = c; state.cur = c.id; }"
-FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+FIRST = "if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }"
+FIRST_NEW = "if (!Object.keys(state.songs).length) { const a = blank(); a.title = T('Mein erstes Lied'); a.minor = 'm'; if (LANG !== 'de') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
 SCORM = """<script>
 /* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */
 (function(){try{var w=window,api=null,n=0;while(w&&!api&&n<10){if(w.API)api=w.API;else if(w.opener&&w.opener.API)api=w.opener.API;w=(w.parent&&w.parent!==w)?w.parent:null;n++;}
@@ -47,7 +48,7 @@ os.makedirs(f'{GH}/kurs', exist_ok=True)
 open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Bandkurs'))
 
 # Öffentliche Fassung: ohne Kursliste, eigener Speicher, Easy
-FIRST_PUB = "if (!Object.keys(state.songs).length) { const a = ALLE_JAHRE(); if (LANG === 'en') a.notation = 'en'; state.songs[a.id] = a; state.cur = a.id; }"
+FIRST_PUB = "if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }"
 pub = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.public.v1';"), (FIRST, FIRST_PUB), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
                 ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
                 ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
@@ -64,3 +65,10 @@ json.dump({"name": "Liedblatt – Bandkurs", "short_name": "Bandkurs", "descript
 with zipfile.ZipFile(f'{DIST}/Liedblatt Schule/Liedblatt SCORM.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(f'{GH}/kurs/imsmanifest.xml', 'imsmanifest.xml'); z.write(f'{DIST}/Liedblatt Schule/index.html', 'index.html')
 print('offline', len(off), 'kurs', len(kurs), 'public', len(pub))
+
+# Testfassung (mehrsprachig): eigener Ordner, eigener Speicher, ohne Web-App-Anteil
+test = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.test.v1';"), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
+                 ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
+                 ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
+os.makedirs(f'{GH}/test', exist_ok=True)
+open(f'{GH}/test/index.html', 'w', encoding='utf-8').write(test.replace('<title>', '<title>TEST · ', 1))
