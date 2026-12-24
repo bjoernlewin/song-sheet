@@ -56,7 +56,7 @@ header h1{font:30px/1 "LS_al-m",serif;margin:0 10px 0 0;color:var(--acc)}
 header .sp{flex:1}
 header .shop{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;margin:4px 8px 0 -4px;align-self:center}header .shop:hover{color:var(--acc)}
 #credit,.credit{font-size:12.5px;color:var(--mut);text-align:center;margin:18px 0 4px;line-height:1.6}.credit a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}.credit a:hover{color:var(--acc)}#credit2{display:none}@media(min-width:901px){main.nopv #credit2{display:block}}
-.credit .m{font-style:italic}
+.credit .m{font-style:italic;white-space:nowrap}
 .seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 .seg button.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 body.easy .plus{display:none!important}.kurs{display:none!important}
@@ -343,7 +343,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p>Enter minor chords in lower case (<code>b</code>, <code>e7</code>) or with m (<code>Bm</code>, <code>Em7</code>) – both are recognised; set how they are shown under “Minor”. Bass note with a slash: <code>D/F#</code>. For the right spelling (♯ or ♭) when transposing, enter the original key.</p>
       </div>
     </div>
-    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer>
+    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer>
   </section>
 <style>
 #pv{overflow:auto;padding:16px;background:light-dark(#d9d6d0,#0f1216)}
@@ -354,7 +354,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 </style>
   <div id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Trennlinie zwischen Eingabe und Vorschau verschieben" title="Ziehen: Breite ändern · Doppelklick: zurücksetzen"></div>
   <section id="pv"><div id="pages"></div><p id="note"></p>
-    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer></section>
+    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer></section>
 </main>
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
