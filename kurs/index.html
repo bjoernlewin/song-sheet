@@ -5248,6 +5248,14 @@ async function saveFile(name, data, mime) {
   }
   try {
     const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+    // Handy (iOS/Android): Teilen-Menü mit echter Datei, damit der Dateiname erhalten bleibt (Blob-Downloads verlieren ihn dort oft)
+    if (navigator.canShare && navigator.share && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent + (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform) ? ' iPad' : ''))) {
+      const f = new File([blob], name, { type: mime || blob.type });
+      if (navigator.canShare({ files: [f] })) {
+        try { await navigator.share({ files: [f] }); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+    }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   } catch (e) { toast(T('Speichern ist hier nicht möglich.')); }
@@ -5262,7 +5270,10 @@ $('bPdf').onclick = () => {
   const s = song(); const pages = lastPages || E.layout(s, F);
   try {
     const doc = LS.toPDF(JS, F, s, pages);
-    saveFile(safeName(fullTitle(s)) + '.pdf', doc.output('blob'), 'application/pdf');
+    // Dateiname: Titel (Tonart)_Ausgabeart.pdf, „und“ wird zu „+“
+    let kl = ''; try { kl = LS.keyLabel(s) || ''; } catch (e) { }
+    const vo = $('fView'), vl = vo && vo.selectedOptions[0] ? vo.selectedOptions[0].textContent.trim().replace(/\s+(und|and)\s+/gi, '+') : '';
+    saveFile(safeName(fullTitle(s)) + (kl ? ' (' + safeName(kl) + ')' : '') + (vl ? '_' + safeName(vl) : '') + '.pdf', doc.output('blob'), 'application/pdf');
   } catch (e) { toast(T('PDF fehlgeschlagen: ') + e.message); }
 };
 $('bCho').onclick = () => saveFile(safeName(fullTitle(song())) + '.txt', LS.toChordPro(song()), 'text/plain');
