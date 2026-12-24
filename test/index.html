@@ -49,7 +49,7 @@ header h1{font:30px/1 "LS_al-m",serif;margin:0 10px 0 0;color:var(--acc)}
 header .sp{flex:1}
 header .shop{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;margin:4px 8px 0 -4px;align-self:center}header .shop:hover{color:var(--acc)}
 #credit,.credit{font-size:12.5px;color:var(--mut);text-align:center;margin:18px 0 4px;line-height:1.6}.credit a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}.credit a:hover{color:var(--acc)}#credit2{display:none}@media(min-width:901px){main.nopv #credit2{display:block}}
-.credit .m{font-style:italic}
+.credit .m{font-style:italic;white-space:nowrap}
 .seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 .seg button.on{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 body.easy .plus{display:none!important}.kurs{display:none!important}
@@ -187,6 +187,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
       <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+      <label class="plus">Spalten (nur Text)<select id="fCols"><option value="" selected>1 Spalte</option><option value="2">2 Spalten</option></select></label>
       <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
       <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
       <label>Design<select id="fSeries"></select></label>
@@ -335,7 +336,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p>Enter minor chords in lower case (<code>b</code>, <code>e7</code>) or with m (<code>Bm</code>, <code>Em7</code>) – both are recognised; set how they are shown under “Minor”. Bass note with a slash: <code>D/F#</code>. For the right spelling (♯ or ♭) when transposing, enter the original key.</p>
       </div>
     </div>
-    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer>
+    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer>
   </section>
 <style>
 #pv{overflow:auto;padding:16px;background:light-dark(#d9d6d0,#0f1216)}
@@ -346,7 +347,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 </style>
   <div id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Trennlinie zwischen Eingabe und Vorschau verschieben" title="Ziehen: Breite ändern · Doppelklick: zurücksetzen"></div>
   <section id="pv"><div id="pages"></div><p id="note"></p>
-    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer></section>
+    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer></section>
 </main>
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
@@ -4205,7 +4206,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const S = SERIES[song.series] || SERIES.standard;
       const land = song.orient === 'l';
       const W = land ? 297 : 210, H = land ? 210 : 297;
-      const ML = 22, MR = 15, MT = 13, MB = 12, CW = W - ML - MR;
+      const ML = 22, MR = 15, MT = 13, MB = 12, CW0 = W - ML - MR; let CW = CW0;
       const lp = +song.size || 13, cp = lp * 0.96;
       const l = lp * MM, c = cp * MM;
       const LSF = Math.min(3, Math.max(0.6, (+song.ls || 1.15) / 1.15)), LD = l * 1.42 * (LSF - 1);
@@ -4290,6 +4291,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
       // Abschnitte (für gleiche Taktbreiten)
       const secOf = []; let sec = 0; rows.forEach(r => { if (r.type === 'head') sec++; secOf.push(sec); });
+      // Zweispaltig (Plus): song.cols === '2' für alle reinen Textabschnitte; Überschrift mit Zusatz „ |2“ erzwingt, „ |1“ verhindert es
+      const COLGAP = 8, COLW = (CW0 - COLGAP) / 2, twoCol = {};
+      {
+        const flag = {}, ok = {};
+        rows.forEach((r, i) => {
+          const si = secOf[i];
+          if (r.type === 'head') { const m = /\s*\|([12])\s*$/.exec(r.text); if (m) { flag[si] = m[1]; r.text = r.text.replace(/\s*\|[12]\s*$/, ''); } return; }
+          if (r.type === 'blank' || r.type === 'note') return;
+          ok[si] = (ok[si] !== false) && (r.type === 'text' || r.type === 'chords') && !DI;
+        });
+        Object.keys(ok).forEach(k => { twoCol[k] = !!ok[k] && (flag[k] ? flag[k] === '2' : song.cols === '2'); });
+        // ein einzelner Abschnitt allein bliebe halbleer: nur Läufe aus mindestens zwei aufeinanderfolgenden Abschnitten
+        const ids = Object.keys(twoCol).map(Number).sort((a, b) => a - b);
+        for (let i = 0; i < ids.length;) { let j = i; while (j + 1 < ids.length && twoCol[ids[j + 1]] && twoCol[ids[i]] && ids[j + 1] === ids[j] + 1) j++; if (twoCol[ids[i]] && j === i) twoCol[ids[i]] = false; i = j + 1; }
+      }
       const srcFull = {}; rows.forEach((r, i) => { if (r.type !== 'head' && r.type !== 'blank') srcFull[secOf[i]] = true; });
       const maxBars = {}; rows.forEach((r, i) => { if (r.type === 'grid' || r.type === 'bars') maxBars[secOf[i]] = Math.max(maxBars[secOf[i]] || 0, r.bars.length); });
       const hasLyrBars = {}; rows.forEach((r, i) => { if (r.type === 'bars' || r.type === 'glyr') hasLyrBars[secOf[i]] = true; });
@@ -4394,6 +4410,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       rows.forEach((r, i) => {
         if (NOTESV) return;
         const si = secOf[i];
+        CW = twoCol[si] && (r.type === 'text' || r.type === 'chords') ? COLW : CW0;
         if (r.type === 'blank') { blocks.push({ h: l * 0.55, it: [], sec: si, blank: true }); lastGrid = null; return; }
         if (r.type === 'head') {
           let ht = r.text + (false ? ':' : '');
@@ -4553,6 +4570,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           return;
         }
       });
+      CW = CW0;
       if (NOTESV) {
         const { seq, first } = usedChords(song), tones = {};
         const names = Object.keys(first).filter(n => (tones[n] = chordTones(first[n], song)));
@@ -4587,6 +4605,19 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           blocks[i - 1].it.forEach(o => { if (o.t === 'line' && !o.dg) o.y2 += ext; });
           blocks[i - 1].keep = true;
         }
+      }
+      CW = CW0;
+      // zweispaltige Abschnitte: ganze Abschnitte (Strophe, Refrain …) bleiben zusammen, erst links, dann rechts
+      for (let i = 0; i < blocks.length; i++) {
+        if (!twoCol[blocks[i].sec]) continue;
+        let j = i; while (j < blocks.length && twoCol[blocks[j].sec]) j++;
+        const secs = []; for (let k = i; k < j; k++) { const b = blocks[k]; if (!secs.length || secs[secs.length - 1].id !== b.sec) secs.push({ id: b.sec, bl: [] }); secs[secs.length - 1].bl.push(b); }
+        secs.forEach(x => { while (x.bl.length && x.bl[x.bl.length - 1].blank) x.bl.pop(); x.h = x.bl.reduce((a, b) => a + b.h, 0) + l * 0.55; });
+        if (secs.length < 2) { i = j - 1; continue; }
+        let best = 1, bs = 1e9; for (let k = 1; k < secs.length; k++) { const hl = secs.slice(0, k).reduce((a, x) => a + x.h, 0), hr = secs.slice(k).reduce((a, x) => a + x.h, 0), sc = Math.max(hl, hr); if (sc < bs) { bs = sc; best = k; } }
+        const stack = (arr, dx) => { let y = 0; const it = []; for (const x of arr) { for (const b of x.bl) { for (const o of b.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } if ('x' in q) q.x += dx; if ('x1' in q) { q.x1 += dx; q.x2 += dx; } it.push(q); } y += b.h; } y += l * 0.55; } return { it, h: y }; };
+        const ca = stack(secs.slice(0, best), 0), cb = stack(secs.slice(best), COLW + COLGAP);
+        blocks.splice(i, j - i, { h: Math.max(ca.h, cb.h), it: [...ca.it, ...cb.it], sec: secs[0].id });
       }
       // Überschriften ohne Inhalt (z. B. Intro in „nur Text“) weglassen
       const kept = blocks.filter((b, i) => { if (!b.head) return true; if (!srcFull[b.sec]) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
@@ -5024,7 +5055,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fCols: 'cols', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
 function updOff() {
   const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
