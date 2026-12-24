@@ -1497,14 +1497,17 @@
             if (!S.left) page.items.push({ t: 'line', x1: ML, y1: ry, x2: ML + CW, y2: ry, w: 0.35, col: S.col });
             const info = [], mpt = +song.mpt || 14, moff = (mpt - 14) * 0.35;
             const kl = keyLabel(song);
-            if (kl) info.push(kl + ((song.transpose || 0) ? ' (orig. ' + keyLabel({ ...song, transpose: 0 }) + ')' : ''));
+            // Tonart: fett, in Überschriftfarbe, eine Größe größer, rechts am Rand (keine Originaltonart in Klammern)
+            const kpt = mpt + 2;
+            const klw = kl ? tw('AS', 'bold', kpt, kl) : 0;
             const left = [];
             if (song.time && String(song.time).trim()) left.push(String(song.time).trim());
             if (song.tempo) left.push(song.tempo + (/^\d+$/.test(String(song.tempo).trim()) ? ' bpm' : ''));
             if (song.capo) info.push('Capo ' + song.capo);
             if (left.length) page.items.push(text(ML, ry + 6.3 + moff, left.join('  ·  '), 'AS', 'normal', mpt, GREY));
-            if (info.length) page.items.push(text(ML + CW, ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
-            y = ry + ((info.length || left.length) ? 11 + moff : 5);
+            if (kl) page.items.push(text(ML + CW, ry + 6.3 + moff + 0.3, kl, 'AS', 'bold', kpt, S.col, 'right'));
+            if (info.length) page.items.push(text(ML + CW - (kl ? klw + 5 : 0), ry + 6.3 + moff, info.join('  ·  '), 'AS', 'normal', mpt, GREY, 'right'));
+            y = ry + ((info.length || left.length || kl) ? 11 + moff : 5);
             if (DG) { for (const o of DG.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } page.items.push(q); } y += DG.h; }
           } else y = MT;
         };
@@ -1539,7 +1542,7 @@
         const short = song.short || song.title || '';
         pages.forEach((p, i) => {
           const fy = H - MB - 0.5;
-          p.items.push(text(ML, fy, short, 'AS', 'normal', 9.5, GREY));
+          p.items.push(text(ML + CW / 2, fy, short, 'AS', 'normal', 9.5, GREY, 'center'));
           p.items.push(text(ML + CW, fy, (i + 1) + ' / ' + pages.length, 'AS', 'bold', 12, INK, 'right'));
         });
       }
