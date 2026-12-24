@@ -1072,7 +1072,7 @@
       const S = SERIES[song.series] || SERIES.standard;
       const land = song.orient === 'l';
       const W = land ? 297 : 210, H = land ? 210 : 297;
-      const ML = 22, MR = 15, MT = 13, MB = 12, CW = W - ML - MR;
+      const ML = 22, MR = 15, MT = 13, MB = 12, CW0 = W - ML - MR; let CW = CW0;
       const lp = +song.size || 13, cp = lp * 0.96;
       const l = lp * MM, c = cp * MM;
       const LSF = Math.min(3, Math.max(0.6, (+song.ls || 1.15) / 1.15)), LD = l * 1.42 * (LSF - 1);
@@ -1157,6 +1157,18 @@
 
       // Abschnitte (für gleiche Taktbreiten)
       const secOf = []; let sec = 0; rows.forEach(r => { if (r.type === 'head') sec++; secOf.push(sec); });
+      // Zweispaltig (Plus): song.cols === '2' für alle reinen Textabschnitte; Überschrift mit Zusatz „ |2“ erzwingt, „ |1“ verhindert es
+      const COLGAP = 8, COLW = (CW0 - COLGAP) / 2, twoCol = {};
+      {
+        const flag = {}, ok = {};
+        rows.forEach((r, i) => {
+          const si = secOf[i];
+          if (r.type === 'head') { const m = /\s*\|([12])\s*$/.exec(r.text); if (m) { flag[si] = m[1]; r.text = r.text.replace(/\s*\|[12]\s*$/, ''); } return; }
+          if (r.type === 'blank' || r.type === 'note') return;
+          ok[si] = (ok[si] !== false) && (r.type === 'text' || r.type === 'chords') && !DI;
+        });
+        Object.keys(ok).forEach(k => { twoCol[k] = !!ok[k] && (flag[k] ? flag[k] === '2' : song.cols === '2'); });
+      }
       const srcFull = {}; rows.forEach((r, i) => { if (r.type !== 'head' && r.type !== 'blank') srcFull[secOf[i]] = true; });
       const maxBars = {}; rows.forEach((r, i) => { if (r.type === 'grid' || r.type === 'bars') maxBars[secOf[i]] = Math.max(maxBars[secOf[i]] || 0, r.bars.length); });
       const hasLyrBars = {}; rows.forEach((r, i) => { if (r.type === 'bars' || r.type === 'glyr') hasLyrBars[secOf[i]] = true; });
@@ -1261,6 +1273,7 @@
       rows.forEach((r, i) => {
         if (NOTESV) return;
         const si = secOf[i];
+        CW = twoCol[si] && (r.type === 'text' || r.type === 'chords') ? COLW : CW0;
         if (r.type === 'blank') { blocks.push({ h: l * 0.55, it: [], sec: si, blank: true }); lastGrid = null; return; }
         if (r.type === 'head') {
           let ht = r.text + (false ? ':' : '');
@@ -1420,6 +1433,7 @@
           return;
         }
       });
+      CW = CW0;
       if (NOTESV) {
         const { seq, first } = usedChords(song), tones = {};
         const names = Object.keys(first).filter(n => (tones[n] = chordTones(first[n], song)));
@@ -1454,6 +1468,22 @@
           blocks[i - 1].it.forEach(o => { if (o.t === 'line' && !o.dg) o.y2 += ext; });
           blocks[i - 1].keep = true;
         }
+      }
+      CW = CW0;
+      // zweispaltige Abschnitte: Zeilen auf zwei Spalten verteilen (bei einer Leerzeile zwischen Strophen, wenn möglich)
+      for (let i = 0; i < blocks.length; i++) {
+        const b0 = blocks[i];
+        if (b0.head || !twoCol[b0.sec]) continue;
+        let j = i; while (j < blocks.length && !blocks[j].head && blocks[j].sec === b0.sec) j++;
+        const g = blocks.slice(i, j); while (g.length && g[g.length - 1].blank) g.pop();
+        const tot = g.reduce((a, b) => a + b.h, 0);
+        let best = -1, bs = 1e9, acc = 0;
+        for (let k = 0; k < g.length - 1; k++) { acc += g[k].h; const sc = Math.max(acc, tot - acc) + (g[k + 1].blank || g[k].blank ? 0 : l * 1.2); if (sc < bs) { bs = sc; best = k + 1; } }
+        if (best < 1) { i = j - 1; continue; }
+        const A = g.slice(0, best), B2 = g.slice(best).filter((b, n) => !(n === 0 && b.blank));
+        const stack = (arr, dx) => { let y = 0; const it = []; for (const b of arr) { for (const o of b.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } if ('x' in q) q.x += dx; if ('x1' in q) { q.x1 += dx; q.x2 += dx; } it.push(q); } y += b.h; } return { it, h: y }; };
+        const ca = stack(A, 0), cb = stack(B2, COLW + COLGAP);
+        blocks.splice(i, j - i, { h: Math.max(ca.h, cb.h), it: [...ca.it, ...cb.it], sec: b0.sec });
       }
       // Überschriften ohne Inhalt (z. B. Intro in „nur Text“) weglassen
       const kept = blocks.filter((b, i) => { if (!b.head) return true; if (!srcFull[b.sec]) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
