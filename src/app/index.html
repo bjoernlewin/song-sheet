@@ -413,7 +413,9 @@ let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
 // Öffentliche Fassung: wer schon eine ältere Liederliste gespeichert hat, bekommt fehlende Startlieder einmalig dazu (nichts wird überschrieben)
 if (KEY === 'liedblatt.public.v1') { try { if (!localStorage.getItem(KEY + '.welt')) { if (Object.keys(state.songs).length) { const da = new Set(Object.values(state.songs).map(s => s.title)); for (const f of START_LIEDER) { const c = f(); if (da.has(c.title)) continue; if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; } localStorage.setItem(KEY, JSON.stringify(state)); } localStorage.setItem(KEY + '.welt', '1'); } } catch (e) { } }
+const LEER = !Object.keys(state.songs).length;
 if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }
+if (LEER) for (const c of Object.values(state.songs)) c.seed = c.updated;
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
@@ -852,6 +854,17 @@ function pushRemote(s) {
 async function pushImage(s, n) { if (!IMGCOL) return; try { await IMGCOL.doc(s.id + '_' + n).set({ song: s.id, n: String(n), ...s.images[n] }); } catch (e) { toast(T('Bild nur auf diesem Gerät gespeichert (zu groß für den Abgleich).')); } }
 function dropImage(s, n) { if (IMGCOL) IMGCOL.doc(s.id + '_' + n).delete().catch(() => { }); }
 function dropRemote(s) { if (!COL) return; COL.doc(s.id).delete().catch(() => { }); for (const n of Object.keys(s.images || {})) dropImage(s, n); }
+// Abgleich: Startlieder nur ein einziges Mal ins Konto legen; unveränderte Startlieder eines neuen Geräts nicht doppelt hochladen
+function seedSync(remote, done) {
+  if (Object.keys(remote).length) for (const [k, l] of Object.entries(state.songs)) if (l.seed && l.seed === l.updated && !remote[k]) delete state.songs[k];
+  if (!done) {
+    const da = new Set([...Object.values(state.songs), ...Object.values(remote)].map(s => s.title));
+    for (const f of START_LIEDER) { const c = f(); if (da.has(c.title)) continue; if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; }
+    COL.doc('_welt').set({ type: 'marker' }).catch(() => { });
+  }
+  if (!isCourse(state.cur) && !state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
+  saveLocal(); renderList(); loadForm();
+}
 var lastStatus = ''; function setStatus(m) { lastStatus = m; $('status').textContent = T(m); }
 (async () => {
   if (!window.claude || !window.claude.use) { setStatus('im Browser gespeichert'); return; }
@@ -879,7 +892,7 @@ var lastStatus = ''; function setStatus(m) { lastStatus = m; $('status').textCon
       }
       if (!snap.metadata.fromCache) {
         clearTimeout(timer);
-        if (first) { for (const [k, l] of Object.entries(state.songs)) if (!remote[k] || (l.updated || 0) > (remote[k].updated || 0)) { pushRemote(l); for (const n of Object.keys(l.images || {})) if (l.images[n].src) pushImage(l, n); } first = false; }
+        if (first) { seedSync(remote, snap.docs.some(d => d.id === '_welt')); for (const [k, l] of Object.entries(state.songs)) if (!remote[k] || (l.updated || 0) > (remote[k].updated || 0)) { pushRemote(l); for (const n of Object.keys(l.images || {})) if (l.images[n].src) pushImage(l, n); } first = false; }
         setStatus('auf allen Geräten');
       }
       if (landSongs()) changed = true;
