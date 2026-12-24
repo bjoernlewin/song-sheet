@@ -5270,11 +5270,10 @@ $('bPdf').onclick = () => {
   const s = song(); const pages = lastPages || E.layout(s, F);
   try {
     const doc = LS.toPDF(JS, F, s, pages);
-    // Dateiname: Titel (Tonart, Ausgabeart).pdf
+    // Dateiname: Titel (Tonart)_Ausgabeart.pdf, „und“ wird zu „+“
     let kl = ''; try { kl = LS.keyLabel(s) || ''; } catch (e) { }
-    const vo = $('fView'), vl = vo && vo.selectedOptions[0] ? vo.selectedOptions[0].textContent.trim() : '';
-    const extra = [kl, vl].filter(Boolean).join(', ');
-    saveFile(safeName(fullTitle(s)) + (extra ? ' (' + safeName(extra) + ')' : '') + '.pdf', doc.output('blob'), 'application/pdf');
+    const vo = $('fView'), vl = vo && vo.selectedOptions[0] ? vo.selectedOptions[0].textContent.trim().replace(/\s+(und|and)\s+/gi, '+') : '';
+    saveFile(safeName(fullTitle(s)) + (kl ? ' (' + safeName(kl) + ')' : '') + (vl ? '_' + safeName(vl) : '') + '.pdf', doc.output('blob'), 'application/pdf');
   } catch (e) { toast(T('PDF fehlgeschlagen: ') + e.message); }
 };
 $('bCho').onclick = () => saveFile(safeName(fullTitle(song())) + '.txt', LS.toChordPro(song()), 'text/plain');
