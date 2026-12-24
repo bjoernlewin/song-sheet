@@ -4978,6 +4978,8 @@ const WELT_SPRACHE = ['sv', 'fr', 'es', 'pl', 'uk', 'da', 'nl', 'pt', 'tr', 'en'
 const START_LIEDER = (() => { const a = WELT_SPRACHE.indexOf(LANG); const f = LANG === 'de' ? ALLE_JAHRE : () => Object.assign(ALLE_JAHRE(), { notation: 'en', minor: 'm' }); const r = [f, ...WELT]; if (a >= 0) r.unshift(r.splice(a + 1, 1)[0]); return r; })();
 let state = { songs: {}, cur: null };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.songs) state = s; } catch (e) { }
+// Öffentliche Fassung: wer schon eine ältere Liederliste gespeichert hat, bekommt fehlende Startlieder einmalig dazu (nichts wird überschrieben)
+if (KEY === 'liedblatt.public.v1') { try { if (!localStorage.getItem(KEY + '.welt')) { if (Object.keys(state.songs).length) { const da = new Set(Object.values(state.songs).map(s => s.title)); for (const f of START_LIEDER) { const c = f(); if (da.has(c.title)) continue; if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; } localStorage.setItem(KEY, JSON.stringify(state)); } localStorage.setItem(KEY + '.welt', '1'); } } catch (e) { } }
 if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
