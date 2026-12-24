@@ -1168,6 +1168,9 @@
           ok[si] = (ok[si] !== false) && (r.type === 'text' || r.type === 'chords') && !DI;
         });
         Object.keys(ok).forEach(k => { twoCol[k] = !!ok[k] && (flag[k] ? flag[k] === '2' : song.cols === '2'); });
+        // ein einzelner Abschnitt allein bliebe halbleer: nur Läufe aus mindestens zwei aufeinanderfolgenden Abschnitten
+        const ids = Object.keys(twoCol).map(Number).sort((a, b) => a - b);
+        for (let i = 0; i < ids.length;) { let j = i; while (j + 1 < ids.length && twoCol[ids[j + 1]] && twoCol[ids[i]] && ids[j + 1] === ids[j] + 1) j++; if (twoCol[ids[i]] && j === i) twoCol[ids[i]] = false; i = j + 1; }
       }
       const srcFull = {}; rows.forEach((r, i) => { if (r.type !== 'head' && r.type !== 'blank') srcFull[secOf[i]] = true; });
       const maxBars = {}; rows.forEach((r, i) => { if (r.type === 'grid' || r.type === 'bars') maxBars[secOf[i]] = Math.max(maxBars[secOf[i]] || 0, r.bars.length); });
@@ -1470,20 +1473,17 @@
         }
       }
       CW = CW0;
-      // zweispaltige Abschnitte: Zeilen auf zwei Spalten verteilen (bei einer Leerzeile zwischen Strophen, wenn möglich)
+      // zweispaltige Abschnitte: ganze Abschnitte (Strophe, Refrain …) bleiben zusammen, erst links, dann rechts
       for (let i = 0; i < blocks.length; i++) {
-        const b0 = blocks[i];
-        if (b0.head || !twoCol[b0.sec]) continue;
-        let j = i; while (j < blocks.length && !blocks[j].head && blocks[j].sec === b0.sec) j++;
-        const g = blocks.slice(i, j); while (g.length && g[g.length - 1].blank) g.pop();
-        const tot = g.reduce((a, b) => a + b.h, 0);
-        let best = -1, bs = 1e9, acc = 0;
-        for (let k = 0; k < g.length - 1; k++) { acc += g[k].h; const sc = Math.max(acc, tot - acc) + (g[k + 1].blank || g[k].blank ? 0 : l * 1.2); if (sc < bs) { bs = sc; best = k + 1; } }
-        if (best < 1) { i = j - 1; continue; }
-        const A = g.slice(0, best), B2 = g.slice(best).filter((b, n) => !(n === 0 && b.blank));
-        const stack = (arr, dx) => { let y = 0; const it = []; for (const b of arr) { for (const o of b.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } if ('x' in q) q.x += dx; if ('x1' in q) { q.x1 += dx; q.x2 += dx; } it.push(q); } y += b.h; } return { it, h: y }; };
-        const ca = stack(A, 0), cb = stack(B2, COLW + COLGAP);
-        blocks.splice(i, j - i, { h: Math.max(ca.h, cb.h), it: [...ca.it, ...cb.it], sec: b0.sec });
+        if (!twoCol[blocks[i].sec]) continue;
+        let j = i; while (j < blocks.length && twoCol[blocks[j].sec]) j++;
+        const secs = []; for (let k = i; k < j; k++) { const b = blocks[k]; if (!secs.length || secs[secs.length - 1].id !== b.sec) secs.push({ id: b.sec, bl: [] }); secs[secs.length - 1].bl.push(b); }
+        secs.forEach(x => { while (x.bl.length && x.bl[x.bl.length - 1].blank) x.bl.pop(); x.h = x.bl.reduce((a, b) => a + b.h, 0) + l * 0.55; });
+        if (secs.length < 2) { i = j - 1; continue; }
+        let best = 1, bs = 1e9; for (let k = 1; k < secs.length; k++) { const hl = secs.slice(0, k).reduce((a, x) => a + x.h, 0), hr = secs.slice(k).reduce((a, x) => a + x.h, 0), sc = Math.max(hl, hr); if (sc < bs) { bs = sc; best = k; } }
+        const stack = (arr, dx) => { let y = 0; const it = []; for (const x of arr) { for (const b of x.bl) { for (const o of b.it) { const q = { ...o }; if ('y' in q) q.y += y; if ('y1' in q) { q.y1 += y; q.y2 += y; } if ('x' in q) q.x += dx; if ('x1' in q) { q.x1 += dx; q.x2 += dx; } it.push(q); } y += b.h; } y += l * 0.55; } return { it, h: y }; };
+        const ca = stack(secs.slice(0, best), 0), cb = stack(secs.slice(best), COLW + COLGAP);
+        blocks.splice(i, j - i, { h: Math.max(ca.h, cb.h), it: [...ca.it, ...cb.it], sec: secs[0].id });
       }
       // Überschriften ohne Inhalt (z. B. Intro in „nur Text“) weglassen
       const kept = blocks.filter((b, i) => { if (!b.head) return true; if (!srcFull[b.sec]) return true; for (let j = i + 1; j < blocks.length; j++) { if (blocks[j].head) return false; if (!blocks[j].blank) return true; } return false; });
