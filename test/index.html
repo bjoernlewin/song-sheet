@@ -71,7 +71,9 @@ body.lang-en .l-de{display:none!important}body:not(.lang-en) .l-en{display:none!
 </header>
 <style>
 #menu{position:fixed;right:12px;top:62px;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:none;flex-direction:column;gap:4px;box-shadow:0 8px 30px #0003;width:250px}
-#menu.on{display:flex}#menu button{text-align:left;border:0}#menu select{margin:4px 10px;min-height:36px;font:inherit}
+#menu.on{display:flex}#menu{overflow:auto}
+#shade{position:fixed;inset:0;z-index:7;background:#0002;display:none;cursor:pointer;touch-action:none}#shade.on{display:block}@media print{#shade{display:none!important}}
+body.popup header{z-index:8}@media(max-width:600px){body.popup header{position:relative}}#menu button{text-align:left;border:0}#menu select{margin:4px 10px;min-height:36px;font:inherit}
 #menu label{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:8px;cursor:pointer}#menu label:hover{background:var(--bg)}
 </style>
 <div id="menu" role="menu">
@@ -5352,6 +5354,22 @@ $('bPv').onclick = () => setPvHidden(!document.querySelector('main').classList.c
   sp.addEventListener('keydown', ev => { if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return; ev.preventDefault(); setW($('ed').getBoundingClientRect().width + (ev.key === 'ArrowLeft' ? -32 : 32)); save(); });
 }
 $('bList').onclick = () => { if (wide()) { setListHidden(!document.querySelector('main').classList.contains('nolist')); schedule(50); } else $('list').classList.toggle('on'); };
+// Aufgeklappte Liederliste (schmaler Bildschirm) und „Mehr …“: ein Tipp daneben schließt nur, ohne in ein Feld darunter zu treffen
+{ const sh = document.createElement('div'); sh.id = 'shade'; document.body.appendChild(sh);
+  const sync = () => {
+    const l = $('list').classList.contains('on') && !wide(), m = $('menu').classList.contains('on');
+    sh.classList.toggle('on', l || m); document.body.classList.toggle('popup', l || m);
+    const top = Math.max(0, Math.round(document.querySelector('header').getBoundingClientRect().bottom));
+    $('list').style.top = l ? top + 'px' : '';
+    $('menu').style.top = m ? top + 2 + 'px' : ''; $('menu').style.maxHeight = m ? 'calc(100dvh - ' + (top + 10) + 'px)' : '';
+  };
+  const shut = () => { $('list').classList.remove('on'); $('menu').classList.remove('on'); };
+  sh.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); shut(); };
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') shut(); });
+  $('bMore').addEventListener('click', () => $('list').classList.remove('on'));
+  for (const id of ['list', 'menu']) new MutationObserver(sync).observe($(id), { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', sync);
+}
 function showTab(t) { $('ed').classList.toggle('on', t === 'ed'); $('pv').classList.toggle('on', t === 'pv'); $('tEd').classList.toggle('on', t === 'ed'); $('tPv').classList.toggle('on', t === 'pv'); }
 $('tEd').onclick = () => showTab('ed'); $('tPv').onclick = () => { showTab('pv'); schedule(0); };
 
