@@ -187,6 +187,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
       <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
       <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+      <label class="plus">Spalten (nur Text)<select id="fCols"><option value="" selected>1 Spalte</option><option value="2">2 Spalten</option></select></label>
       <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
       <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
       <label>Design<select id="fSeries"></select></label>
@@ -5054,7 +5055,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fCols: 'cols', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
 function updOff() {
   const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
