@@ -20,15 +20,21 @@ button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,i
 body.editBig{overflow:hidden}body.editBig header,body.editBig #tabs,body.editBig #ed>*:not(#tools):not(#body){visibility:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;overscroll-behavior:contain;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
 button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 /* Farben passend zu itslearning */
-html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--ink:light-dark(#333333,#efecf1);--mut:light-dark(#616161,#b3abb9);--line:light-dark(#d6d6d6,#47404d);--acc:light-dark(#5d4a68,#cbb9d6);--go:light-dark(#008859,#5fd0a4)}
-html.its body{background:var(--bg)}html.its #pv{background:light-dark(#e6e6e6,#141216)}
+html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--ink:light-dark(#333333,#efecf1);--mut:light-dark(#616161,#b3abb9);--line:light-dark(#dcdcdc,#47404d);--acc:light-dark(#5d4a68,#cbb9d6);--go:light-dark(#347d56,#5fd0a4);--rim:light-dark(#b3a5bf,#47404d);--on:light-dark(#efe9f8,#cbb9d6);--onink:light-dark(#333333,#1d1a20);--orange:light-dark(#db7930,transparent)}
+html.its body{background:var(--bg)}html.its #pv{background:light-dark(#e9e9e9,#141216)}
+html.its:not(.xmas) button,html.its:not(.xmas) .f input,html.its:not(.xmas) .f select,html.its:not(.xmas) #list input{border-color:var(--rim)}
+html.its:not(.xmas) #menu button{border-color:transparent}
 html.its:not(.xmas) button.pri{background:var(--go);border-color:var(--go)}
-html.its:not(.xmas) #songs li:hover:not(.on){background:light-dark(#efeaf2,#38323d)}
-html.its a{color:light-dark(#00458f,#8fc1f5)}
+html.its:not(.xmas) .seg button.on,html.its:not(.xmas) #bPv.on,html.its:not(.xmas) #bList.on,html.its:not(.xmas) #tabs button.on{background:var(--on);color:var(--onink);border-color:var(--rim);box-shadow:inset 0 -3px 0 var(--orange)}
+html.its:not(.xmas) .chips button.on{background:var(--on);color:var(--onink);border-color:var(--acc)}
+html.its:not(.xmas) #songs li.on{background:var(--on);color:var(--onink);box-shadow:inset 4px 0 0 var(--orange)}
+html.its:not(.xmas) #songs li:hover:not(.on){background:light-dark(#f7f4fb,#38323d)}
+html.its:not(.xmas) header h1{color:light-dark(#333333,#cbb9d6)}
+html.its header .shop{color:var(--mut)}html.its .credit a{color:inherit}
 html.its button:focus-visible,html.its select:focus-visible,html.its input:focus-visible,html.its textarea:focus-visible{outline-color:light-dark(#00458f,#8fc1f5)}
-html.its.solo:not(.xmas) header{background:#5d4a68;border-bottom-color:#42354a}
-html.its.solo:not(.xmas) header h1,html.its.solo:not(.xmas) header #status,html.its.solo:not(.xmas) header .shop,html.its.solo:not(.xmas) header #popout{color:#fff!important}
-html.its.solo:not(.xmas) header .seg button.on,html.its.solo:not(.xmas) header #bPv.on,html.its.solo:not(.xmas) header #bList.on{background:light-dark(#dad2df,#cbb9d6);color:#2b2230;border-color:#dad2df}
+html.its.solo:not(.xmas) header{background:light-dark(#ffffff,#5d4a68);border-bottom-color:light-dark(#dcdcdc,#42354a);box-shadow:inset 0 4px 0 var(--orange)}
+html.its.solo:not(.xmas) header h1{color:light-dark(#333333,#ffffff)}
+html.its.solo:not(.xmas) header #status,html.its.solo:not(.xmas) header .shop{color:light-dark(#616161,#ffffff)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -49,9 +55,9 @@ document.documentElement.classList.add('its'); if (window.self === window.top) d
 function xmasOn() { let v = null; try { const q = new URLSearchParams(location.search).get('xmas'); if (q === '0' || q === '1') localStorage.setItem(XMAS_KEY, q); v = localStorage.getItem(XMAS_KEY); } catch (e) { } return v === null ? XMAS_DEFAULT : v === '1'; }
 document.documentElement.classList.toggle('xmas', xmasOn());
 /* Hell/Dunkel: Auto (Geräteeinstellung), Hell, Dunkel – wird im Browser gemerkt */
-const THEME_KEY = 'liedblatt.theme';
+const THEME_KEY = 'liedblatt.its.theme';
 function setTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
-try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }
+setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) { }
 </script>
 <link rel="icon" type="image/png" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -5764,7 +5770,7 @@ function fromChordPro(txt, fname) {
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
 $('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG !== 'de') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; setsAsk = false; if (state.fold && !isCourse(s.id)) addTo(s, state.fold); saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
-$('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
+$('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = 'light'; try { c = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
 $('mXmas').onclick = () => { $('menu').classList.remove('on'); const on = !document.documentElement.classList.contains('xmas'); document.documentElement.classList.toggle('xmas', on); try { localStorage.setItem(XMAS_KEY, on ? '1' : '0'); } catch (e) { } };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
 let delArm = 0;
