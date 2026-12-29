@@ -72,10 +72,31 @@ html.emb #sets{display:flex;align-items:center;gap:8px;margin:0 0 6px}html.emb #
 html.emb .chips button,html.emb #fSets button{min-height:32px}
 html.emb #trans{padding:0;background:none;border:0;margin-bottom:6px;gap:6px}html.emb #trans button{min-height:32px}html.emb #trans b{min-width:56px}
 html.emb .tools{margin-bottom:4px}html.emb .tools button{min-height:32px}
-html.emb #ed>#body{flex:1 0 150px;min-height:150px;resize:none;border-radius:4px;border-color:var(--rim)}
+html.emb #ed>#body{flex:1 0 150px;min-height:150px;resize:none;border-radius:0 0 4px 4px;border-color:var(--line)}
 html.emb.big main{display:block;overflow:auto}html.emb.big #list,html.emb.big #ed,html.emb.big #split{display:none}
 html.emb.big main #pages svg{width:100%!important;max-width:820px!important;height:auto!important;cursor:zoom-out}
 }
+/* Schrift und Grautöne wie in itslearning: Überschriften fett und dunkelviolett, Feldnamen fett, Eingaben normal */
+html.its:not(.xmas){--head:light-dark(#42354a,#e3d8ea);--edge:light-dark(#8a8a8a,#6b6272);--link:light-dark(#00458f,#8fc1f5)}
+html.its:not(.xmas) .f label{color:var(--ink);font-weight:700}
+html.its:not(.xmas) .f input,html.its:not(.xmas) .f select,html.its:not(.xmas) #list input{font-weight:400;border-color:var(--edge)}
+html.its:not(.xmas) ::placeholder{color:var(--mut);opacity:.85}
+html.its:not(.xmas) #ed .tl{color:var(--head)!important;font-weight:700}html.its:not(.xmas) .grp>.tl{font-size:16px!important}
+html.its:not(.xmas) button{font-weight:700;color:var(--head)}
+html.its:not(.xmas) button.pri,html.its:not(.xmas) #fhead button.nf{color:light-dark(#fff,#111)}
+html.its:not(.xmas) .seg button.on,html.its:not(.xmas) #bPv.on,html.its:not(.xmas) #bList.on,html.its:not(.xmas) #tabs button.on,html.its:not(.xmas) .chips button.on{color:var(--onink)}
+html.its:not(.xmas) .chips button:not(.on){font-weight:400;color:var(--ink)}
+html.its:not(.xmas) #songs li.grp{color:var(--head);font-weight:700;text-transform:none;letter-spacing:0;font-size:14px}
+html.its:not(.xmas) #songs li.on{font-weight:700}html.its:not(.xmas) #songs li small{font-weight:400}
+html.its:not(.xmas) #menu button{font-weight:400;color:var(--ink)}html.its:not(.xmas) #mDel{color:var(--acc2)!important}
+html.its:not(.xmas) #tools{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;margin:0;padding:3px 4px;gap:2px}
+html.its:not(.xmas) #tools button{border-color:transparent;background:none;color:var(--acc)}html.its:not(.xmas) #tools button:hover{background:var(--on);color:var(--onink)}
+html.its:not(.xmas) #body{border:1px solid var(--line);border-radius:0 0 4px 4px}
+html.its #help h3,html.its #conv h3{color:var(--head)}
+/* eingebettet: Umschalter wie die Reiter von itslearning */
+html.emb:not(.xmas) header #bList,html.emb:not(.xmas) header #bPv,html.emb:not(.xmas) header .seg button{background:none;border-color:transparent;border-radius:0;color:var(--ink);font-weight:400;font-size:16px;box-shadow:none}
+html.emb:not(.xmas) header #bList.on,html.emb:not(.xmas) header #bPv.on,html.emb:not(.xmas) header .seg button.on{background:none!important;color:var(--ink)!important;border-color:transparent!important;box-shadow:inset 0 -3px 0 light-dark(#575757,#cbb9d6)!important}
+html.emb:not(.xmas) header #popout{color:var(--link)!important;font-weight:700}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -107,7 +128,7 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 (async () => { try {
   let typed = false; addEventListener('input', () => { typed = true; }, { once: true, capture: true });
   const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : '';
-  if (!/^[0-9a-f]{12}$/.test(v) || v === '5687b0ef7283' || sessionStorage.getItem('its.v') === v) return;
+  if (!/^[0-9a-f]{12}$/.test(v) || v === 'f5d0b79a200a' || sessionStorage.getItem('its.v') === v) return;
   sessionStorage.setItem('its.v', v);
   await fetch(location.href.split('#')[0], { cache: 'reload' }); if (!typed) location.reload();
 } catch (e) { } })();
