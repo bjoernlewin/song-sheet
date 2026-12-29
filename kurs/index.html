@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "LS_as-r",sys
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
 button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-body.editBig{overflow:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;bottom:0;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
+body.editBig{overflow:hidden}body.editBig header,body.editBig #tabs,body.editBig #ed>*:not(#tools):not(#body){visibility:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;overscroll-behavior:contain;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
 button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
@@ -111,6 +111,13 @@ main{display:grid;grid-template-columns:230px minmax(300px,var(--edw,1fr)) 7px m
 #songs li small{display:block;color:var(--mut);font-size:13px}
 #songs li.grp{cursor:default;padding:12px 10px 4px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}#songs li.grp:hover{background:none}
 #kbar{display:none;margin-bottom:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--acc);border-radius:10px;font-size:14px;align-items:center;gap:10px;flex-wrap:wrap}#kbar.on{display:flex}#kbar span{flex:1;min-width:200px}
+#fhead{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#fhead:empty{display:none}#fhead button,#fhead select{min-height:38px;padding:0 10px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}#fhead b{flex:1 1 100%;font-size:18px;padding:2px 4px;overflow-wrap:anywhere}#fhead select{flex:1;min-width:130px}#fhead button.pri{background:var(--acc);color:light-dark(#fff,#111)}
+.nform{display:flex;gap:6px;flex:1 1 100%}#list .nform input,.nform input{flex:1;min-width:0;min-height:40px;margin:0;padding:0 10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+#songs li.fo{display:flex;gap:8px;align-items:center;font-weight:bold}#songs li.fo svg,#fSets svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#songs li.fo span{flex:1;overflow-wrap:anywhere}#songs li.fo i{font-style:normal;font-weight:normal;color:var(--mut);font-size:13px}
+#songs li.row{display:flex;align-items:center;gap:8px}#songs li.row>div{flex:1;min-width:0}#songs li.row>.no{color:var(--mut);min-width:1.4em;text-align:right;font-size:14px}#songs li.on>.no{color:inherit}
+#songs .grab{min-height:36px;width:36px;padding:0;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:grab;touch-action:none;flex:none;opacity:.6}#songs li.drag{opacity:.55;outline:2px dashed var(--acc)}
+#songs .ck{width:22px;height:22px;flex:none;border:2px solid var(--mut);border-radius:6px;display:grid;place-items:center;font-size:15px;line-height:1}#songs .ck.y{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}
+#sets{margin:0 0 10px}#fSets button{display:inline-flex;align-items:center;gap:6px;min-height:36px}#fSets .nform{flex:1 1 100%}
 #songs li.on{background:var(--acc);color:light-dark(#fff,#111)}#songs li.on small{color:inherit;opacity:.8}
 #songs li:hover:not(.on){background:var(--bg)}
 #tabs{display:none}
@@ -128,21 +135,21 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 }
 </style>
 <main>
-  <aside id="list"><input id="q" type="search" placeholder="Suchen …" aria-label="Lieder durchsuchen"><ul id="songs"></ul></aside>
+  <aside id="list"><input id="q" type="search" placeholder="Suchen …" aria-label="Lieder durchsuchen"><div id="fhead"></div><ul id="songs"></ul></aside>
   <div id="tabs"><button id="tEd" class="on">Text</button><button id="tPv">Vorschau</button></div>
 <style>
 #ed{overflow:auto;padding:14px 16px 30px;border-right:1px solid var(--line)}
 .f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-flow:row dense;gap:8px 10px;margin-bottom:10px}
 .f label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
 .f input,.f select{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px;color:var(--ink)}
-.f .wide{grid-column:span 2}
+.f .wide{grid-column:span 2}.grp{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.grp>.tl{font-weight:bold;color:var(--ink)!important}.grp>.f{grid-auto-flow:row}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px;padding:0 11px;font-size:15px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}.chips button.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}.bhint{font-size:12px;color:var(--mut);margin-top:6px;min-height:0}.bhint:empty{display:none}.f label[hidden]{display:none}
 .f label.off{opacity:.32}.f label.off:hover,.f label.off:focus-within{opacity:.65}
 #ed .tl{font-size:13px;color:var(--mut);margin:4px 0 3px}
 #trans{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #trans b{font-size:18px;min-width:110px;text-align:center}
 #trans span{color:var(--mut);font-size:14px}
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.tools button{min-height:36px;padding:0 10px;font-size:15px}
+.tools button{min-height:36px;padding:0 10px;font-size:15px}.tools #bBig{margin-left:auto;width:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}#bBig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #body{width:100%;min-height:55vh;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:16px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;resize:vertical;tab-size:4}
 #conv{display:none;margin-bottom:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--acc);border-radius:10px}#conv.on{display:block}
 #conv h3{margin:0 0 4px;font-size:17px;color:var(--acc)}#conv p{margin:0 0 8px;font-size:14px;color:var(--mut)}#conv code{font:13px ui-monospace,Menlo,Consolas,monospace}
@@ -178,29 +185,39 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label class="plus">Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
       <label class="plus">Größe Infos<select id="fMpt"><option>10</option><option>12</option><option value="">14 (Standard)</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label>
     </div>
-    <div class="f plus">
-      <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
-      <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="caps|">GROSS</option><option value="plain|">normal</option></select></label>
-    </div>
-    <div class="f plus">
-      <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten</option></select></label>
-      <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option><option value="a">im Lied, über jedem Takt</option></select></label>
-      <label>Größe Griffbilder<select id="fDsize"><option value="">automatisch</option><option value="0.75">75 %</option><option value="1">100 %</option><option value="1.3">130 %</option><option value="1.7">170 %</option></select></label>
-      <label>Klaviertöne<select id="fKv"><option value="">3 (Dreiklang)</option><option value="2">2 (2-Finger)</option></select></label>
-      <label>Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
-      <label>Notenzeilen<select id="fStaves"><option value="">Klaviersystem</option><option value="t">nur Violinschlüssel</option><option value="b">nur Bassschlüssel</option></select></label>
-      <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
-      <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
-      <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
-      <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
-      <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
-      <label class="plus">Spalten (nur Text)<select id="fCols"><option value="" selected>1 Spalte</option><option value="2">2 Spalten</option></select></label>
-      <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
-      <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
-      <label>Design<select id="fSeries"></select></label>
-      <label class="wide">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
-      <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+    <div id="sets"><div class="tl">Ordner</div><div class="chips" id="fSets"></div></div>
+    <div class="plus" id="opts">
+      <div id="blatt"><div class="tl">Blatt enthält</div><div class="chips"><button type="button" data-k="t">Text</button><button type="button" data-k="a">Akkorde</button><button type="button" data-k="g">Griffbilder</button><button type="button" data-k="n">Noten</button></div><div class="bhint" id="bHint"></div></div>
+      <div class="grp" data-g="t"><div class="tl">Text</div><div class="f">
+        <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
+      </div></div>
+      <div class="grp" data-g="a"><div class="tl">Akkorde</div><div class="f">
+        <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
+        <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
+      </div></div>
+      <div class="grp" data-g="g"><div class="tl">Griffbilder</div><div class="f">
+        <label class="wide">Art der Griffbilder<select id="fDiag"><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
+        <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option><option value="e">im Lied, über jedem Akkord</option><option value="a">im Lied, über jedem Takt</option></select></label>
+        <label>Größe Griffbilder<select id="fDsize"><option value="">automatisch</option><option value="0.75">75 %</option><option value="1">100 %</option><option value="1.3">130 %</option><option value="1.7">170 %</option></select></label>
+      </div></div>
+      <div class="grp" data-g="n"><div class="tl">Noten</div><div class="f">
+        <label>Töne pro Akkord<select id="fKv"><option value="">3</option><option value="2">2</option></select></label>
+        <label>Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
+        <label>Bass (linke Hand)<select id="fStaves"><option value="">mit Bass (Klaviersystem)</option><option value="t">ohne Bass (nur Violinschlüssel)</option><option value="b">nur Bass (Bassschlüssel)</option></select></label>
+        <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
+      </div></div>
+      <div class="grp" data-g="l"><div class="tl">Layout</div><div class="f">
+        <label>Design<select id="fSeries"></select></label>
+        <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="caps|">GROSS</option><option value="plain|">normal</option></select></label>
+        <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+        <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
+        <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+        <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
+        <label class="plus">Spalten (nur Text)<select id="fCols"><option value="" selected>1 Spalte</option><option value="2">2 Spalten</option></select></label>
+        <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
+        <label class="wide" hidden>Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
+        <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+      </div></div>
     </div>
     <div class="tl">Transponieren</div>
     <div id="trans">
@@ -211,7 +228,6 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <span id="tInfo"></span>
     </div>
     <div class="tools" id="tools">
-      <button id="bBig" title="Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)">Groß</button>
       <button data-ins="[]" title="Akkord an der Schreibmarke">[ Chord ]</button>
       <button data-ins="- " title="eine Zählzeit" class="plus">–</button>
       <button data-ins="| " title="Taktstrich">|</button>
@@ -225,6 +241,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <button id="bImg" class="plus">Bild …</button><input id="fImg" type="file" accept="image/*" hidden>
       <button id="bUndo" title="Rückgängig (Strg/⌘ + Z)" aria-label="Rückgängig">↶</button>
       <button id="bRedo" title="Wiederholen (Strg/⌘ + Umschalt + Z)" aria-label="Wiederholen">↷</button>
+      <button id="bBig" title="Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)" aria-label="Groß"></button>
     </div>
     <textarea id="body" spellcheck="false" aria-label="Liedtext mit Akkorden"></textarea>
     <div id="imgs"></div>
@@ -258,7 +275,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       </div>
       <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
-      <p>Bei „Ausgabe“ wählst Du „Akkorde“ (Chordsheet für die Gitarre) oder „Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
+      <p class="plus">Unter „Blatt enthält“ schaltest Du ein, was auf dem Blatt stehen soll: Text, Akkorde, Griffbilder, Noten – in fast jeder Kombination, aus demselben Lied, ohne etwas umzuschreiben. Nur „Akkorde“ ergibt ein Chordsheet für die Gitarre, nur „Text“ ein Blatt für die Sänger. Darunter erscheinen jeweils nur die Einstellungen, die dazu passen.</p>
+      <h3>Ordner und Setlists</h3>
+      <p>Unter „Ordner“ legst Du ein Lied in einen oder mehrere Ordner, oder mit „+ Neuer Ordner“ gleich in einen neuen. Lieder aus Ordnern stehen dann nicht mehr einzeln in der Übersicht; die Suche dort findet sie trotzdem. In „☰ Lieder“ öffnet ein Tipp den Ordner. Dort wählst Du „Eigene Reihenfolge“ (am Griff ≡ ziehen) oder „Alphabetisch“; Zahlen am Titelanfang werden aufsteigend sortiert. „Lieder wählen“ nimmt vorhandene Lieder auf. Beim Auflösen eines Ordners bleiben die Lieder erhalten.</p>
       </div>
       <div class="plus kurs">
       <h3>Kurs-Liederliste</h3>
@@ -267,16 +286,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <h3>Takte mit Text und Akkorden</h3>
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
       <h3 class="plus">Griffbilder</h3>
-      <p class="plus">Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
+      <p class="plus">„Griffbilder“ einschalten und bei „Art der Griffbilder“ Gitarre oder Keyboard wählen. Die Akkorde sind dabei immer mit an. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
       <p class="plus">Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
-      <p class="plus">„im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
-      <p class="plus">„Noten“ zeigt alle Akkorde oben im Klaviersystem: rechts die Lage mit Stimmführung (drei Töne ab c'), links der Grundton bzw. bei <code>C/E</code> der Basston, als halbe Noten ohne Rhythmus.</p>
-      <p class="plus">„Klaviertöne“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2 (2-Finger)“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
+      <p class="plus">„im Lied, über jedem Akkord“ zeigt das Griffbild bei jedem Akkord, nicht nur beim ersten Auftreten. „im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
+      <p class="plus">„Noten“ zeigt das Lied im Klaviersystem: rechts die Akkordtöne mit Stimmführung (ab c'), links der Bass: der Grundton bzw. bei <code>D/F#</code> der Ton nach dem Schrägstrich, auf kurzen Wegen zwischen großem E und c'. Sind „Akkorde“ an, stehen die Akkordnamen darüber; Griffbilder stehen bei Noten oben als Überblick.</p>
+      <p class="plus">„Töne pro Akkord“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
       <p class="plus">„Tonnamen“ schreibt kleine Tonnamen über die Noten, bei Akkorden übereinander (der tiefste Ton unten) – immer dann, wenn sich die Töne ändern. Die Bassstimme bleibt zwischen c (2. Zwischenraum) und c' (1. Hilfslinie) und springt so wenig wie möglich.</p>
       <p>„MusicXML speichern“ im Menü gibt die Noten (mit Akkordsymbolen, Tonart, Taktart und Text je Takt) als Datei aus, die MuseScore, Sibelius, Finale oder Dorico öffnen – zum Weiterarrangieren.</p>
-      <p class="plus">„Notenzeilen“: Klaviersystem, nur Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
-      <p class="plus">Unter „Ausgabe“ → „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Noten mit Text“ setzt zusätzlich den Liedtext unter jeden Takt.</p>
-      <p class="plus">Unter „Ausgabe“ gibt es außerdem „Akkorde und Griffbilder“: die Akkordstruktur ohne Text, mit einem Griffbild über jedem Akkord (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
+      <p class="plus">„Bass (linke Hand)“: mit Bass im Klaviersystem, ohne Bass nur der Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur der Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
+      <p class="plus">Mit „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Text“ dazu setzt den Liedtext unter jeden Takt.</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
       <p>Die Grundtaktart oben bei „Taktart“ eintragen, z. B. <code>4/4</code>, <code>3/4</code> oder <code>6/8</code>. Ein Taktwechsel steht vorn im Takt: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> Der Takt wird so viel kürzer oder länger gezeichnet, wie er dauert, damit die Zählzeiten im Raster untereinander bleiben; am Taktanfang steht die neue Taktart.</p>
@@ -315,7 +333,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       </div>
       <div class="plus">
       <h3>Two versions from one song</h3>
-      <p>Under “Output” choose “Chords” (chord sheet for guitar) or “Lyrics” (for the singers) – from the same song, without rewriting anything.</p>
+      <p class="plus">Under “Sheet contains” you switch on what the sheet should show: lyrics, chords, chord diagrams, notation – in almost any combination, from the same song, without rewriting anything. “Chords” alone gives a chord sheet for guitar, “Lyrics” alone a sheet for the singers. Only the matching settings appear below.</p>
+      <h3>Folders and setlists</h3>
+      <p>Under “Folders” you put a song into one or more folders, or straight into a new one with “+ New folder”. Songs in folders no longer appear one by one in the overview; searching there still finds them. In “☰ Songs”, tap a folder to open it. There you choose “My own order” (drag the ≡ handle) or “Alphabetical”; numbers at the start of a title are sorted in ascending order. “Choose songs” adds existing songs. Removing a folder keeps its songs.</p>
       </div>
       <div class="plus kurs">
       <h3>Course song list</h3>
@@ -324,16 +344,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <h3>Bars with lyrics and chords</h3>
       <p>Both in one line, in the same grid as the intro and chorus – so the bar structure stays readable in the verses too: <code>| [Em7]Disarm you with a | [C]smile | [G]and cut you |</code>. Lines without <code>|</code> at the start are set freely, without bars.</p>
       <h3 class="plus">Chord diagrams</h3>
-      <p class="plus">Choose guitar or keyboard under “Chord diagrams”. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
+      <p class="plus">Switch on “Chord diagrams” and choose guitar or keyboard under “Diagram type”. The chords are then always switched on too. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
       <p class="plus">With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
-      <p class="plus">“in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
-      <p class="plus">“Notation” shows all chords at the top on a grand staff: the right hand in the voice-led position (three notes from middle C up), the left hand with the root or, for <code>C/E</code>, the bass note – half notes without rhythm.</p>
-      <p class="plus">“Piano notes” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2 (two-finger)” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
+      <p class="plus">“in the song, above every chord” shows the diagram at every chord, not just the first time. “in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
+      <p class="plus">“Notation” shows the song on a grand staff: the chord notes with voice leading in the right hand (from middle C up), the bass in the left: the root, or for <code>D/F#</code> the note after the slash, moving by short steps between low E and middle C. With “Chords” on, the chord names stand above; with notation, diagrams are shown at the top as an overview.</p>
+      <p class="plus">“Notes per chord” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
       <p class="plus">“Note names” writes small note names above the notes, stacked for chords (lowest note at the bottom) – whenever the notes change. The bass part stays between C3 and middle C and moves as little as possible.</p>
       <p>“Save MusicXML” in the menu exports the notation (with chord symbols, key, time signature and lyrics per bar) as a file that MuseScore, Sibelius, Finale or Dorico can open – for further arranging.</p>
-      <p class="plus">“Staves”: grand staff, treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
-      <p class="plus">“Output” → “Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. “Notation with lyrics” also puts the lyrics under each bar.</p>
-      <p class="plus">“Output” also offers “Chords and diagrams”: the chord structure without lyrics, with a diagram above every chord (guitar if nothing is selected under “Chord diagrams”).</p>
+      <p class="plus">“Bass (left hand)”: with bass on a grand staff, without bass treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
+      <p class="plus">“Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. Switching on “Lyrics” as well puts the lyrics under each bar.</p>
       <div class="plus">
       <h3>Time signature and changes</h3>
       <p>Enter the main time signature under “Time signature”, e.g. <code>4/4</code>, <code>3/4</code> or <code>6/8</code>. A change goes at the start of the bar: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> The bar is drawn shorter or longer according to its length, so the beats stay aligned in the grid; the new time signature appears at the start of the bar.</p>
@@ -994,6 +1013,30 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Keyboard (Stimmführung)": "Keyboard (voice leading)",
 "Keyboard (Grundstellung)": "Keyboard (root position)",
 "Griffbilder wo": "Diagrams where",
+"Blatt enthält": "Sheet contains",
+"Ordner": "Folders",
+"Neuer Ordner": "New folder",
+"Name des Ordners": "Folder name",
+"Fertig": "Done",
+"Reihenfolge": "Order",
+"Eigene Reihenfolge": "My own order",
+"Alphabetisch": "Alphabetical",
+"Lieder wählen": "Choose songs",
+"Umbenennen": "Rename",
+"Auflösen": "Remove folder",
+"Ordner auflösen? Die Lieder bleiben.": "Remove folder? The songs stay.",
+"Diesen Ordner gibt es schon.": "This folder already exists.",
+"Verschieben (ziehen oder Pfeiltasten)": "Move (drag or arrow keys)",
+"Noch keine Lieder in diesem Ordner.": "No songs in this folder yet.",
+"im Lied, über jedem Akkord": "in the song, above every chord",
+"Art der Griffbilder": "Diagram type",
+"Töne pro Akkord": "Notes per chord",
+"Bass (linke Hand)": "Bass (left hand)",
+"mit Bass (Klaviersystem)": "with bass (grand staff)",
+"ohne Bass (nur Violinschlüssel)": "without bass (treble clef only)",
+"nur Bass (Bassschlüssel)": "bass only (bass clef)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "With notation the diagrams are shown at the top as an overview.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrams belong to the chords, so chords are switched on too.",
 "Taktstriche weg": "Remove bars",
 "Wirklich? Nochmal tippen": "Sure? Tap again",
 "Größe Infos": "Size of info",
@@ -1130,7 +1173,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "connecting …",
 "Abgleich noch nicht erreichbar": "sync not reachable yet",
 "auf allen Geräten": "on all devices",
-"Zeilenabstand": "Line spacing"
+"Zeilenabstand": "Line spacing",
+"Übersicht": "Overview",
+"Ohne Ordner": "Not in a folder",
+"Layout": "Layout"
 },
 "es": {
 "(Beispiel – kann gelöscht werden)": "(Ejemplo – se puede borrar)",
@@ -1335,7 +1381,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "conectando …",
 "Abgleich noch nicht erreichbar": "la sincronización aún no está disponible",
 "auf allen Geräten": "en todos los dispositivos",
-"Zeilenabstand": "Interlineado"
+"Zeilenabstand": "Interlineado",
+"Blatt enthält": "La hoja contiene",
+"Ordner": "Carpetas",
+"Neuer Ordner": "Nueva carpeta",
+"Name des Ordners": "Nombre de la carpeta",
+"Übersicht": "Vista general",
+"Ohne Ordner": "Sin carpeta",
+"Fertig": "Listo",
+"Reihenfolge": "Orden",
+"Eigene Reihenfolge": "Orden propio",
+"Alphabetisch": "Alfabético",
+"Lieder wählen": "Elegir canciones",
+"Umbenennen": "Cambiar nombre",
+"Auflösen": "Quitar carpeta",
+"Ordner auflösen? Die Lieder bleiben.": "¿Quitar la carpeta? Las canciones se conservan.",
+"Diesen Ordner gibt es schon.": "Esta carpeta ya existe.",
+"Verschieben (ziehen oder Pfeiltasten)": "Mover (arrastrar o teclas de flecha)",
+"Noch keine Lieder in diesem Ordner.": "Todavía no hay canciones en esta carpeta.",
+"im Lied, über jedem Akkord": "en la canción, sobre cada acorde",
+"Art der Griffbilder": "Tipo de diagrama",
+"Töne pro Akkord": "Notas por acorde",
+"Bass (linke Hand)": "Bajo (mano izquierda)",
+"mit Bass (Klaviersystem)": "con bajo (sistema de piano)",
+"ohne Bass (nur Violinschlüssel)": "sin bajo (solo clave de sol)",
+"nur Bass (Bassschlüssel)": "solo bajo (clave de fa)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Con la partitura, los diagramas van arriba como resumen.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Los diagramas van con los acordes, por eso los acordes también se activan.",
+"Layout": "Diseño de página"
 },
 "fr": {
 "(Beispiel – kann gelöscht werden)": "(Exemple – peut être supprimé)",
@@ -1540,7 +1613,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "connexion …",
 "Abgleich noch nicht erreichbar": "synchronisation pas encore disponible",
 "auf allen Geräten": "sur tous les appareils",
-"Zeilenabstand": "Interligne"
+"Zeilenabstand": "Interligne",
+"Blatt enthält": "La feuille contient",
+"Ordner": "Dossiers",
+"Neuer Ordner": "Nouveau dossier",
+"Name des Ordners": "Nom du dossier",
+"Übersicht": "Vue d’ensemble",
+"Ohne Ordner": "Sans dossier",
+"Fertig": "Terminé",
+"Reihenfolge": "Ordre",
+"Eigene Reihenfolge": "Ordre personnel",
+"Alphabetisch": "Alphabétique",
+"Lieder wählen": "Choisir des chants",
+"Umbenennen": "Renommer",
+"Auflösen": "Supprimer le dossier",
+"Ordner auflösen? Die Lieder bleiben.": "Supprimer le dossier ? Les chants sont conservés.",
+"Diesen Ordner gibt es schon.": "Ce dossier existe déjà.",
+"Verschieben (ziehen oder Pfeiltasten)": "Déplacer (glisser ou touches fléchées)",
+"Noch keine Lieder in diesem Ordner.": "Pas encore de chants dans ce dossier.",
+"im Lied, über jedem Akkord": "dans le chant, au-dessus de chaque accord",
+"Art der Griffbilder": "Type de diagramme",
+"Töne pro Akkord": "Notes par accord",
+"Bass (linke Hand)": "Basse (main gauche)",
+"mit Bass (Klaviersystem)": "avec basse (système de piano)",
+"ohne Bass (nur Violinschlüssel)": "sans basse (clé de sol seule)",
+"nur Bass (Bassschlüssel)": "basse seule (clé de fa)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Avec la partition, les diagrammes sont en haut, en résumé.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Les diagrammes vont avec les accords, qui sont donc activés aussi.",
+"Layout": "Mise en page"
 },
 "tr": {
 "(Beispiel – kann gelöscht werden)": "(Örnek – silinebilir)",
@@ -1745,7 +1845,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "bağlanıyor …",
 "Abgleich noch nicht erreichbar": "eşitleme henüz ulaşılamıyor",
 "auf allen Geräten": "tüm cihazlarda",
-"Zeilenabstand": "Satır aralığı"
+"Zeilenabstand": "Satır aralığı",
+"Blatt enthält": "Sayfada olanlar",
+"Ordner": "Klasörler",
+"Neuer Ordner": "Yeni klasör",
+"Name des Ordners": "Klasör adı",
+"Übersicht": "Genel bakış",
+"Ohne Ordner": "Klasörsüz",
+"Fertig": "Bitti",
+"Reihenfolge": "Sıralama",
+"Eigene Reihenfolge": "Kendi sıram",
+"Alphabetisch": "Alfabetik",
+"Lieder wählen": "Şarkı seç",
+"Umbenennen": "Yeniden adlandır",
+"Auflösen": "Klasörü kaldır",
+"Ordner auflösen? Die Lieder bleiben.": "Klasör kaldırılsın mı? Şarkılar kalır.",
+"Diesen Ordner gibt es schon.": "Bu klasör zaten var.",
+"Verschieben (ziehen oder Pfeiltasten)": "Taşı (sürükle veya ok tuşları)",
+"Noch keine Lieder in diesem Ordner.": "Bu klasörde henüz şarkı yok.",
+"im Lied, über jedem Akkord": "şarkıda, her akorun üstünde",
+"Art der Griffbilder": "Diyagram türü",
+"Töne pro Akkord": "Akor başına ses",
+"Bass (linke Hand)": "Bas (sol el)",
+"mit Bass (Klaviersystem)": "baslı (piyano dizeği)",
+"ohne Bass (nur Violinschlüssel)": "bassız (yalnızca sol anahtarı)",
+"nur Bass (Bassschlüssel)": "yalnızca bas (fa anahtarı)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Notayla birlikte diyagramlar üstte özet olarak durur.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diyagramlar akorlara aittir, bu yüzden akorlar da açılır.",
+"Layout": "Sayfa düzeni"
 },
 "pl": {
 "(Beispiel – kann gelöscht werden)": "(Przykład – można usunąć)",
@@ -1950,7 +2077,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "łączenie …",
 "Abgleich noch nicht erreichbar": "synchronizacja jeszcze niedostępna",
 "auf allen Geräten": "na wszystkich urządzeniach",
-"Zeilenabstand": "Odstęp między wierszami"
+"Zeilenabstand": "Odstęp między wierszami",
+"Blatt enthält": "Arkusz zawiera",
+"Ordner": "Foldery",
+"Neuer Ordner": "Nowy folder",
+"Name des Ordners": "Nazwa folderu",
+"Übersicht": "Przegląd",
+"Ohne Ordner": "Bez folderu",
+"Fertig": "Gotowe",
+"Reihenfolge": "Kolejność",
+"Eigene Reihenfolge": "Własna kolejność",
+"Alphabetisch": "Alfabetycznie",
+"Lieder wählen": "Wybierz piosenki",
+"Umbenennen": "Zmień nazwę",
+"Auflösen": "Usuń folder",
+"Ordner auflösen? Die Lieder bleiben.": "Usunąć folder? Piosenki zostaną.",
+"Diesen Ordner gibt es schon.": "Taki folder już istnieje.",
+"Verschieben (ziehen oder Pfeiltasten)": "Przenieś (przeciągnij lub klawisze strzałek)",
+"Noch keine Lieder in diesem Ordner.": "W tym folderze nie ma jeszcze piosenek.",
+"im Lied, über jedem Akkord": "w piosence, nad każdym akordem",
+"Art der Griffbilder": "Rodzaj diagramów",
+"Töne pro Akkord": "Dźwięki w akordzie",
+"Bass (linke Hand)": "Bas (lewa ręka)",
+"mit Bass (Klaviersystem)": "z basem (system fortepianowy)",
+"ohne Bass (nur Violinschlüssel)": "bez basu (tylko klucz wiolinowy)",
+"nur Bass (Bassschlüssel)": "tylko bas (klucz basowy)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Przy nutach diagramy są u góry jako przegląd.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagramy należą do akordów, dlatego akordy też są włączone.",
+"Layout": "Układ strony"
 },
 "uk": {
 "(Beispiel – kann gelöscht werden)": "(Приклад – можна видалити)",
@@ -2155,7 +2309,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "з’єднання …",
 "Abgleich noch nicht erreichbar": "синхронізація ще недоступна",
 "auf allen Geräten": "на всіх пристроях",
-"Zeilenabstand": "Міжрядковий інтервал"
+"Zeilenabstand": "Міжрядковий інтервал",
+"Blatt enthält": "Аркуш містить",
+"Ordner": "Теки",
+"Neuer Ordner": "Нова тека",
+"Name des Ordners": "Назва теки",
+"Übersicht": "Огляд",
+"Ohne Ordner": "Без теки",
+"Fertig": "Готово",
+"Reihenfolge": "Порядок",
+"Eigene Reihenfolge": "Власний порядок",
+"Alphabetisch": "За абеткою",
+"Lieder wählen": "Вибрати пісні",
+"Umbenennen": "Перейменувати",
+"Auflösen": "Прибрати теку",
+"Ordner auflösen? Die Lieder bleiben.": "Прибрати теку? Пісні залишаться.",
+"Diesen Ordner gibt es schon.": "Така тека вже є.",
+"Verschieben (ziehen oder Pfeiltasten)": "Перемістити (перетягнути або клавіші зі стрілками)",
+"Noch keine Lieder in diesem Ordner.": "У цій теці ще немає пісень.",
+"im Lied, über jedem Akkord": "у пісні, над кожним акордом",
+"Art der Griffbilder": "Вид діаграм",
+"Töne pro Akkord": "Звуків в акорді",
+"Bass (linke Hand)": "Бас (ліва рука)",
+"mit Bass (Klaviersystem)": "з басом (фортепіанна система)",
+"ohne Bass (nur Violinschlüssel)": "без басу (лише скрипковий ключ)",
+"nur Bass (Bassschlüssel)": "лише бас (басовий ключ)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "З нотами діаграми стоять угорі як огляд.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Діаграми належать до акордів, тому акорди теж увімкнено.",
+"Layout": "Макет"
 },
 "nl": {
 "(Beispiel – kann gelöscht werden)": "(Voorbeeld – kan worden verwijderd)",
@@ -2360,7 +2541,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "verbinden …",
 "Abgleich noch nicht erreichbar": "synchronisatie nog niet bereikbaar",
 "auf allen Geräten": "op alle apparaten",
-"Zeilenabstand": "Regelafstand"
+"Zeilenabstand": "Regelafstand",
+"Blatt enthält": "Blad bevat",
+"Ordner": "Mappen",
+"Neuer Ordner": "Nieuwe map",
+"Name des Ordners": "Naam van de map",
+"Übersicht": "Overzicht",
+"Ohne Ordner": "Niet in een map",
+"Fertig": "Klaar",
+"Reihenfolge": "Volgorde",
+"Eigene Reihenfolge": "Eigen volgorde",
+"Alphabetisch": "Alfabetisch",
+"Lieder wählen": "Liedjes kiezen",
+"Umbenennen": "Naam wijzigen",
+"Auflösen": "Map opheffen",
+"Ordner auflösen? Die Lieder bleiben.": "Map opheffen? De liedjes blijven.",
+"Diesen Ordner gibt es schon.": "Deze map bestaat al.",
+"Verschieben (ziehen oder Pfeiltasten)": "Verplaatsen (slepen of pijltjestoetsen)",
+"Noch keine Lieder in diesem Ordner.": "Nog geen liedjes in deze map.",
+"im Lied, über jedem Akkord": "in het lied, boven elk akkoord",
+"Art der Griffbilder": "Soort diagram",
+"Töne pro Akkord": "Noten per akkoord",
+"Bass (linke Hand)": "Bas (linkerhand)",
+"mit Bass (Klaviersystem)": "met bas (pianosysteem)",
+"ohne Bass (nur Violinschlüssel)": "zonder bas (alleen solsleutel)",
+"nur Bass (Bassschlüssel)": "alleen bas (bassleutel)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Bij notatie staan de diagrammen bovenaan als overzicht.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammen horen bij de akkoorden, daarom staan akkoorden ook aan.",
+"Layout": "Lay-out"
 },
 "da": {
 "(Beispiel – kann gelöscht werden)": "(Eksempel – kan slettes)",
@@ -2565,7 +2773,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "forbinder …",
 "Abgleich noch nicht erreichbar": "synkronisering endnu ikke tilgængelig",
 "auf allen Geräten": "på alle enheder",
-"Zeilenabstand": "Linjeafstand"
+"Zeilenabstand": "Linjeafstand",
+"Blatt enthält": "Arket indeholder",
+"Ordner": "Mapper",
+"Neuer Ordner": "Ny mappe",
+"Name des Ordners": "Mappens navn",
+"Übersicht": "Oversigt",
+"Ohne Ordner": "Uden mappe",
+"Fertig": "Færdig",
+"Reihenfolge": "Rækkefølge",
+"Eigene Reihenfolge": "Egen rækkefølge",
+"Alphabetisch": "Alfabetisk",
+"Lieder wählen": "Vælg sange",
+"Umbenennen": "Omdøb",
+"Auflösen": "Fjern mappe",
+"Ordner auflösen? Die Lieder bleiben.": "Fjern mappen? Sangene bliver.",
+"Diesen Ordner gibt es schon.": "Mappen findes allerede.",
+"Verschieben (ziehen oder Pfeiltasten)": "Flyt (træk eller piletaster)",
+"Noch keine Lieder in diesem Ordner.": "Ingen sange i denne mappe endnu.",
+"im Lied, über jedem Akkord": "i sangen, over hver akkord",
+"Art der Griffbilder": "Diagramtype",
+"Töne pro Akkord": "Toner pr. akkord",
+"Bass (linke Hand)": "Bas (venstre hånd)",
+"mit Bass (Klaviersystem)": "med bas (klaversystem)",
+"ohne Bass (nur Violinschlüssel)": "uden bas (kun G-nøgle)",
+"nur Bass (Bassschlüssel)": "kun bas (F-nøgle)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Med noder står diagrammerne øverst som oversigt.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammer hører til akkorderne, derfor er akkorder også slået til.",
+"Layout": "Layout"
 },
 "pt": {
 "(Beispiel – kann gelöscht werden)": "(Exemplo – pode ser apagado)",
@@ -2770,7 +3005,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "a ligar …",
 "Abgleich noch nicht erreichbar": "sincronização ainda indisponível",
 "auf allen Geräten": "em todos os dispositivos",
-"Zeilenabstand": "Espaçamento entre linhas"
+"Zeilenabstand": "Espaçamento entre linhas",
+"Blatt enthält": "A folha contém",
+"Ordner": "Pastas",
+"Neuer Ordner": "Nova pasta",
+"Name des Ordners": "Nome da pasta",
+"Übersicht": "Vista geral",
+"Ohne Ordner": "Sem pasta",
+"Fertig": "Concluído",
+"Reihenfolge": "Ordem",
+"Eigene Reihenfolge": "Ordem própria",
+"Alphabetisch": "Alfabética",
+"Lieder wählen": "Escolher canções",
+"Umbenennen": "Mudar o nome",
+"Auflösen": "Remover pasta",
+"Ordner auflösen? Die Lieder bleiben.": "Remover a pasta? As canções ficam.",
+"Diesen Ordner gibt es schon.": "Esta pasta já existe.",
+"Verschieben (ziehen oder Pfeiltasten)": "Mover (arrastar ou teclas de seta)",
+"Noch keine Lieder in diesem Ordner.": "Ainda não há canções nesta pasta.",
+"im Lied, über jedem Akkord": "na canção, sobre cada acorde",
+"Art der Griffbilder": "Tipo de diagrama",
+"Töne pro Akkord": "Notas por acorde",
+"Bass (linke Hand)": "Baixo (mão esquerda)",
+"mit Bass (Klaviersystem)": "com baixo (sistema de piano)",
+"ohne Bass (nur Violinschlüssel)": "sem baixo (só clave de sol)",
+"nur Bass (Bassschlüssel)": "só baixo (clave de fá)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Com a partitura, os diagramas ficam em cima como resumo.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Os diagramas pertencem aos acordes, por isso os acordes também ficam ligados.",
+"Layout": "Esquema da página"
 },
 "sv": {
 "(Beispiel – kann gelöscht werden)": "(Exempel – kan raderas)",
@@ -2975,7 +3237,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "ansluter …",
 "Abgleich noch nicht erreichbar": "synkronisering ännu inte nåbar",
 "auf allen Geräten": "på alla enheter",
-"Zeilenabstand": "Radavstånd"
+"Zeilenabstand": "Radavstånd",
+"Blatt enthält": "Bladet innehåller",
+"Ordner": "Mappar",
+"Neuer Ordner": "Ny mapp",
+"Name des Ordners": "Mappens namn",
+"Übersicht": "Översikt",
+"Ohne Ordner": "Utan mapp",
+"Fertig": "Klar",
+"Reihenfolge": "Ordning",
+"Eigene Reihenfolge": "Egen ordning",
+"Alphabetisch": "Alfabetisk",
+"Lieder wählen": "Välj sånger",
+"Umbenennen": "Byt namn",
+"Auflösen": "Ta bort mapp",
+"Ordner auflösen? Die Lieder bleiben.": "Ta bort mappen? Sångerna finns kvar.",
+"Diesen Ordner gibt es schon.": "Mappen finns redan.",
+"Verschieben (ziehen oder Pfeiltasten)": "Flytta (dra eller piltangenter)",
+"Noch keine Lieder in diesem Ordner.": "Inga sånger i den här mappen än.",
+"im Lied, über jedem Akkord": "i sången, ovanför varje ackord",
+"Art der Griffbilder": "Typ av ackordbild",
+"Töne pro Akkord": "Toner per ackord",
+"Bass (linke Hand)": "Bas (vänster hand)",
+"mit Bass (Klaviersystem)": "med bas (pianosystem)",
+"ohne Bass (nur Violinschlüssel)": "utan bas (bara G-klav)",
+"nur Bass (Bassschlüssel)": "bara bas (F-klav)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Med noter visas ackordbilderna överst som översikt.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Ackordbilder hör till ackorden, därför är ackord också på.",
+"Layout": "Layout"
 },
 "sub": {
 "en": {
@@ -3866,8 +4155,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           if (!e.tk) continue;
           const nm = chordName(e.tk, song), vv = e.voice || (nm && o.vo[nm]), col = nm && vv && o.tones[nm] ? noteCol(o.first[nm], vv, o.tones[nm], song) : null;
           if (!col) { e.tk = null; continue; }
-          const cands = [48 + col.bpc]; if (col.bpc === 0) cands.push(60);
-          const ref = prevB == null ? 54 : prevB;
+          const cands = []; for (let q = 40; q <= 60; q++) if (q % 12 === col.bpc) cands.push(q); // Basston: großes E bis c1
+          const ref = prevB == null ? 50 : prevB;
           const bn = cands.reduce((a, c) => Math.abs(c - ref) < Math.abs(a - ref) ? c : a); prevB = bn;
           const bh = place(bn, col.bL);
           const res = (h, st) => { const curA = st[h.step] != null ? st[h.step] : kmap[((h.step % 7) + 7) % 7]; const show = h.acc !== curA ? h.acc : null; st[h.step] = h.acc; return { step: h.step, show, acc: h.acc, nm: toneName(h.step, h.acc, de) }; };
@@ -3879,7 +4168,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     function scoreSystems(bars, ML, CW, S, song, cp, o) {
       const out = [], xs = ML + 2.6, xe = ML + CW;
       o = { ...o, lyr: o.lyr && bars.some(b => b.txt || b.pre) };
-      const ySym = cp * MM * 0.95;
+      const ySym = o.nochord ? 0 : cp * MM * 0.95;
       if (!o.prepped) prepEvents(bars, song, o);
       const ST = o.staves || '', TR = ST !== 'b', BA = ST !== 't';
       let maxTop = 38, maxTopB = 26;
@@ -3994,7 +4283,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
               const hx1 = x + Math.max(0, Math.max(w1, w2) - w1), hx2 = x + Math.max(0, Math.max(w1, w2) - w2);
               if (TR) engraveChord(it, e.tre, hx1, yTr, 34, 30, 38, e.kind); if (BA) engraveChord(it, e.bas, hx2, yBa, 22, 18, 26, e.kind);
               const hl = x + Math.max(w1, w2) - (KIND[e.kind] && KIND[e.kind].dot ? 0.9 * SP : 0) - NW - (KIND[e.kind] && KIND[e.kind].flag ? 1.0 * SP : 0);
-              if (e.sym) it.push(...chordRun(e.tk, hl, ySym, cp, S, song).it);
+              if (e.sym && !o.nochord) it.push(...chordRun(e.tk, hl, ySym, cp, S, song).it);
               if (NM) {
                 // nur wenn sich die Töne ändern (und am Zeilenanfang)
                 const nt = e.tre.map(h => h.nm).join(' '), nb = e.bas[0].nm;
@@ -4128,7 +4417,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const names = Object.keys(first).filter(n => chordTones(first[n], song));
       if (!names.length) return null;
       const tones = {}; for (const n of names) tones[n] = chordTones(first[n], song);
-      const D = { mode, names, first, tones, inline: mode !== 'n' && (song.dpos === 'i' || song.dpos === 'a' || song.view === 'cdiag'), has: {} };
+      const D = { mode, names, first, tones, inline: mode !== 'n' && song.view !== 'notes' && song.view !== 'notesT' && (song.dpos === 'i' || song.dpos === 'a' || song.dpos === 'e' || song.view === 'cdiag'), has: {} };
       if (mode === 'g') { D.shape = {}; for (const n of names) { const f = guitarShape(tones[n]); if (f) { D.shape[n] = f; D.has[n] = true; } } }
       else { const ko = { two: song.kvoices === '2', shift: +song.klage || 0 };
         const r = mode === 'n' ? kbVoicings(names, tones, seq.filter(n => tones[n]), 'k', [60], ko) : kbVoicings(names, tones, seq.filter(n => tones[n]), mode, null, ko); if (!r) return null; D.kb = r; for (const n of names) D.has[n] = true;
@@ -4340,7 +4629,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const n0 = DI && DI.names.find(n => DI.has[n]);
       const setDK = k => { DK = k; if (n0) { const pr = inlineDiag(DI, n0, 0, 0, S, song, DK); DW = pr.w + 1.6; DH = (DI.mode === 'g' ? 13.9 : 11) * DK + 1.0; } };
       setDK(DK);
-      const EVERY = song.view === 'cdiag' || ALL;
+      const EVERY = song.view === 'cdiag' || song.dpos === 'e' || ALL;
       let curNm = null; // Akkord, der gerade gilt (für Takte ohne eigenen Akkord)
       const needD = (si, nm) => { if (!DI || !nm || !DI.has[nm]) return false; if (EVERY) return true; const st = shown[si] || (shown[si] = new Set()); if (st.has(nm)) return false; st.add(nm); return true; };
       function placeDiags(it, list, top, left, right) {
@@ -4602,7 +4891,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
             let curT = sc.ts;
             for (const b of sx.bars) { if (b.ts) { b.first = firstBar && !b.free; } firstBar = firstBar && b.free; }
             const showTs = sx === sc.secs.find(s => s.bars.some(b => !b.free)) ? sc.ts : null;
-            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', lp: lp * 0.92, staves: song.staves || '', names: song.tnames === '1', prepped: true }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
+            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', nochord: song.nchord === '0', lp: lp * 0.92, staves: song.staves || '', names: song.tnames === '1', prepped: true }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
           }
         }
       }
@@ -5031,32 +5320,118 @@ function saveLocal() {
 let toastT;
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
 
+// ---------- Ordner ----------
+// Jedes Lied trägt seine Ordner selbst: sets = [{ n: Name, p: Platz }]. So wandern sie mit Sicherung und Abgleich mit,
+// und ein Lied kann in mehreren Ordnern stehen. state.folders merkt nur Sortierung und leere Ordner.
+const FOLD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>';
+let pickMode = false, foldAsk = '';
+const inSet = (s, n) => (s.sets || []).find(x => x.n === n);
+const byTitle = (a, b) => (a.title || '~').localeCompare(b.title || '~', 'de', { numeric: true });
+function folderNames() {
+  const all = new Set(Object.keys(state.folders || {})); for (const s of Object.values(state.songs)) for (const x of s.sets || []) all.add(x.n);
+  return [...all].sort((a, b) => a.localeCompare(b, 'de', { numeric: true }));
+}
+const folderSort = n => ((state.folders || {})[n] || {}).sort || 'own';
+function folderSongs(n, mode) {
+  const a = Object.values(state.songs).filter(s => inSet(s, n));
+  return a.sort((mode || folderSort(n)) === 'az' ? byTitle : (x, y) => inSet(x, n).p - inSet(y, n).p || byTitle(x, y));
+}
+function saveSets(s, sets) { settle(); s.sets = sets; s.updated = Math.max(Date.now(), (s.updated || 0) + 1); base[s.id] = clone(s); pushRemote(s); }
+function addTo(s, n) { if (inSet(s, n)) return; const l = folderSongs(n, 'own'); saveSets(s, [...(s.sets || []), { n, p: l.length ? inSet(l[l.length - 1], n).p + 1 : 1 }]); }
+function takeFrom(s, n) { if (inSet(s, n)) saveSets(s, s.sets.filter(x => x.n !== n)); }
+function orderSet(n, list) { list.forEach((s, i) => { if (inSet(s, n).p !== i + 1) saveSets(s, s.sets.map(x => x.n === n ? { n, p: i + 1 } : x)); }); }
+function makeFolder(name) { const n = name.trim().slice(0, 60); if (!n) return ''; const same = folderNames().find(x => x.toLowerCase() === n.toLowerCase()); if (same) return same; (state.folders = state.folders || {})[n] = { sort: 'own' }; return n; }
+function foldersChanged() { saveLocal(); renderList(); renderSets(); }
+function nameForm(val, done) {
+  const f = document.createElement('form'); f.className = 'nform';
+  const i = document.createElement('input'); i.value = val; i.placeholder = T('Name des Ordners'); i.setAttribute('aria-label', T('Name des Ordners')); i.maxLength = 60;
+  const ok = document.createElement('button'); ok.className = 'pri'; ok.textContent = 'OK';
+  f.append(i, ok); f.onsubmit = ev => { ev.preventDefault(); done(i.value); }; i.onkeydown = ev => { if (ev.key === 'Escape') done(''); };
+  setTimeout(() => { i.focus(); i.select(); }); return f;
+}
+const mkBtn = (t, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; b.onclick = fn; return b; };
+let setsAsk = false;
+function renderSets() { // Ordner-Schalter im Formular (auch in Easy)
+  const s = song(), box = $('fSets'); $('sets').hidden = isCourse(s.id); box.textContent = '';
+  for (const n of folderNames()) { const y = !!inSet(s, n), b = mkBtn(n, () => { y ? takeFrom(s, n) : addTo(s, n); foldersChanged(); }, y ? 'on' : ''); b.setAttribute('aria-pressed', y); b.insertAdjacentHTML('afterbegin', FOLD_SVG); box.append(b); }
+  if (setsAsk) box.append(nameForm('', v => { setsAsk = false; const n = makeFolder(v); if (n) addTo(s, n); foldersChanged(); }));
+  else box.append(mkBtn('+ ' + T('Neuer Ordner'), () => { setsAsk = true; renderSets(); }));
+}
+function renderFolderHead(n) {
+  const h = $('fhead'); if (foldAsk && h.querySelector('.nform')) return; h.textContent = '';
+  const ask = k => { foldAsk = k; h.textContent = ''; renderList(); };
+  if (!n) {
+    if (foldAsk === 'new') h.append(nameForm('', v => { foldAsk = ''; h.textContent = ''; const m = makeFolder(v); if (m) { state.fold = m; pickMode = !folderSongs(m).length; } foldersChanged(); }));
+    else h.append(mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')));
+    return;
+  }
+  h.append(mkBtn('‹ ' + T('Übersicht'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
+  if (foldAsk === 'ren') { h.append(nameForm(n, v => { foldAsk = ''; h.textContent = ''; renameFolder(n, v); foldersChanged(); })); return; }
+  const t = document.createElement('b'); t.textContent = n; h.append(t);
+  if (pickMode) { h.append(mkBtn(T('Fertig'), () => { pickMode = false; renderList(); }, 'pri')); return; }
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', T('Reihenfolge'));
+  for (const [v, l] of [['own', 'Eigene Reihenfolge'], ['az', 'Alphabetisch']]) { const o = document.createElement('option'); o.value = v; o.textContent = T(l); sel.append(o); }
+  sel.value = folderSort(n); sel.onchange = () => { (state.folders = state.folders || {})[n] = { sort: sel.value }; foldersChanged(); };
+  h.append(sel, mkBtn(T('Lieder wählen'), () => { pickMode = true; renderList(); }), mkBtn(T('Umbenennen'), () => ask('ren')));
+  h.append(foldAsk === 'del' ? mkBtn(T('Ordner auflösen? Die Lieder bleiben.'), () => { foldAsk = ''; for (const s of folderSongs(n)) takeFrom(s, n); if (state.folders) delete state.folders[n]; state.fold = ''; h.textContent = ''; foldersChanged(); }, 'pri') : mkBtn(T('Auflösen'), () => ask('del')));
+}
+function renameFolder(n, v) {
+  const m = v.trim().slice(0, 60); if (!m || m === n) return;
+  if (folderNames().some(x => x !== n && x.toLowerCase() === m.toLowerCase())) { toast(T('Diesen Ordner gibt es schon.')); return; }
+  for (const s of folderSongs(n)) saveSets(s, s.sets.map(x => x.n === n ? { n: m, p: x.p } : x));
+  const f = (state.folders = state.folders || {})[n] || { sort: 'own' }; delete state.folders[n]; state.folders[m] = f; if (state.fold === n) state.fold = m;
+}
+function dragRow(g, li, n) { // Ziehen am Griff (Maus und Finger) oder Pfeiltasten
+  const ul = $('songs'), store = () => { orderSet(n, [...ul.querySelectorAll('li.row')].map(x => state.songs[x.dataset.id]).filter(Boolean)); saveLocal(); renderList(); };
+  g.onclick = ev => ev.stopPropagation();
+  g.onkeydown = ev => { const d = ev.key === 'ArrowUp' ? -1 : ev.key === 'ArrowDown' ? 1 : 0; ev.stopPropagation(); if (!d) return; ev.preventDefault(); const o = d < 0 ? li.previousElementSibling : li.nextElementSibling; if (!o) return; d < 0 ? o.before(li) : o.after(li); const id = li.dataset.id; store(); const w = [...ul.children].find(x => x.dataset.id === id); if (w) w.querySelector('.grab').focus(); };
+  g.onpointerdown = ev => {
+    ev.preventDefault(); g.setPointerCapture(ev.pointerId); li.classList.add('drag'); const box = $('list'); let y = ev.clientY, raf = 0, moved = false;
+    // li selbst bleibt im DOM stehen (sonst reißt der Finger-Zug ab), die Nachbarn rücken
+    const mid = o => { const c = o.getBoundingClientRect(); return c.top + c.height / 2; };
+    const place = () => { let o; while ((o = li.nextElementSibling) && y > mid(o)) { li.before(o); moved = true; } while ((o = li.previousElementSibling) && y < mid(o)) { li.after(o); moved = true; } };
+    const roll = () => { const c = box.getBoundingClientRect(), v = y < c.top + 50 ? -8 : y > c.bottom - 50 ? 8 : 0; if (v) { box.scrollTop += v; place(); } raf = requestAnimationFrame(roll); }; raf = requestAnimationFrame(roll);
+    g.onpointermove = e => { y = e.clientY; place(); };
+    g.onpointerup = g.onpointercancel = () => { cancelAnimationFrame(raf); g.onpointermove = g.onpointerup = g.onpointercancel = null; li.classList.remove('drag'); if (moved) store(); };
+  };
+}
+
 // ---------- Liste ----------
 function renderList() {
-  const q = $('q').value.toLowerCase();
-  const arr = Object.values(state.songs).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q))
-    .sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
-  const ul = $('songs'); ul.textContent = '';
-  const kurs = Object.values(COURSE).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q)).sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
+  const q = $('q').value.toLowerCase(), hit = s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q), ul = $('songs');
+  if (ul.querySelector('li.drag')) return; // nicht mitten im Ziehen neu aufbauen
+  if (state.fold && !folderNames().includes(state.fold)) { state.fold = ''; pickMode = false; }
+  const fold = state.fold || '', own = fold && !pickMode && folderSort(fold) === 'own';
+  renderFolderHead(fold); ul.textContent = '';
   const grp = t => { const g = document.createElement('li'); g.className = 'grp'; g.textContent = t; ul.append(g); };
-  if (kurs.length) {
-    grp(T('Kurs-Liederliste'));
-    for (const s of kurs) {
-      const li = document.createElement('li'); li.tabIndex = 0; li.className = s.id === state.cur ? 'on' : '';
-      li.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
-      li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; settle(); state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
-      ul.append(li);
-    }
-    grp(T('Meine Lieder'));
+  const act = (li, fn) => { li.tabIndex = 0; li.onclick = fn; li.onkeydown = ev => { if (ev.key === 'Enter') fn(); }; ul.append(li); };
+  const open = s => { settle(); setsAsk = false; state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
+  const row = (s, i) => {
+    const li = document.createElement('li'), d = document.createElement('div'); li.dataset.id = s.id; li.className = 'row' + (s.id === state.cur && !pickMode ? ' on' : '');
+    d.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; d.append(sm); }
+    if (!fold && q && (s.sets || []).length) { const sm = document.createElement('small'); sm.textContent = T('Ordner') + ': ' + s.sets.map(x => x.n).join(', '); d.append(sm); }
+    if (fold && pickMode) { const y = !!inSet(s, fold), c = document.createElement('span'); c.className = 'ck' + (y ? ' y' : ''); c.textContent = y ? '✓' : ''; li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', y); li.append(c, d); act(li, () => { y ? takeFrom(s, fold) : addTo(s, fold); foldersChanged(); }); return; }
+    if (own) { const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1; li.append(no); }
+    li.append(d); act(li, () => open(s));
+    if (own && !q) { const g = mkBtn('≡', null, 'grab'); g.setAttribute('aria-label', T('Verschieben (ziehen oder Pfeiltasten)')); dragRow(g, li, fold); li.append(g); }
+  };
+  if (fold && !pickMode) {
+    folderSongs(fold).map((s, i) => [s, i]).filter(x => hit(x[0])).forEach(x => row(...x));
+    if (!ul.children.length && !q) grp(T('Noch keine Lieder in diesem Ordner.'));
+    return;
   }
-  for (const s of arr) {
-    const li = document.createElement('li'); li.tabIndex = 0;
-    li.className = s.id === state.cur ? 'on' : '';
-    li.append(fullTitle(s) || T('Ohne Titel'));
-    if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
-    li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
-    ul.append(li);
+  if (!fold) for (const n of folderNames()) {
+    if (q && !n.toLowerCase().includes(q)) continue;
+    const li = document.createElement('li'), t = document.createElement('span'), c = document.createElement('i'); li.className = 'fo'; li.innerHTML = FOLD_SVG; t.textContent = n; c.textContent = folderSongs(n).length; li.append(t, c);
+    act(li, () => { state.fold = n; pickMode = false; foldAsk = ''; $('fhead').textContent = ''; $('q').value = ''; saveLocal(); renderList(); $('list').scrollTop = 0; });
   }
+  // Übersicht: Lieder aus Ordnern stehen nur dort; die Suche findet trotzdem alle
+  const loose = s => fold || q || !(s.sets || []).length, any = !fold && !q && folderNames().length;
+  const kurs = fold ? [] : Object.values(COURSE).filter(hit).sort(byTitle);
+  if (kurs.length) { grp(T('Kurs-Liederliste')); kurs.forEach(row); grp(T('Meine Lieder')); }
+  const rest = Object.values(state.songs).filter(s => hit(s) && loose(s)).sort(byTitle);
+  if (any && !kurs.length && rest.length) grp(T('Ohne Ordner'));
+  rest.forEach(row);
 }
 $('q').oninput = renderList;
 
@@ -5064,23 +5439,48 @@ $('q').oninput = renderList;
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
 const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fCols: 'cols', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
-// Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
-function updOff() {
-  const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
-  const rules = { fDsize: [!!d && !notes, notes ? 'Bei Ausgabe „Noten“ stehen die Griffbilder immer oben.' : 'Wirkt erst, wenn Griffbilder gewählt sind.'], fDpos: [!!d && !notes, notes ? 'Bei Ausgabe „Noten“ stehen die Griffbilder immer oben.' : 'Wirkt erst, wenn Griffbilder gewählt sind.'],
-    fKv: [d === 'k' || d === 'n' || notes, 'Wirkt bei Keyboard-Griffbildern (Stimmführung), Noten-Griffbildern oder Ausgabe „Noten“.'],
-    fKl: [d === 'k' || d === 'n' || notes, 'Wirkt bei Keyboard-Griffbildern (Stimmführung), Noten-Griffbildern oder Ausgabe „Noten“.'],
-    fStaves: [d === 'n' || notes, 'Wirkt bei Noten-Griffbildern oder Ausgabe „Noten“.'],
-    fNames: [notes, 'Wirkt bei Ausgabe „Noten“ oder „Noten mit Text“.'],
-    fSpread: [!['chords', 'cdiag', 'notes'].includes(v), 'Wirkt nur, wenn die Ausgabe Text enthält.'] };
-  for (const [id, [on, why]] of Object.entries(rules)) { const l = $(id).closest('label'); l.classList.toggle('off', !on); if (on) l.removeAttribute('title'); else l.title = T(why); }
+// Blatt-Schalter (Text, Akkorde, Griffbilder, Noten) <-> view/diag/nchord; nur passende Einstellungen zeigen
+function chipsOf(s) {
+  const v = s.view || '', N = v === 'notes' || v === 'notesT';
+  return { t: v === '' || v === 'text' || v === 'notesT', a: N ? s.nchord !== '0' : v !== 'text', g: !!s.diag && v !== 'text', n: N };
 }
+function applyChips(s, c) {
+  if (c.g) c.a = true; // Griffbilder gehören immer zu Akkorden, auch bei Noten
+  if (!c.t && !c.a && !c.n) c.t = true;
+  if (c.g && !s.diag) s.diag = 'g'; if (!c.g) s.diag = '';
+  if (c.n) { s.view = c.t ? 'notesT' : 'notes'; s.nchord = c.a ? '' : '0'; }
+  else { s.nchord = ''; s.view = c.t && c.a ? '' : c.t ? 'text' : 'chords'; }
+}
+function migrate(s) { // ältere Lieder auf die Schalter umstellen
+  if (s.view === 'cdiag') { if (s.diag !== 'n') { s.view = 'chords'; s.diag = s.diag || 'g'; if (s.dpos !== 'a') s.dpos = 'e'; } }
+  if (s.diag === 'n') { const v = s.view || ''; s.diag = ''; if (v === '') s.view = 'notesT'; else if (v === 'chords' || v === 'cdiag') s.view = 'notes'; }
+}
+function updOff() {
+  const s = song(), c = chipsOf(s), N = c.n, d = s.diag || '';
+  document.querySelectorAll('#blatt .chips button').forEach(b => b.classList.toggle('on', !!c[b.dataset.k]));
+  $('bHint').textContent = c.g ? T(N ? 'Bei Noten stehen die Griffbilder oben als Überblick.' : 'Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.') : '';
+  const kb = c.g && d === 'k';
+  // „Töne pro Akkord“ und „Lage“ gelten für Noten und Keyboard-Griffbilder: dort zeigen, wo sie gebraucht werden
+  const box = document.querySelector('.grp[data-g=' + (N ? 'n' : 'g') + '] .f');
+  if ($('fKv').closest('.f') !== box) for (const id of N ? ['fKl', 'fKv'] : ['fKv', 'fKl']) { const l = $(id).closest('label'); if (N) box.prepend(l); else box.append(l); }
+  const show = { fDpos: !N, fNot: c.a || N, fMinor: c.a, fKv: kb || N, fKl: kb || N, fCols: !N };
+  for (const [id, on] of Object.entries(show)) $(id).closest('label').hidden = !on;
+  const grp = { t: c.t, a: c.a || N, g: c.g, n: N, l: true };
+  document.querySelectorAll('#opts .grp').forEach(g => { g.hidden = !grp[g.dataset.g]; });
+}
+$('blatt').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-k]'); if (!b) return;
+  const s = song(), c = chipsOf(s), k = b.dataset.k; c[k] = !c[k];
+  if (k === 'a' && !c.a) c.g = false;
+  applyChips(s, c);
+  $('fView').value = s.view; $('fDiag').value = s.diag; updOff(); touch();
+});
 function loadForm() {
-  const s = song();
+  const s = song(); migrate(s);
   $('kbar').classList.toggle('on', isCourse(s.id));
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = s[k] ?? (k === 'bars' ? 4 : k === 'hstyle' ? 'bold' : '');
   $('fSec').value = (s.hstyle || 'bold') + '|';
-  updOff(); renderImgs(); renderTrans(); schedule(0);
+  updOff(); renderSets(); renderImgs(); renderTrans(); schedule(0);
 }
 $('fSec').addEventListener('input', () => { const s = song(), [h, c] = $('fSec').value.split('|'); s.hstyle = h; s.colon = c; touch(); });
 for (const [id, k] of Object.entries(FIELDS)) {
@@ -5103,7 +5503,7 @@ function applyHist(from, to) {
   settle();
   const e = from.pop(); if (!e) { toast(T(from === undoS ? 'Nichts mehr rückgängig zu machen.' : 'Nichts zum Wiederholen.')); return; }
   to.push({ id: e.id, prev: clone(state.songs[e.id] || null) });
-  if (e.prev) { e.prev.updated = Date.now(); state.songs[e.id] = e.prev; state.cur = e.id; pushRemote(e.prev); for (const n of Object.keys(e.prev.images || {})) pushImage(e.prev, n); }
+  if (e.prev) { const now = state.songs[e.id]; if (now) e.prev.sets = now.sets; e.prev.updated = Date.now(); state.songs[e.id] = e.prev; state.cur = e.id; pushRemote(e.prev); for (const n of Object.keys(e.prev.images || {})) pushImage(e.prev, n); }
   else { const gone = state.songs[e.id]; delete state.songs[e.id]; if (gone) dropRemote(gone); if (state.cur === e.id) state.cur = Object.keys(state.songs)[0]; }
   if (!Object.keys(state.songs).length) { const n = blank(); n.title = T('Neues Lied'); state.songs[n.id] = n; state.cur = n.id; }
   base[e.id] = clone(state.songs[e.id] || null);
@@ -5147,9 +5547,23 @@ $('bNoBars').onclick = () => {
   if (Date.now() - nbArm > 4000) { nbArm = Date.now(); $('bNoBars').textContent = T('Wirklich? Nochmal tippen'); setTimeout(() => { if (nbOld == null && Date.now() - nbArm >= 3900) nbLabel(); }, 4100); return; }
   nbArm = 0; nbOld = ta.value; nbSelf = true; ta.value = nb; ta.dispatchEvent(new Event('input')); nbSelf = false; nbLabel();
 };
-const bigFit = () => { if (document.body.classList.contains('editBig')) { const b = $('body'); b.style.top = $('tools').offsetHeight + 'px'; b.style.height = 'auto'; } else { $('body').style.top = ''; $('body').style.height = ''; } };
-$('bBig').onclick = () => { const on = document.body.classList.toggle('editBig'); $('bBig').textContent = T(on ? 'Klein' : 'Groß'); bigFit(); $('body').focus(); };
+// Großes Textfeld: Leiste und Feld am wirklich sichtbaren Bereich ausrichten. Auf iPhone/iPad schiebt die Tastatur
+// die Seite nach oben, position:fixed allein rutscht dann mit weg.
+const VV = window.visualViewport, EMBED = window.self !== window.top, TOUCH = matchMedia('(pointer:coarse)').matches;
+const bigFit = () => {
+  const b = $('body'), t = $('tools');
+  if (!document.body.classList.contains('editBig')) { b.style.top = b.style.height = t.style.top = ''; return; }
+  const top = VV ? Math.max(0, VV.offsetTop) : 0; let h = VV ? VV.height : innerHeight;
+  // eingebettet (Vorschau, Moodle) erfährt die Seite nichts von der Tastatur: Platz dafür freihalten, solange getippt wird
+  if (EMBED && TOUCH && document.activeElement === b && h > innerHeight * 0.85) h = innerHeight * 0.52;
+  t.style.top = top + 'px'; b.style.top = top + t.offsetHeight + 'px'; b.style.height = Math.max(80, h - t.offsetHeight) + 'px';
+};
+const BIG_SVG = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5M9 9L4 4M15 9l5-5M9 15l-5 5M15 15l5 5"/></svg>'];
+const setBigIcon = on => { $('bBig').innerHTML = BIG_SVG[on ? 1 : 0]; $('bBig').setAttribute('aria-label', T(on ? 'Klein' : 'Groß')); }; setBigIcon(false);
+$('bBig').onclick = () => { const on = document.body.classList.toggle('editBig'); setBigIcon(on); bigFit(); $('body').focus({ preventScroll: on }); bigFit(); };
 window.addEventListener('resize', bigFit);
+if (VV) for (const e of ['resize', 'scroll']) VV.addEventListener(e, bigFit);
+for (const e of ['focus', 'blur']) $('body').addEventListener(e, () => setTimeout(bigFit, 50));
 $('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
 
 // Notenbilder
@@ -5273,7 +5687,7 @@ $('bPdf').onclick = () => {
     const doc = LS.toPDF(JS, F, s, pages);
     // Dateiname: Titel (Tonart)_Ausgabeart.pdf, „und“ wird zu „+“
     let kl = ''; try { kl = LS.keyLabel(s) || ''; } catch (e) { }
-    const vo = $('fView'), vl = vo && vo.selectedOptions[0] ? vo.selectedOptions[0].textContent.trim().replace(/\s+(und|and)\s+/gi, '+') : '';
+    const on = chipsOf(s), vl = [...document.querySelectorAll('#blatt .chips button')].filter(b => on[b.dataset.k]).map(b => b.textContent.trim()).join('+');
     saveFile(safeName(fullTitle(s)) + (kl ? ' (' + safeName(kl) + ')' : '') + (vl ? '_' + safeName(vl) : '') + '.pdf', doc.output('blob'), 'application/pdf');
   } catch (e) { toast(T('PDF fehlgeschlagen: ') + e.message); }
 };
@@ -5303,13 +5717,13 @@ if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {
     renderList(); loadForm();
   }).catch(() => { });
 }
-$('mBackup').onclick = () => { $('menu').classList.remove('on'); saveFile('Liedblatt Sicherung ' + new Date().toLocaleDateString('de-DE').replace(/\./g, '-') + '.json', JSON.stringify({ liedblatt: 1, songs: state.songs }), 'application/json'); };
+$('mBackup').onclick = () => { $('menu').classList.remove('on'); saveFile('Liedblatt Sicherung ' + new Date().toLocaleDateString('de-DE').replace(/\./g, '-') + '.json', JSON.stringify({ liedblatt: 1, songs: state.songs, folders: state.folders || {} }), 'application/json'); };
 $('mImport').onchange = async ev => {
   $('menu').classList.remove('on'); let n = 0;
   for (const f of ev.target.files) {
     const txt = await f.text();
     try {
-      if (/^\s*\{\s*"liedblatt"/.test(txt)) { const d = JSON.parse(txt); for (const s of Object.values(d.songs || {})) { if (!state.songs[s.id] || (s.updated || 0) > (state.songs[s.id].updated || 0)) { state.songs[s.id] = s; pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); n++; } } }
+      if (/^\s*\{\s*"liedblatt"/.test(txt)) { const d = JSON.parse(txt); state.folders = { ...(d.folders || {}), ...(state.folders || {}) }; for (const s of Object.values(d.songs || {})) { if (!state.songs[s.id] || (s.updated || 0) > (state.songs[s.id].updated || 0)) { state.songs[s.id] = s; pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); n++; } } }
       else { const s = fromChordPro(txt, f.name); state.songs[s.id] = s; state.cur = s.id; pushRemote(s); n++; }
     } catch (e) { toast(T('„{f}“ konnte nicht gelesen werden.', { f: f.name })); }
   }
@@ -5325,7 +5739,7 @@ function fromChordPro(txt, fname) {
   }
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
-$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG !== 'de') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG !== 'de') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; setsAsk = false; if (state.fold && !isCourse(s.id)) addTo(s, state.fold); saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
 $('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
 $('mXmas').onclick = () => { $('menu').classList.remove('on'); const on = !document.documentElement.classList.contains('xmas'); document.documentElement.classList.toggle('xmas', on); try { localStorage.setItem(XMAS_KEY, on ? '1' : '0'); } catch (e) { } };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
@@ -5345,7 +5759,7 @@ function setListHidden(hide) { document.querySelector('main').classList.toggle('
 // Sprache: Beschriftungen der Oberfläche
 const I18N = { txt: [], att: [] };
 (function collect() {
-  const skip = el => el.closest('script,style,textarea,svg,#songs,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
+  const skip = el => el.closest('script,style,textarea,svg,#songs,#fhead,#fSets,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN_DICT[t] != null && !skip(n.parentElement)) I18N.txt.push({ n, de: n.nodeValue, t }); }
   for (const el of document.body.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const v = el.getAttribute(a); if (v && EN_DICT[v] != null && !skip(el)) I18N.att.push({ el, a, de: v }); }
@@ -5372,7 +5786,7 @@ function applyLang(l) {
   $('mLang').value = LANG;
   if (LS.setLang) LS.setLang(LANG, I18.eng[LANG]);
   try { localStorage.setItem(KEY + '.lang', LANG); } catch (e) { }
-  setStatus(lastStatus); renderList(); renderTrans(); renderImgs(); schedule(0);
+  setStatus(lastStatus); $('fhead').textContent = ''; foldAsk = ''; renderList(); renderSets(); updOff(); renderTrans(); renderImgs(); schedule(0);
 }
 for (const [c, n] of I18.langs) { const o = document.createElement('option'); o.value = c; o.textContent = n; $('mLang').appendChild(o); }
 applyLang(LANG);

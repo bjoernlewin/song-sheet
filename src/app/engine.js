@@ -724,8 +724,8 @@
           if (!e.tk) continue;
           const nm = chordName(e.tk, song), vv = e.voice || (nm && o.vo[nm]), col = nm && vv && o.tones[nm] ? noteCol(o.first[nm], vv, o.tones[nm], song) : null;
           if (!col) { e.tk = null; continue; }
-          const cands = [48 + col.bpc]; if (col.bpc === 0) cands.push(60);
-          const ref = prevB == null ? 54 : prevB;
+          const cands = []; for (let q = 40; q <= 60; q++) if (q % 12 === col.bpc) cands.push(q); // Basston: großes E bis c1
+          const ref = prevB == null ? 50 : prevB;
           const bn = cands.reduce((a, c) => Math.abs(c - ref) < Math.abs(a - ref) ? c : a); prevB = bn;
           const bh = place(bn, col.bL);
           const res = (h, st) => { const curA = st[h.step] != null ? st[h.step] : kmap[((h.step % 7) + 7) % 7]; const show = h.acc !== curA ? h.acc : null; st[h.step] = h.acc; return { step: h.step, show, acc: h.acc, nm: toneName(h.step, h.acc, de) }; };
@@ -737,7 +737,7 @@
     function scoreSystems(bars, ML, CW, S, song, cp, o) {
       const out = [], xs = ML + 2.6, xe = ML + CW;
       o = { ...o, lyr: o.lyr && bars.some(b => b.txt || b.pre) };
-      const ySym = cp * MM * 0.95;
+      const ySym = o.nochord ? 0 : cp * MM * 0.95;
       if (!o.prepped) prepEvents(bars, song, o);
       const ST = o.staves || '', TR = ST !== 'b', BA = ST !== 't';
       let maxTop = 38, maxTopB = 26;
@@ -852,7 +852,7 @@
               const hx1 = x + Math.max(0, Math.max(w1, w2) - w1), hx2 = x + Math.max(0, Math.max(w1, w2) - w2);
               if (TR) engraveChord(it, e.tre, hx1, yTr, 34, 30, 38, e.kind); if (BA) engraveChord(it, e.bas, hx2, yBa, 22, 18, 26, e.kind);
               const hl = x + Math.max(w1, w2) - (KIND[e.kind] && KIND[e.kind].dot ? 0.9 * SP : 0) - NW - (KIND[e.kind] && KIND[e.kind].flag ? 1.0 * SP : 0);
-              if (e.sym) it.push(...chordRun(e.tk, hl, ySym, cp, S, song).it);
+              if (e.sym && !o.nochord) it.push(...chordRun(e.tk, hl, ySym, cp, S, song).it);
               if (NM) {
                 // nur wenn sich die Töne ändern (und am Zeilenanfang)
                 const nt = e.tre.map(h => h.nm).join(' '), nb = e.bas[0].nm;
@@ -986,7 +986,7 @@
       const names = Object.keys(first).filter(n => chordTones(first[n], song));
       if (!names.length) return null;
       const tones = {}; for (const n of names) tones[n] = chordTones(first[n], song);
-      const D = { mode, names, first, tones, inline: mode !== 'n' && (song.dpos === 'i' || song.dpos === 'a' || song.view === 'cdiag'), has: {} };
+      const D = { mode, names, first, tones, inline: mode !== 'n' && song.view !== 'notes' && song.view !== 'notesT' && (song.dpos === 'i' || song.dpos === 'a' || song.dpos === 'e' || song.view === 'cdiag'), has: {} };
       if (mode === 'g') { D.shape = {}; for (const n of names) { const f = guitarShape(tones[n]); if (f) { D.shape[n] = f; D.has[n] = true; } } }
       else { const ko = { two: song.kvoices === '2', shift: +song.klage || 0 };
         const r = mode === 'n' ? kbVoicings(names, tones, seq.filter(n => tones[n]), 'k', [60], ko) : kbVoicings(names, tones, seq.filter(n => tones[n]), mode, null, ko); if (!r) return null; D.kb = r; for (const n of names) D.has[n] = true;
@@ -1198,7 +1198,7 @@
       const n0 = DI && DI.names.find(n => DI.has[n]);
       const setDK = k => { DK = k; if (n0) { const pr = inlineDiag(DI, n0, 0, 0, S, song, DK); DW = pr.w + 1.6; DH = (DI.mode === 'g' ? 13.9 : 11) * DK + 1.0; } };
       setDK(DK);
-      const EVERY = song.view === 'cdiag' || ALL;
+      const EVERY = song.view === 'cdiag' || song.dpos === 'e' || ALL;
       let curNm = null; // Akkord, der gerade gilt (für Takte ohne eigenen Akkord)
       const needD = (si, nm) => { if (!DI || !nm || !DI.has[nm]) return false; if (EVERY) return true; const st = shown[si] || (shown[si] = new Set()); if (st.has(nm)) return false; st.add(nm); return true; };
       function placeDiags(it, list, top, left, right) {
@@ -1460,7 +1460,7 @@
             let curT = sc.ts;
             for (const b of sx.bars) { if (b.ts) { b.first = firstBar && !b.free; } firstBar = firstBar && b.free; }
             const showTs = sx === sc.secs.find(s => s.bars.some(b => !b.free)) ? sc.ts : null;
-            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', lp: lp * 0.92, staves: song.staves || '', names: song.tnames === '1', prepped: true }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
+            scoreSystems(sx.bars, ML, CW, S, song, cp, { key, ts: showTs, vo: kv.v, tones, first, lyr: song.view === 'notesT', nochord: song.nchord === '0', lp: lp * 0.92, staves: song.staves || '', names: song.tnames === '1', prepped: true }).forEach(bk => blocks.push({ h: bk.h + 1.5, it: bk.it, sec }));
           }
         }
       }
