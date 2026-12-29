@@ -1,7 +1,7 @@
 # © 2026 Björn Lewin (SpielbarEasyScores) – https://github.com/bjoernlewin/song-sheet
 """Baut aus src/app: öffentliche Seite (/), Kursseite (/kurs/) und in dist/ die Offline-Datei und das SCORM-Paket.
 Aufruf im Repo-Ordner: python3 src/build.py   (anderer Ausgabeordner: LIEDBLATT_DIST=/pfad python3 src/build.py)"""
-import re, os, json, shutil, zipfile
+import re, os, json, hashlib, shutil, zipfile
 GH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(GH, 'src', 'app')
 DIST = os.environ.get('LIEDBLATT_DIST', os.path.join(GH, 'dist'))
@@ -45,10 +45,10 @@ kurs = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.schule.
 kurs = add_end(kurs, SCORM)
 
 # SCORM-Fassung für itslearning: Farben passend zur Oberfläche dort (nur Farben, kein Logo), Weihnachtslook aus.
-# Start immer hell wie itslearning selbst, Kopfzeile violett, Schrift Lato (src/lato, OFL); der Dunkelmodus (Menü) ist die violette Fassung.
-ITS_CSS = open(f'{GH}/src/lato/lato.css', encoding='utf-8').read() + """/* Farben passend zu itslearning */
+# Start immer hell wie itslearning selbst, Kopfzeile violett, Schrift Lato (src/itslearning, OFL); der Dunkelmodus (Menü) ist die violette Fassung.
+ITS_CSS = open(f'{GH}/src/itslearning/lato.css', encoding='utf-8').read() + """/* Farben passend zu itslearning */
 html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--ink:light-dark(#333333,#efecf1);--mut:light-dark(#616161,#b3abb9);--line:light-dark(#dcdcdc,#47404d);--acc:light-dark(#5d4a68,#cbb9d6);--go:light-dark(#347d56,#5fd0a4);--rim:light-dark(#b3a5bf,#47404d);--on:light-dark(#efe9f8,#cbb9d6);--onink:light-dark(#333333,#1d1a20);--orange:light-dark(#db7930,transparent)}
-html.its body{background:var(--bg)}html.its #pv{background:light-dark(#e9e9e9,#141216)}
+html.its body{background:var(--bg)}html.its button{border-radius:6px}html.its #pv{background:light-dark(#e9e9e9,#141216)}
 html.its:not(.xmas) button,html.its:not(.xmas) .f input,html.its:not(.xmas) .f select,html.its:not(.xmas) #list input{border-color:var(--rim)}
 html.its:not(.xmas) #menu button{border-color:transparent}
 html.its:not(.xmas) button.pri{background:var(--go);border-color:var(--go)}
@@ -64,23 +64,41 @@ html.its header button:focus-visible{outline-color:#fff}
 html.its body{font-family:"Lato","LS_as-r",system-ui,sans-serif}html.its header h1{font:700 25px/1 "Lato","LS_as-r",sans-serif}
 @media(max-width:600px){html.its header h1{font-size:21px}}
 @media(min-width:601px){html.its header{gap:7px}html.its header button{font-size:15px;padding:0 12px}}
-@media(max-width:1250px){html.its header:has(#popout:not([hidden])) #status{display:none}}
 """
-scorm = sub(kurs, [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
-                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its')"),
+ITS_CSS += open(f'{GH}/src/itslearning/eingebettet.css', encoding='utf-8').read()
+ZOOM = '''<script>
+/* Eingebettet: Blatt antippen zeigt es groß, noch einmal tippen zurück */
+document.getElementById('pages').addEventListener('click', e => { if (document.documentElement.classList.contains('emb') && innerWidth > 900 && e.target.closest('svg')) document.documentElement.classList.toggle('big'); });
+</script>'''
+scorm = sub(add_end(kurs, ZOOM), [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
+                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb');"),
                    ("const THEME_KEY = 'liedblatt.theme';", "const THEME_KEY = 'liedblatt.its.theme';"),
                    ("try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }", "setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) { }"),
                    ("let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n", "let c = 'light'; try { c = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { } const n")])
 open(f'{DIST}/Liedblatt Schule/index.html', 'w', encoding='utf-8').write(scorm)
 # Gleiche Fassung im Netz (/itslearning/), weil dort nur ein Link eingetragen werden kann; Kursliste kommt aus /kurs/
 os.makedirs(f'{GH}/itslearning', exist_ok=True)
+BUILD = hashlib.sha256(scorm.encode()).hexdigest()[:12]
+open(f'{GH}/itslearning/version.txt', 'w').write(BUILD)
+# Der Rahmen in itslearning zeigt sonst bis zu 10 Minuten (Browser-Zwischenspeicher) die alte Fassung
+FRESH = '''<script>
+/* Neue Fassung sofort laden, höchstens einmal je Fassung und nie mitten in der Eingabe */
+(async () => { try {
+  let typed = false; addEventListener('input', () => { typed = true; }, { once: true, capture: true });
+  const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : '';
+  if (!/^[0-9a-f]{12}$/.test(v) || v === '%s' || sessionStorage.getItem('its.v') === v) return;
+  sessionStorage.setItem('its.v', v);
+  await fetch(location.href.split('#')[0], { cache: 'reload' }); if (!typed) location.reload();
+} catch (e) { } })();
+</script>
+''' % BUILD
 hosted = sub(scorm, [("fetch('kursliste.json', { cache", "fetch('../kurs/kursliste.json', { cache"),
-                     ("</head>", '<link rel="icon" type="image/png" href="../favicon-32.png">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n</head>')])
+                     ("</head>", '<link rel="icon" type="image/png" href="../favicon-32.png">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n' + FRESH + '</head>')])
 open(f'{GH}/itslearning/index.html', 'w', encoding='utf-8').write(hosted)
 shutil.copy(f'{GH}/kurs/imsmanifest.xml', f'{GH}/itslearning/imsmanifest.xml')
-LATO = sorted(f for f in os.listdir(f'{GH}/src/lato') if f.endswith('.woff2'))
+LATO = sorted(f for f in os.listdir(f'{GH}/src/itslearning') if f.endswith('.woff2'))
 os.makedirs(f'{GH}/itslearning/fonts', exist_ok=True)
-for f in LATO: shutil.copy(f'{GH}/src/lato/{f}', f'{GH}/itslearning/fonts/{f}')
+for f in LATO: shutil.copy(f'{GH}/src/itslearning/{f}', f'{GH}/itslearning/fonts/{f}')
 os.makedirs(f'{GH}/kurs', exist_ok=True)
 open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Bandkurs'))
 
@@ -101,7 +119,7 @@ json.dump({"name": "Liedblatt – Bandkurs", "short_name": "Bandkurs", "descript
           open(f'{GH}/kurs/manifest.webmanifest', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 with zipfile.ZipFile(f'{DIST}/Liedblatt Schule/Liedblatt SCORM.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(f'{GH}/kurs/imsmanifest.xml', 'imsmanifest.xml'); z.write(f'{DIST}/Liedblatt Schule/index.html', 'index.html')
-    for f in LATO: z.write(f'{GH}/src/lato/{f}', f'fonts/{f}')
+    for f in LATO: z.write(f'{GH}/src/itslearning/{f}', f'fonts/{f}')
 print('offline', len(off), 'kurs', len(kurs), 'public', len(pub))
 
 # Testfassung (mehrsprachig): eigener Ordner, eigener Speicher, ohne Web-App-Anteil
