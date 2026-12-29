@@ -85,14 +85,18 @@ BUILD = hashlib.sha256(scorm.encode()).hexdigest()[:12]
 open(f'{GH}/itslearning/version.txt', 'w').write(BUILD)
 # Der Rahmen in itslearning zeigt sonst bis zu 10 Minuten (Browser-Zwischenspeicher) die alte Fassung
 FRESH = '''<script>
-/* Neue Fassung sofort laden, höchstens einmal je Fassung und nie mitten in der Eingabe */
-(async () => { try {
-  let typed = false; addEventListener('input', () => { typed = true; }, { once: true, capture: true });
-  const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : '';
-  if (!/^[0-9a-f]{12}$/.test(v) || v === '%s' || sessionStorage.getItem('its.v') === v) return;
-  sessionStorage.setItem('its.v', v);
-  await fetch(location.href.split('#')[0], { cache: 'reload' }); if (!typed) location.reload();
-} catch (e) { } })();
+/* Neue Fassung laden: beim Öffnen, bei der Rückkehr zur Seite und alle 5 Minuten, nie nach begonnener Eingabe. Die Adresse mit ?v= umgeht jeden Zwischenspeicher; klappt es damit nicht, kein zweiter Versuch */
+(() => { let typed = false, u = new URL(location.href); const mine = '%s', tried = u.searchParams.get('v');
+  if (tried) { u.searchParams.delete('v'); try { history.replaceState(null, '', u.href); } catch (e) { } }
+  addEventListener('input', () => { typed = true; }, { once: true, capture: true });
+  const check = async () => { try {
+    if (typed || document.hidden) return;
+    const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : '';
+    if (typed || !/^[0-9a-f]{12}$/.test(v) || v === mine || v === tried) return;
+    u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.href);
+  } catch (e) { } };
+  check(); document.addEventListener('visibilitychange', check); setInterval(check, 300000);
+})();
 </script>
 ''' % BUILD
 hosted = sub(scorm, [("fetch('kursliste.json', { cache", "fetch('../kurs/kursliste.json', { cache"),
