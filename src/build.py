@@ -1,7 +1,7 @@
 # © 2026 Björn Lewin (SpielbarEasyScores) – https://github.com/bjoernlewin/song-sheet
 """Baut aus src/app: öffentliche Seite (/), Kursseite (/kurs/) und in dist/ die Offline-Datei und das SCORM-Paket.
 Aufruf im Repo-Ordner: python3 src/build.py   (anderer Ausgabeordner: LIEDBLATT_DIST=/pfad python3 src/build.py)"""
-import re, os, json, zipfile
+import re, os, json, shutil, zipfile
 GH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(GH, 'src', 'app')
 DIST = os.environ.get('LIEDBLATT_DIST', os.path.join(GH, 'dist'))
@@ -60,6 +60,12 @@ html.its.solo:not(.xmas) header .seg button.on,html.its.solo:not(.xmas) header #
 scorm = sub(kurs, [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
                    ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self === window.top) document.documentElement.classList.add('solo');")])
 open(f'{DIST}/Liedblatt Schule/index.html', 'w', encoding='utf-8').write(scorm)
+# Gleiche Fassung im Netz (/itslearning/), weil dort nur ein Link eingetragen werden kann; Kursliste kommt aus /kurs/
+os.makedirs(f'{GH}/itslearning', exist_ok=True)
+hosted = sub(scorm, [("fetch('kursliste.json', { cache", "fetch('../kurs/kursliste.json', { cache"),
+                     ("</head>", '<link rel="icon" type="image/png" href="../favicon-32.png">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n</head>')])
+open(f'{GH}/itslearning/index.html', 'w', encoding='utf-8').write(hosted)
+shutil.copy(f'{GH}/kurs/imsmanifest.xml', f'{GH}/itslearning/imsmanifest.xml')
 os.makedirs(f'{GH}/kurs', exist_ok=True)
 open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Bandkurs'))
 
