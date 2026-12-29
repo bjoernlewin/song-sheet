@@ -67,6 +67,7 @@ html.its body{font-family:"Lato","LS_as-r",system-ui,sans-serif}html.its header 
 @media(min-width:601px){html.its header{gap:7px}html.its header button{font-size:15px;padding:0 12px}}
 """
 ITS_CSS += open(f'{GH}/src/itslearning/eingebettet.css', encoding='utf-8').read()
+ITS_CSS += open(f'{GH}/src/itslearning/schrift.css', encoding='utf-8').read()
 ZOOM = '''<script>
 /* Eingebettet: Blatt antippen zeigt es groß, noch einmal tippen zurück */
 document.getElementById('pages').addEventListener('click', e => { if (document.documentElement.classList.contains('emb') && innerWidth > 900 && e.target.closest('svg')) document.documentElement.classList.toggle('big'); });
