@@ -30,3 +30,4 @@ html.emb #ed>#body{flex:1 0 150px;min-height:150px;resize:none;border-radius:0 0
 html.emb.big main{display:block;overflow:auto}html.emb.big #list,html.emb.big #ed,html.emb.big #split{display:none}
 html.emb.big main #pages svg{width:100%!important;max-width:820px!important;height:auto!important;cursor:zoom-out}
 }
+html.emb body.editBig #list,html.emb body.editBig #split,html.emb body.editBig #pv{visibility:hidden}
