@@ -28,7 +28,7 @@ Bitte nur eigene Lieder, gemeinfreie Lieder oder reine Akkordblätter hochladen 
 
 ## Schriften
 
-Liedtext und Titel: Alegreya Sans und Alegreya (Juan Pablo del Peral, Huerta Tipográfica), Boogaloo (John Vargas Beltrán), LilyJAZZ (Torsten Hämmerle) – freie Schriften. Notenschrift: ein Ausschnitt aus Bravura (Steinberg Media Technologies), SIL Open Font License 1.1, siehe `licenses/Bravura-OFL.txt`.
+Liedtext und Titel: Alegreya Sans und Alegreya (Juan Pablo del Peral, Huerta Tipográfica), Boogaloo (John Vargas Beltrán), LilyJAZZ (Torsten Hämmerle) – freie Schriften. Notenschrift: ein Ausschnitt aus Bravura (Steinberg Media Technologies), SIL Open Font License 1.1, siehe `licenses/Bravura-OFL.txt`. Oberfläche der itslearning-Seite: Lato (Łukasz Dziedzic), SIL Open Font License 1.1, siehe `licenses/Lato-OFL.txt`.
 
 ## Quelltext und Bauen
 
