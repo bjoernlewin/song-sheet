@@ -111,6 +111,13 @@ main{display:grid;grid-template-columns:230px minmax(300px,var(--edw,1fr)) 7px m
 #songs li small{display:block;color:var(--mut);font-size:13px}
 #songs li.grp{cursor:default;padding:12px 10px 4px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}#songs li.grp:hover{background:none}
 #kbar{display:none;margin-bottom:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--acc);border-radius:10px;font-size:14px;align-items:center;gap:10px;flex-wrap:wrap}#kbar.on{display:flex}#kbar span{flex:1;min-width:200px}
+#fhead{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#fhead:empty{display:none}#fhead button,#fhead select{min-height:38px;padding:0 10px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}#fhead b{flex:1 1 100%;font-size:18px;padding:2px 4px;overflow-wrap:anywhere}#fhead select{flex:1;min-width:130px}#fhead button.pri{background:var(--acc);color:light-dark(#fff,#111)}
+.nform{display:flex;gap:6px;flex:1 1 100%}#list .nform input,.nform input{flex:1;min-width:0;min-height:40px;margin:0;padding:0 10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+#songs li.fo{display:flex;gap:8px;align-items:center;font-weight:bold}#songs li.fo svg,#fSets svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#songs li.fo span{flex:1;overflow-wrap:anywhere}#songs li.fo i{font-style:normal;font-weight:normal;color:var(--mut);font-size:13px}
+#songs li.row{display:flex;align-items:center;gap:8px}#songs li.row>div{flex:1;min-width:0}#songs li.row>.no{color:var(--mut);min-width:1.4em;text-align:right;font-size:14px}#songs li.on>.no{color:inherit}
+#songs .grab{min-height:36px;width:36px;padding:0;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:grab;touch-action:none;flex:none;opacity:.6}#songs li.drag{opacity:.55;outline:2px dashed var(--acc)}
+#songs .ck{width:22px;height:22px;flex:none;border:2px solid var(--mut);border-radius:6px;display:grid;place-items:center;font-size:15px;line-height:1}#songs .ck.y{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}
+#sets{margin:0 0 10px}#fSets button{display:inline-flex;align-items:center;gap:6px;min-height:36px}#fSets .nform{flex:1 1 100%}
 #songs li.on{background:var(--acc);color:light-dark(#fff,#111)}#songs li.on small{color:inherit;opacity:.8}
 #songs li:hover:not(.on){background:var(--bg)}
 #tabs{display:none}
@@ -128,7 +135,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 }
 </style>
 <main>
-  <aside id="list"><input id="q" type="search" placeholder="Suchen …" aria-label="Lieder durchsuchen"><ul id="songs"></ul></aside>
+  <aside id="list"><input id="q" type="search" placeholder="Suchen …" aria-label="Lieder durchsuchen"><div id="fhead"></div><ul id="songs"></ul></aside>
   <div id="tabs"><button id="tEd" class="on">Text</button><button id="tPv">Vorschau</button></div>
 <style>
 #ed{overflow:auto;padding:14px 16px 30px;border-right:1px solid var(--line)}
@@ -178,6 +185,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label class="plus">Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
       <label class="plus">Größe Infos<select id="fMpt"><option>10</option><option>12</option><option value="">14 (Standard)</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label>
     </div>
+    <div id="sets"><div class="tl">Ordner</div><div class="chips" id="fSets"></div></div>
     <div class="plus" id="opts">
       <div id="blatt"><div class="tl">Blatt enthält</div><div class="chips"><button type="button" data-k="t">Text</button><button type="button" data-k="a">Akkorde</button><button type="button" data-k="g">Griffbilder</button><button type="button" data-k="n">Noten</button></div><div class="bhint" id="bHint"></div></div>
       <div class="grp" data-g="t"><div class="tl">Text</div><div class="f">
@@ -1004,6 +1012,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Keyboard (Grundstellung)": "Keyboard (root position)",
 "Griffbilder wo": "Diagrams where",
 "Blatt enthält": "Sheet contains",
+"Ordner": "Folders",
+"Neuer Ordner": "New folder",
+"Name des Ordners": "Folder name",
+"Alle Lieder": "All songs",
+"Fertig": "Done",
+"Reihenfolge": "Order",
+"Eigene Reihenfolge": "My own order",
+"Alphabetisch": "Alphabetical",
+"Lieder wählen": "Choose songs",
+"Umbenennen": "Rename",
+"Auflösen": "Remove folder",
+"Ordner auflösen? Die Lieder bleiben.": "Remove folder? The songs stay.",
+"Diesen Ordner gibt es schon.": "This folder already exists.",
+"Verschieben (ziehen oder Pfeiltasten)": "Move (drag or arrow keys)",
+"Noch keine Lieder in diesem Ordner.": "No songs in this folder yet.",
 "im Lied, über jedem Akkord": "in the song, above every chord",
 "Art der Griffbilder": "Diagram type",
 "Töne pro Akkord": "Notes per chord",
@@ -5052,32 +5075,113 @@ function saveLocal() {
 let toastT;
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
 
+// ---------- Ordner ----------
+// Jedes Lied trägt seine Ordner selbst: sets = [{ n: Name, p: Platz }]. So wandern sie mit Sicherung und Abgleich mit,
+// und ein Lied kann in mehreren Ordnern stehen. state.folders merkt nur Sortierung und leere Ordner.
+const FOLD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>';
+let pickMode = false, foldAsk = '';
+const inSet = (s, n) => (s.sets || []).find(x => x.n === n);
+const byTitle = (a, b) => (a.title || '~').localeCompare(b.title || '~', 'de', { numeric: true });
+function folderNames() {
+  const all = new Set(Object.keys(state.folders || {})); for (const s of Object.values(state.songs)) for (const x of s.sets || []) all.add(x.n);
+  return [...all].sort((a, b) => a.localeCompare(b, 'de', { numeric: true }));
+}
+const folderSort = n => ((state.folders || {})[n] || {}).sort || 'own';
+function folderSongs(n, mode) {
+  const a = Object.values(state.songs).filter(s => inSet(s, n));
+  return a.sort((mode || folderSort(n)) === 'az' ? byTitle : (x, y) => inSet(x, n).p - inSet(y, n).p || byTitle(x, y));
+}
+function saveSets(s, sets) { settle(); s.sets = sets; s.updated = Math.max(Date.now(), (s.updated || 0) + 1); base[s.id] = clone(s); pushRemote(s); }
+function addTo(s, n) { if (inSet(s, n)) return; const l = folderSongs(n, 'own'); saveSets(s, [...(s.sets || []), { n, p: l.length ? inSet(l[l.length - 1], n).p + 1 : 1 }]); }
+function takeFrom(s, n) { if (inSet(s, n)) saveSets(s, s.sets.filter(x => x.n !== n)); }
+function orderSet(n, list) { list.forEach((s, i) => { if (inSet(s, n).p !== i + 1) saveSets(s, s.sets.map(x => x.n === n ? { n, p: i + 1 } : x)); }); }
+function makeFolder(name) { const n = name.trim().slice(0, 60); if (!n) return ''; const same = folderNames().find(x => x.toLowerCase() === n.toLowerCase()); if (same) return same; (state.folders = state.folders || {})[n] = { sort: 'own' }; return n; }
+function foldersChanged() { saveLocal(); renderList(); renderSets(); }
+function nameForm(val, done) {
+  const f = document.createElement('form'); f.className = 'nform';
+  const i = document.createElement('input'); i.value = val; i.placeholder = T('Name des Ordners'); i.setAttribute('aria-label', T('Name des Ordners')); i.maxLength = 60;
+  const ok = document.createElement('button'); ok.className = 'pri'; ok.textContent = 'OK';
+  f.append(i, ok); f.onsubmit = ev => { ev.preventDefault(); done(i.value); }; i.onkeydown = ev => { if (ev.key === 'Escape') done(''); };
+  setTimeout(() => { i.focus(); i.select(); }); return f;
+}
+const mkBtn = (t, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; b.onclick = fn; return b; };
+let setsAsk = false;
+function renderSets() { // Ordner-Schalter im Formular (auch in Easy)
+  const s = song(), box = $('fSets'); $('sets').hidden = isCourse(s.id); box.textContent = '';
+  for (const n of folderNames()) { const y = !!inSet(s, n), b = mkBtn(n, () => { y ? takeFrom(s, n) : addTo(s, n); foldersChanged(); }, y ? 'on' : ''); b.setAttribute('aria-pressed', y); b.insertAdjacentHTML('afterbegin', FOLD_SVG); box.append(b); }
+  if (setsAsk) box.append(nameForm('', v => { setsAsk = false; const n = makeFolder(v); if (n) addTo(s, n); foldersChanged(); }));
+  else box.append(mkBtn('+ ' + T('Neuer Ordner'), () => { setsAsk = true; renderSets(); }));
+}
+function renderFolderHead(n) {
+  const h = $('fhead'); if (foldAsk && h.querySelector('.nform')) return; h.textContent = '';
+  const ask = k => { foldAsk = k; h.textContent = ''; renderList(); };
+  if (!n) {
+    if (foldAsk === 'new') h.append(nameForm('', v => { foldAsk = ''; h.textContent = ''; const m = makeFolder(v); if (m) { state.fold = m; pickMode = !folderSongs(m).length; } foldersChanged(); }));
+    else h.append(mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')));
+    return;
+  }
+  h.append(mkBtn('‹ ' + T('Alle Lieder'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
+  if (foldAsk === 'ren') { h.append(nameForm(n, v => { foldAsk = ''; h.textContent = ''; renameFolder(n, v); foldersChanged(); })); return; }
+  const t = document.createElement('b'); t.textContent = n; h.append(t);
+  if (pickMode) { h.append(mkBtn(T('Fertig'), () => { pickMode = false; renderList(); }, 'pri')); return; }
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', T('Reihenfolge'));
+  for (const [v, l] of [['own', 'Eigene Reihenfolge'], ['az', 'Alphabetisch']]) { const o = document.createElement('option'); o.value = v; o.textContent = T(l); sel.append(o); }
+  sel.value = folderSort(n); sel.onchange = () => { (state.folders = state.folders || {})[n] = { sort: sel.value }; foldersChanged(); };
+  h.append(sel, mkBtn(T('Lieder wählen'), () => { pickMode = true; renderList(); }), mkBtn(T('Umbenennen'), () => ask('ren')));
+  h.append(foldAsk === 'del' ? mkBtn(T('Ordner auflösen? Die Lieder bleiben.'), () => { foldAsk = ''; for (const s of folderSongs(n)) takeFrom(s, n); if (state.folders) delete state.folders[n]; state.fold = ''; h.textContent = ''; foldersChanged(); }, 'pri') : mkBtn(T('Auflösen'), () => ask('del')));
+}
+function renameFolder(n, v) {
+  const m = v.trim().slice(0, 60); if (!m || m === n) return;
+  if (folderNames().some(x => x !== n && x.toLowerCase() === m.toLowerCase())) { toast(T('Diesen Ordner gibt es schon.')); return; }
+  for (const s of folderSongs(n)) saveSets(s, s.sets.map(x => x.n === n ? { n: m, p: x.p } : x));
+  const f = (state.folders = state.folders || {})[n] || { sort: 'own' }; delete state.folders[n]; state.folders[m] = f; if (state.fold === n) state.fold = m;
+}
+function dragRow(g, li, n) { // Ziehen am Griff (Maus und Finger) oder Pfeiltasten
+  const ul = $('songs'), store = () => { orderSet(n, [...ul.querySelectorAll('li.row')].map(x => state.songs[x.dataset.id]).filter(Boolean)); saveLocal(); renderList(); };
+  g.onclick = ev => ev.stopPropagation();
+  g.onkeydown = ev => { const d = ev.key === 'ArrowUp' ? -1 : ev.key === 'ArrowDown' ? 1 : 0; ev.stopPropagation(); if (!d) return; ev.preventDefault(); const o = d < 0 ? li.previousElementSibling : li.nextElementSibling; if (!o) return; d < 0 ? o.before(li) : o.after(li); const id = li.dataset.id; store(); const w = [...ul.children].find(x => x.dataset.id === id); if (w) w.querySelector('.grab').focus(); };
+  g.onpointerdown = ev => {
+    ev.preventDefault(); g.setPointerCapture(ev.pointerId); li.classList.add('drag'); const box = $('list'); let y = ev.clientY, raf = 0, moved = false;
+    // li selbst bleibt im DOM stehen (sonst reißt der Finger-Zug ab), die Nachbarn rücken
+    const mid = o => { const c = o.getBoundingClientRect(); return c.top + c.height / 2; };
+    const place = () => { let o; while ((o = li.nextElementSibling) && y > mid(o)) { li.before(o); moved = true; } while ((o = li.previousElementSibling) && y < mid(o)) { li.after(o); moved = true; } };
+    const roll = () => { const c = box.getBoundingClientRect(), v = y < c.top + 50 ? -8 : y > c.bottom - 50 ? 8 : 0; if (v) { box.scrollTop += v; place(); } raf = requestAnimationFrame(roll); }; raf = requestAnimationFrame(roll);
+    g.onpointermove = e => { y = e.clientY; place(); };
+    g.onpointerup = g.onpointercancel = () => { cancelAnimationFrame(raf); g.onpointermove = g.onpointerup = g.onpointercancel = null; li.classList.remove('drag'); if (moved) store(); };
+  };
+}
+
 // ---------- Liste ----------
 function renderList() {
-  const q = $('q').value.toLowerCase();
-  const arr = Object.values(state.songs).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q))
-    .sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
-  const ul = $('songs'); ul.textContent = '';
-  const kurs = Object.values(COURSE).filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q)).sort((a, b) => (a.title || '~').localeCompare(b.title || '~', 'de'));
+  const q = $('q').value.toLowerCase(), hit = s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q), ul = $('songs');
+  if (ul.querySelector('li.drag')) return; // nicht mitten im Ziehen neu aufbauen
+  if (state.fold && !folderNames().includes(state.fold)) { state.fold = ''; pickMode = false; }
+  const fold = state.fold || '', own = fold && !pickMode && folderSort(fold) === 'own';
+  renderFolderHead(fold); ul.textContent = '';
   const grp = t => { const g = document.createElement('li'); g.className = 'grp'; g.textContent = t; ul.append(g); };
-  if (kurs.length) {
-    grp(T('Kurs-Liederliste'));
-    for (const s of kurs) {
-      const li = document.createElement('li'); li.tabIndex = 0; li.className = s.id === state.cur ? 'on' : '';
-      li.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
-      li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; settle(); state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
-      ul.append(li);
-    }
-    grp(T('Meine Lieder'));
+  const act = (li, fn) => { li.tabIndex = 0; li.onclick = fn; li.onkeydown = ev => { if (ev.key === 'Enter') fn(); }; ul.append(li); };
+  const open = s => { settle(); setsAsk = false; state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
+  const row = (s, i) => {
+    const li = document.createElement('li'), d = document.createElement('div'); li.dataset.id = s.id; li.className = 'row' + (s.id === state.cur && !pickMode ? ' on' : '');
+    d.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; d.append(sm); }
+    if (fold && pickMode) { const y = !!inSet(s, fold), c = document.createElement('span'); c.className = 'ck' + (y ? ' y' : ''); c.textContent = y ? '✓' : ''; li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', y); li.append(c, d); act(li, () => { y ? takeFrom(s, fold) : addTo(s, fold); foldersChanged(); }); return; }
+    if (own) { const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1; li.append(no); }
+    li.append(d); act(li, () => open(s));
+    if (own && !q) { const g = mkBtn('≡', null, 'grab'); g.setAttribute('aria-label', T('Verschieben (ziehen oder Pfeiltasten)')); dragRow(g, li, fold); li.append(g); }
+  };
+  if (fold && !pickMode) {
+    folderSongs(fold).map((s, i) => [s, i]).filter(x => hit(x[0])).forEach(x => row(...x));
+    if (!ul.children.length && !q) grp(T('Noch keine Lieder in diesem Ordner.'));
+    return;
   }
-  for (const s of arr) {
-    const li = document.createElement('li'); li.tabIndex = 0;
-    li.className = s.id === state.cur ? 'on' : '';
-    li.append(fullTitle(s) || T('Ohne Titel'));
-    if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; li.append(sm); }
-    li.onclick = li.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; state.cur = s.id; saveLocal(); loadForm(); renderList(); $('list').classList.remove('on'); };
-    ul.append(li);
+  if (!fold) for (const n of folderNames()) {
+    if (q && !n.toLowerCase().includes(q)) continue;
+    const li = document.createElement('li'), t = document.createElement('span'), c = document.createElement('i'); li.className = 'fo'; li.innerHTML = FOLD_SVG; t.textContent = n; c.textContent = folderSongs(n).length; li.append(t, c);
+    act(li, () => { state.fold = n; pickMode = false; foldAsk = ''; $('fhead').textContent = ''; $('q').value = ''; saveLocal(); renderList(); $('list').scrollTop = 0; });
   }
+  const kurs = fold ? [] : Object.values(COURSE).filter(hit).sort(byTitle);
+  if (kurs.length) { grp(T('Kurs-Liederliste')); kurs.forEach(row); grp(T('Meine Lieder')); }
+  Object.values(state.songs).filter(hit).sort(byTitle).forEach(row);
 }
 $('q').oninput = renderList;
 
@@ -5126,7 +5230,7 @@ function loadForm() {
   $('kbar').classList.toggle('on', isCourse(s.id));
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = s[k] ?? (k === 'bars' ? 4 : k === 'hstyle' ? 'bold' : '');
   $('fSec').value = (s.hstyle || 'bold') + '|';
-  updOff(); renderImgs(); renderTrans(); schedule(0);
+  updOff(); renderSets(); renderImgs(); renderTrans(); schedule(0);
 }
 $('fSec').addEventListener('input', () => { const s = song(), [h, c] = $('fSec').value.split('|'); s.hstyle = h; s.colon = c; touch(); });
 for (const [id, k] of Object.entries(FIELDS)) {
@@ -5149,7 +5253,7 @@ function applyHist(from, to) {
   settle();
   const e = from.pop(); if (!e) { toast(T(from === undoS ? 'Nichts mehr rückgängig zu machen.' : 'Nichts zum Wiederholen.')); return; }
   to.push({ id: e.id, prev: clone(state.songs[e.id] || null) });
-  if (e.prev) { e.prev.updated = Date.now(); state.songs[e.id] = e.prev; state.cur = e.id; pushRemote(e.prev); for (const n of Object.keys(e.prev.images || {})) pushImage(e.prev, n); }
+  if (e.prev) { const now = state.songs[e.id]; if (now) e.prev.sets = now.sets; e.prev.updated = Date.now(); state.songs[e.id] = e.prev; state.cur = e.id; pushRemote(e.prev); for (const n of Object.keys(e.prev.images || {})) pushImage(e.prev, n); }
   else { const gone = state.songs[e.id]; delete state.songs[e.id]; if (gone) dropRemote(gone); if (state.cur === e.id) state.cur = Object.keys(state.songs)[0]; }
   if (!Object.keys(state.songs).length) { const n = blank(); n.title = T('Neues Lied'); state.songs[n.id] = n; state.cur = n.id; }
   base[e.id] = clone(state.songs[e.id] || null);
@@ -5363,13 +5467,13 @@ if (false) {
     renderList(); loadForm();
   }).catch(() => { });
 }
-$('mBackup').onclick = () => { $('menu').classList.remove('on'); saveFile('Liedblatt Sicherung ' + new Date().toLocaleDateString('de-DE').replace(/\./g, '-') + '.json', JSON.stringify({ liedblatt: 1, songs: state.songs }), 'application/json'); };
+$('mBackup').onclick = () => { $('menu').classList.remove('on'); saveFile('Liedblatt Sicherung ' + new Date().toLocaleDateString('de-DE').replace(/\./g, '-') + '.json', JSON.stringify({ liedblatt: 1, songs: state.songs, folders: state.folders || {} }), 'application/json'); };
 $('mImport').onchange = async ev => {
   $('menu').classList.remove('on'); let n = 0;
   for (const f of ev.target.files) {
     const txt = await f.text();
     try {
-      if (/^\s*\{\s*"liedblatt"/.test(txt)) { const d = JSON.parse(txt); for (const s of Object.values(d.songs || {})) { if (!state.songs[s.id] || (s.updated || 0) > (state.songs[s.id].updated || 0)) { state.songs[s.id] = s; pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); n++; } } }
+      if (/^\s*\{\s*"liedblatt"/.test(txt)) { const d = JSON.parse(txt); state.folders = { ...(d.folders || {}), ...(state.folders || {}) }; for (const s of Object.values(d.songs || {})) { if (!state.songs[s.id] || (s.updated || 0) > (state.songs[s.id].updated || 0)) { state.songs[s.id] = s; pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); n++; } } }
       else { const s = fromChordPro(txt, f.name); state.songs[s.id] = s; state.cur = s.id; pushRemote(s); n++; }
     } catch (e) { toast(T('„{f}“ konnte nicht gelesen werden.', { f: f.name })); }
   }
@@ -5385,7 +5489,7 @@ function fromChordPro(txt, fname) {
   }
   s.title = s.title || fname.replace(/\.[^.]+$/, ''); s.body = body.join('\n').replace(/^\n+/, ''); return s;
 }
-$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG !== 'de') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
+$('bNew').onclick = () => { settle(); const s = blank(); s.title = T('Neues Lied'); if (document.body.classList.contains('easy')) s.minor = 'm'; if (LANG !== 'de') { s.notation = 'en'; s.minor = 'm'; } record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; setsAsk = false; if (state.fold && !isCourse(s.id)) addTo(s, state.fold); saveLocal(); renderList(); loadForm(); showTab('ed'); $('fTitle').select(); pushRemote(s); };
 $('mTheme').onclick = () => { $('menu').classList.remove('on'); let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n = c === 'light' ? 'dark' : c === 'dark' ? 'auto' : 'light'; setTheme(n); try { localStorage.setItem(THEME_KEY, n); } catch (e) { } $('status').textContent = T('Darstellung') + ': ' + T(n === 'light' ? 'Hell' : n === 'dark' ? 'Dunkel' : 'Auto'); setTimeout(() => { $('status').textContent = ''; }, 2500); };
 $('mXmas').onclick = () => { $('menu').classList.remove('on'); const on = !document.documentElement.classList.contains('xmas'); document.documentElement.classList.toggle('xmas', on); try { localStorage.setItem(XMAS_KEY, on ? '1' : '0'); } catch (e) { } };
 $('mDup').onclick = () => { $('menu').classList.remove('on'); const s = JSON.parse(JSON.stringify(song())); s.id = uid(); s.title += ' (Kopie)'; s.updated = Date.now(); settle(); record(s.id, null); base[s.id] = clone(s); state.songs[s.id] = s; state.cur = s.id; saveLocal(); renderList(); loadForm(); pushRemote(s); for (const k of Object.keys(s.images || {})) pushImage(s, k); };
