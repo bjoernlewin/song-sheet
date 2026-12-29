@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "LS_as-r",sys
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
 button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-body.editBig{overflow:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;bottom:0;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
+body.editBig{overflow:hidden}body.editBig header,body.editBig #tabs,body.editBig #ed>*:not(#tools):not(#body){visibility:hidden}body.editBig #tools{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);padding:6px;border-bottom:1px solid var(--line);margin:0;max-height:40vh;overflow:auto}body.editBig #body{position:fixed;left:0;right:0;overscroll-behavior:contain;z-index:55;width:100%;margin:0;border-radius:0;resize:none;box-sizing:border-box;min-height:0}
 button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--acc)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
@@ -128,14 +128,14 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 .f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-flow:row dense;gap:8px 10px;margin-bottom:10px}
 .f label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
 .f input,.f select{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px;color:var(--ink)}
-.f .wide{grid-column:span 2}
+.f .wide{grid-column:span 2}.grp{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.grp>.tl{font-weight:bold;color:var(--ink)!important}.grp>.f{grid-auto-flow:row}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px;padding:0 11px;font-size:15px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}.chips button.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}.bhint{font-size:12px;color:var(--mut);margin-top:6px;min-height:0}.bhint:empty{display:none}.f label[hidden]{display:none}
 .f label.off{opacity:.32}.f label.off:hover,.f label.off:focus-within{opacity:.65}
 #ed .tl{font-size:13px;color:var(--mut);margin:4px 0 3px}
 #trans{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #trans b{font-size:18px;min-width:110px;text-align:center}
 #trans span{color:var(--mut);font-size:14px}
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.tools button{min-height:36px;padding:0 10px;font-size:15px}
+.tools button{min-height:36px;padding:0 10px;font-size:15px}.tools #bBig{margin-left:auto;width:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}#bBig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #body{width:100%;min-height:55vh;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:16px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;resize:vertical;tab-size:4}
 #conv{display:none;margin-bottom:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--acc);border-radius:10px}#conv.on{display:block}
 #conv h3{margin:0 0 4px;font-size:17px;color:var(--acc)}#conv p{margin:0 0 8px;font-size:14px;color:var(--mut)}#conv code{font:13px ui-monospace,Menlo,Consolas,monospace}
@@ -171,29 +171,38 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <label class="plus">Capo<input id="fCapo" autocomplete="off" inputmode="numeric"></label>
       <label class="plus">Größe Infos<select id="fMpt"><option>10</option><option>12</option><option value="">14 (Standard)</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label>
     </div>
-    <div class="f plus">
-      <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
-      <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
-      <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="caps|">GROSS</option><option value="plain|">normal</option></select></label>
-    </div>
-    <div class="f plus">
-      <label class="wide">Griffbilder<select id="fDiag"><option value="">keine</option><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option><option value="n">Noten</option></select></label>
-      <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option><option value="a">im Lied, über jedem Takt</option></select></label>
-      <label>Größe Griffbilder<select id="fDsize"><option value="">automatisch</option><option value="0.75">75 %</option><option value="1">100 %</option><option value="1.3">130 %</option><option value="1.7">170 %</option></select></label>
-      <label>Klaviertöne<select id="fKv"><option value="">3 (Dreiklang)</option><option value="2">2 (2-Finger)</option></select></label>
-      <label>Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
-      <label>Notenzeilen<select id="fStaves"><option value="">Klaviersystem</option><option value="t">nur Violinschlüssel</option><option value="b">nur Bassschlüssel</option></select></label>
-      <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
-      <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
-      <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
-      <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
-      <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
-      <label class="plus">Spalten (nur Text)<select id="fCols"><option value="" selected>1 Spalte</option><option value="2">2 Spalten</option></select></label>
-      <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
-      <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
-      <label>Design<select id="fSeries"></select></label>
-      <label class="wide">Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
-      <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+    <div class="plus" id="opts">
+      <div id="blatt"><div class="tl">Blatt enthält</div><div class="chips"><button type="button" data-k="t">Text</button><button type="button" data-k="a">Akkorde</button><button type="button" data-k="g">Griffbilder</button><button type="button" data-k="n">Noten</button></div><div class="bhint" id="bHint"></div></div>
+      <div class="grp" data-g="t"><div class="tl">Text</div><div class="f">
+        <label>Text im Takt<select id="fSpread"><option value="">gleichmäßig verteilt</option><option value="l">linksbündig</option></select></label>
+      </div></div>
+      <div class="grp" data-g="a"><div class="tl">Akkorde</div><div class="f">
+        <label>Akkordnamen<select id="fNot"><option value="de">Deutsch (H, B)</option><option value="en">International (B, B♭)</option></select></label>
+        <label>Moll<select id="fMinor"><option value="lower">klein (h, e)</option><option value="m">mit m (Hm, Em)</option></select></label>
+      </div></div>
+      <div class="grp" data-g="g"><div class="tl">Griffbilder</div><div class="f">
+        <label class="wide">Art der Griffbilder<select id="fDiag"><option value="g">Gitarre</option><option value="k">Keyboard (Stimmführung)</option><option value="kg">Keyboard (Grundstellung)</option></select></label>
+        <label>Griffbilder wo<select id="fDpos"><option value="">oben (Überblick)</option><option value="i">im Lied</option><option value="e">im Lied, über jedem Akkord</option><option value="a">im Lied, über jedem Takt</option></select></label>
+        <label>Größe Griffbilder<select id="fDsize"><option value="">automatisch</option><option value="0.75">75 %</option><option value="1">100 %</option><option value="1.3">130 %</option><option value="1.7">170 %</option></select></label>
+      </div></div>
+      <div class="grp" data-g="n"><div class="tl">Noten</div><div class="f">
+        <label>Töne pro Akkord<select id="fKv"><option value="">3</option><option value="2">2</option></select></label>
+        <label>Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
+        <label>Bass (linke Hand)<select id="fStaves"><option value="">mit Bass (Klaviersystem)</option><option value="t">ohne Bass (nur Violinschlüssel)</option><option value="b">nur Bass (Bassschlüssel)</option></select></label>
+        <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
+      </div></div>
+      <div class="grp" data-g="l"><div class="tl">Layout</div><div class="f">
+        <label>Design<select id="fSeries"></select></label>
+        <label>Abschnitt<select id="fSec"><option value="bold|">fett</option><option value="caps|">GROSS</option><option value="plain|">normal</option></select></label>
+        <label>Schriftgröße<select id="fSize"><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+        <label>Zeilenabstand<select id="fLs"><option value="0.8">0,8</option><option value="1">1</option><option value="" selected>1,15</option><option value="1.5">1,5</option><option value="2">2</option><option value="2.5">2,5</option></select></label>
+        <label>Takte pro Zeile<select id="fBars"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+        <label class="plus">Zahl der Takte<select id="fBfix"><option value="">höchstens (automatisch weniger)</option><option value="1">genau so viele erzwingen</option></select></label>
+        <label class="plus">Spalten (nur Text)<select id="fCols"><option value="" selected>1 Spalte</option><option value="2">2 Spalten</option></select></label>
+        <label>Format<select id="fOrient"><option value="p">A4 hoch</option><option value="l">A4 quer</option></select></label>
+        <label class="wide" hidden>Ausgabe<select id="fView"><option value="">Text und Akkorde</option><option value="text">Text</option><option value="chords">Akkorde</option><option value="cdiag">Akkorde und Griffbilder</option><option value="notes">Noten</option><option value="notesT">Noten mit Text</option></select></label>
+        <label class="kurs">Für Kursliste<select id="fKurs"><option value="">nein</option><option value="1">vormerken</option></select></label>
+      </div></div>
     </div>
     <div class="tl">Transponieren</div>
     <div id="trans">
@@ -204,7 +213,6 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <span id="tInfo"></span>
     </div>
     <div class="tools" id="tools">
-      <button id="bBig" title="Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)">Groß</button>
       <button data-ins="[]" title="Akkord an der Schreibmarke">[ Chord ]</button>
       <button data-ins="- " title="eine Zählzeit" class="plus">–</button>
       <button data-ins="| " title="Taktstrich">|</button>
@@ -218,6 +226,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <button id="bImg" class="plus">Bild …</button><input id="fImg" type="file" accept="image/*" hidden>
       <button id="bUndo" title="Rückgängig (Strg/⌘ + Z)" aria-label="Rückgängig">↶</button>
       <button id="bRedo" title="Wiederholen (Strg/⌘ + Umschalt + Z)" aria-label="Wiederholen">↷</button>
+      <button id="bBig" title="Textfeld auf den ganzen Bildschirm vergrößern (und wieder zurück)" aria-label="Groß"></button>
     </div>
     <textarea id="body" spellcheck="false" aria-label="Liedtext mit Akkorden"></textarea>
     <div id="imgs"></div>
@@ -462,19 +471,44 @@ $('q').oninput = renderList;
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
 const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fCols: 'cols', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
-// Felder, die bei der aktuellen Einstellung nichts bewirken, ausgrauen (bleiben bedienbar)
-function updOff() {
-  const s = song(), d = s.diag || '', v = s.view || '', notes = v === 'notes' || v === 'notesT';
-  const rules = { fDsize: [!!d && !notes, notes ? 'Bei Ausgabe „Noten“ stehen die Griffbilder immer oben.' : 'Wirkt erst, wenn Griffbilder gewählt sind.'], fDpos: [!!d && !notes, notes ? 'Bei Ausgabe „Noten“ stehen die Griffbilder immer oben.' : 'Wirkt erst, wenn Griffbilder gewählt sind.'],
-    fKv: [d === 'k' || d === 'n' || notes, 'Wirkt bei Keyboard-Griffbildern (Stimmführung), Noten-Griffbildern oder Ausgabe „Noten“.'],
-    fKl: [d === 'k' || d === 'n' || notes, 'Wirkt bei Keyboard-Griffbildern (Stimmführung), Noten-Griffbildern oder Ausgabe „Noten“.'],
-    fStaves: [d === 'n' || notes, 'Wirkt bei Noten-Griffbildern oder Ausgabe „Noten“.'],
-    fNames: [notes, 'Wirkt bei Ausgabe „Noten“ oder „Noten mit Text“.'],
-    fSpread: [!['chords', 'cdiag', 'notes'].includes(v), 'Wirkt nur, wenn die Ausgabe Text enthält.'] };
-  for (const [id, [on, why]] of Object.entries(rules)) { const l = $(id).closest('label'); l.classList.toggle('off', !on); if (on) l.removeAttribute('title'); else l.title = T(why); }
+// Blatt-Schalter (Text, Akkorde, Griffbilder, Noten) <-> view/diag/nchord; nur passende Einstellungen zeigen
+function chipsOf(s) {
+  const v = s.view || '', N = v === 'notes' || v === 'notesT';
+  return { t: v === '' || v === 'text' || v === 'notesT', a: N ? s.nchord !== '0' : v !== 'text', g: !!s.diag && v !== 'text', n: N };
 }
+function applyChips(s, c) {
+  if (c.g) c.a = true; // Griffbilder gehören immer zu Akkorden, auch bei Noten
+  if (!c.t && !c.a && !c.n) c.t = true;
+  if (c.g && !s.diag) s.diag = 'g'; if (!c.g) s.diag = '';
+  if (c.n) { s.view = c.t ? 'notesT' : 'notes'; s.nchord = c.a ? '' : '0'; }
+  else { s.nchord = ''; s.view = c.t && c.a ? '' : c.t ? 'text' : 'chords'; }
+}
+function migrate(s) { // ältere Lieder auf die Schalter umstellen
+  if (s.view === 'cdiag') { if (s.diag !== 'n') { s.view = 'chords'; s.diag = s.diag || 'g'; if (s.dpos !== 'a') s.dpos = 'e'; } }
+  if (s.diag === 'n') { const v = s.view || ''; s.diag = ''; if (v === '') s.view = 'notesT'; else if (v === 'chords' || v === 'cdiag') s.view = 'notes'; }
+}
+function updOff() {
+  const s = song(), c = chipsOf(s), N = c.n, d = s.diag || '';
+  document.querySelectorAll('#blatt .chips button').forEach(b => b.classList.toggle('on', !!c[b.dataset.k]));
+  $('bHint').textContent = c.g ? T(N ? 'Bei Noten stehen die Griffbilder oben als Überblick.' : 'Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.') : '';
+  const kb = c.g && d === 'k';
+  // „Töne pro Akkord“ und „Lage“ gelten für Noten und Keyboard-Griffbilder: dort zeigen, wo sie gebraucht werden
+  const box = document.querySelector('.grp[data-g=' + (N ? 'n' : 'g') + '] .f');
+  if ($('fKv').closest('.f') !== box) for (const id of N ? ['fKl', 'fKv'] : ['fKv', 'fKl']) { const l = $(id).closest('label'); if (N) box.prepend(l); else box.append(l); }
+  const show = { fDpos: !N, fNot: c.a || N, fMinor: c.a, fKv: kb || N, fKl: kb || N, fCols: !N };
+  for (const [id, on] of Object.entries(show)) $(id).closest('label').hidden = !on;
+  const grp = { t: c.t, a: c.a || N, g: c.g, n: N, l: true };
+  document.querySelectorAll('#opts .grp').forEach(g => { g.hidden = !grp[g.dataset.g]; });
+}
+$('blatt').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-k]'); if (!b) return;
+  const s = song(), c = chipsOf(s), k = b.dataset.k; c[k] = !c[k];
+  if (k === 'a' && !c.a) c.g = false;
+  applyChips(s, c);
+  $('fView').value = s.view; $('fDiag').value = s.diag; updOff(); touch();
+});
 function loadForm() {
-  const s = song();
+  const s = song(); migrate(s);
   $('kbar').classList.toggle('on', isCourse(s.id));
   for (const [id, k] of Object.entries(FIELDS)) $(id).value = s[k] ?? (k === 'bars' ? 4 : k === 'hstyle' ? 'bold' : '');
   $('fSec').value = (s.hstyle || 'bold') + '|';
@@ -545,9 +579,23 @@ $('bNoBars').onclick = () => {
   if (Date.now() - nbArm > 4000) { nbArm = Date.now(); $('bNoBars').textContent = T('Wirklich? Nochmal tippen'); setTimeout(() => { if (nbOld == null && Date.now() - nbArm >= 3900) nbLabel(); }, 4100); return; }
   nbArm = 0; nbOld = ta.value; nbSelf = true; ta.value = nb; ta.dispatchEvent(new Event('input')); nbSelf = false; nbLabel();
 };
-const bigFit = () => { if (document.body.classList.contains('editBig')) { const b = $('body'); b.style.top = $('tools').offsetHeight + 'px'; b.style.height = 'auto'; } else { $('body').style.top = ''; $('body').style.height = ''; } };
-$('bBig').onclick = () => { const on = document.body.classList.toggle('editBig'); $('bBig').textContent = T(on ? 'Klein' : 'Groß'); bigFit(); $('body').focus(); };
+// Großes Textfeld: Leiste und Feld am wirklich sichtbaren Bereich ausrichten. Auf iPhone/iPad schiebt die Tastatur
+// die Seite nach oben, position:fixed allein rutscht dann mit weg.
+const VV = window.visualViewport, EMBED = window.self !== window.top, TOUCH = matchMedia('(pointer:coarse)').matches;
+const bigFit = () => {
+  const b = $('body'), t = $('tools');
+  if (!document.body.classList.contains('editBig')) { b.style.top = b.style.height = t.style.top = ''; return; }
+  const top = VV ? Math.max(0, VV.offsetTop) : 0; let h = VV ? VV.height : innerHeight;
+  // eingebettet (Vorschau, Moodle) erfährt die Seite nichts von der Tastatur: Platz dafür freihalten, solange getippt wird
+  if (EMBED && TOUCH && document.activeElement === b && h > innerHeight * 0.85) h = innerHeight * 0.52;
+  t.style.top = top + 'px'; b.style.top = top + t.offsetHeight + 'px'; b.style.height = Math.max(80, h - t.offsetHeight) + 'px';
+};
+const BIG_SVG = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5M9 9L4 4M15 9l5-5M9 15l-5 5M15 15l5 5"/></svg>'];
+const setBigIcon = on => { $('bBig').innerHTML = BIG_SVG[on ? 1 : 0]; $('bBig').setAttribute('aria-label', T(on ? 'Klein' : 'Groß')); }; setBigIcon(false);
+$('bBig').onclick = () => { const on = document.body.classList.toggle('editBig'); setBigIcon(on); bigFit(); $('body').focus({ preventScroll: on }); bigFit(); };
 window.addEventListener('resize', bigFit);
+if (VV) for (const e of ['resize', 'scroll']) VV.addEventListener(e, bigFit);
+for (const e of ['focus', 'blur']) $('body').addEventListener(e, () => setTimeout(bigFit, 50));
 $('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
 
 // Notenbilder
@@ -671,7 +719,7 @@ $('bPdf').onclick = () => {
     const doc = LS.toPDF(JS, F, s, pages);
     // Dateiname: Titel (Tonart)_Ausgabeart.pdf, „und“ wird zu „+“
     let kl = ''; try { kl = LS.keyLabel(s) || ''; } catch (e) { }
-    const vo = $('fView'), vl = vo && vo.selectedOptions[0] ? vo.selectedOptions[0].textContent.trim().replace(/\s+(und|and)\s+/gi, '+') : '';
+    const on = chipsOf(s), vl = [...document.querySelectorAll('#blatt .chips button')].filter(b => on[b.dataset.k]).map(b => b.textContent.trim()).join('+');
     saveFile(safeName(fullTitle(s)) + (kl ? ' (' + safeName(kl) + ')' : '') + (vl ? '_' + safeName(vl) : '') + '.pdf', doc.output('blob'), 'application/pdf');
   } catch (e) { toast(T('PDF fehlgeschlagen: ') + e.message); }
 };
