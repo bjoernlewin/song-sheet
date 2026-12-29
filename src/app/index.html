@@ -514,7 +514,7 @@ function renderFolderHead(n) {
   const ask = k => { foldAsk = k; h.textContent = ''; renderList(); };
   if (!n) {
     if (foldAsk === 'new') h.append(nameForm('', v => { foldAsk = ''; h.textContent = ''; const m = makeFolder(v); if (m) { state.fold = m; pickMode = !folderSongs(m).length; } foldersChanged(); }));
-    else h.append(mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')));
+    else { const nf = mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')); nf.classList.add('nf'); h.append(nf); }
     return;
   }
   h.append(mkBtn('‹ ' + T('Übersicht'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
@@ -959,15 +959,14 @@ applyLang(LANG);
 $('mLang').onchange = () => { $('menu').classList.remove('on'); applyLang($('mLang').value); };
 
 // Easy / Plus: ändert nur die Eingabemaske, nie das Lied
-const MODE_KEY = KEY + '.mode', DEFAULT_MODE = 'plus';
+// Start immer in Easy (Wunsch Björn, 1.1); Plus gilt nur bis zum nächsten Öffnen
 function setMode(m) {
   const easy = m === 'easy';
   document.body.classList.toggle('easy', easy);
   $('mdEasy').classList.toggle('on', easy); $('mdPlus').classList.toggle('on', !easy);
   $('mdEasy').setAttribute('aria-pressed', easy); $('mdPlus').setAttribute('aria-pressed', !easy);
-  try { localStorage.setItem(MODE_KEY, easy ? 'easy' : 'plus'); } catch (e) { }
 }
-{ let m0 = DEFAULT_MODE; try { m0 = localStorage.getItem(MODE_KEY) || DEFAULT_MODE; } catch (e) { } setMode(m0); }
+setMode('easy');
 $('mdEasy').onclick = () => setMode('easy'); $('mdPlus').onclick = () => setMode('plus');
 // Vorschau ein-/ausblenden (breite Bildschirme) und Trennlinie verschieben
 function setPvHidden(hide) { document.querySelector('main').classList.toggle('nopv', hide); $('bPv').classList.toggle('on', !hide); try { localStorage.setItem('liedblatt.nopv', hide ? '1' : ''); } catch (e) { } if (!hide) schedule(0); }

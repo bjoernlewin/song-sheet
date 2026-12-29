@@ -41,7 +41,7 @@ def pwa(s, up, title):
     return add_end(s, reg)
 
 # Kursfassung (Bandkurs): Kursliste, Speicher der Schulfassung, Easy
-kurs = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.schule.v1';"), (FIRST, FIRST_NEW), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';")])
+kurs = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.schule.v1';"), (FIRST, FIRST_NEW)])
 kurs = add_end(kurs, SCORM)
 
 # SCORM-Fassung für itslearning: Farben passend zur Oberfläche dort (nur Farben, kein Logo), Weihnachtslook aus.
@@ -51,7 +51,8 @@ html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--
 html.its body{background:var(--bg)}html.its button{border-radius:6px}html.its #pv{background:light-dark(#e9e9e9,#141216)}
 html.its:not(.xmas) button,html.its:not(.xmas) .f input,html.its:not(.xmas) .f select,html.its:not(.xmas) #list input{border-color:var(--rim)}
 html.its:not(.xmas) #menu button{border-color:transparent}
-html.its:not(.xmas) button.pri{background:var(--go);border-color:var(--go)}
+html.its:not(.xmas) button.pri,html.its:not(.xmas) #fhead button.nf{background:var(--go);border-color:var(--go);color:light-dark(#fff,#111);font-weight:700}
+html.its:not(.xmas) #bPdf{background:light-dark(#d3681a,#f0a060);border-color:light-dark(#d3681a,#f0a060)}
 html.its:not(.xmas) .seg button.on,html.its:not(.xmas) #bPv.on,html.its:not(.xmas) #bList.on,html.its:not(.xmas) #tabs button.on{background:var(--on);color:var(--onink);border-color:var(--rim);box-shadow:inset 0 -3px 0 var(--orange)}
 html.its:not(.xmas) .chips button.on{background:var(--on);color:var(--onink);border-color:var(--acc)}
 html.its:not(.xmas) #songs li.on{background:var(--on);color:var(--onink);box-shadow:inset 4px 0 0 var(--orange)}
@@ -104,7 +105,7 @@ open(f'{GH}/kurs/index.html', 'w', encoding='utf-8').write(pwa(kurs, '../', 'Ban
 
 # Öffentliche Fassung: ohne Kursliste, eigener Speicher, Easy
 FIRST_PUB = "if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }"
-pub = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.public.v1';"), (FIRST, FIRST_PUB), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
+pub = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.public.v1';"), (FIRST, FIRST_PUB),
                 ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
                 ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
 open(f'{GH}/index.html', 'w', encoding='utf-8').write(pwa(pub, '', 'Liedblatt'))
@@ -123,7 +124,7 @@ with zipfile.ZipFile(f'{DIST}/Liedblatt Schule/Liedblatt SCORM.zip', 'w', zipfil
 print('offline', len(off), 'kurs', len(kurs), 'public', len(pub))
 
 # Testfassung (mehrsprachig): eigener Ordner, eigener Speicher, ohne Web-App-Anteil
-test = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.test.v1';"), ("DEFAULT_MODE = 'plus';", "DEFAULT_MODE = 'easy';"),
+test = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.test.v1';"),
                  ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
                  ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
 os.makedirs(f'{GH}/test', exist_ok=True)
