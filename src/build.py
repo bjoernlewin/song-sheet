@@ -81,8 +81,6 @@ scorm = sub(add_end(kurs, ZOOM), [("/* Weihnachtslook: nur Oberfläche", ITS_CSS
 open(f'{DIST}/Liedblatt Schule/index.html', 'w', encoding='utf-8').write(scorm)
 # Gleiche Fassung im Netz (/itslearning/), weil dort nur ein Link eingetragen werden kann; Kursliste kommt aus /kurs/
 os.makedirs(f'{GH}/itslearning', exist_ok=True)
-BUILD = hashlib.sha256(scorm.encode()).hexdigest()[:12]
-open(f'{GH}/itslearning/version.txt', 'w').write(BUILD)
 # Der Rahmen in itslearning zeigt sonst bis zu 10 Minuten (Browser-Zwischenspeicher) die alte Fassung
 FRESH = '''<script>
 /* Neue Fassung laden: beim Öffnen, bei der Rückkehr zur Seite und alle 5 Minuten, nie nach begonnener Eingabe. Die Adresse mit ?v= umgeht jeden Zwischenspeicher; klappt es damit nicht, kein zweiter Versuch */
@@ -98,7 +96,10 @@ FRESH = '''<script>
   check(); document.addEventListener('visibilitychange', check); setInterval(check, 300000);
 })();
 </script>
-''' % BUILD
+'''
+BUILD = hashlib.sha256((scorm + FRESH).encode()).hexdigest()[:12]
+open(f'{GH}/itslearning/version.txt', 'w').write(BUILD)
+FRESH = FRESH % BUILD
 hosted = sub(scorm, [("fetch('kursliste.json', { cache", "fetch('../kurs/kursliste.json', { cache"),
                      ("</head>", '<link rel="icon" type="image/png" href="../favicon-32.png">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n' + FRESH + '</head>')])
 open(f'{GH}/itslearning/index.html', 'w', encoding='utf-8').write(hosted)

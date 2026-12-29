@@ -89,8 +89,7 @@ html.its:not(.xmas) .chips button:not(.on){font-weight:400;color:var(--ink)}
 html.its:not(.xmas) #songs li.grp{color:var(--head);font-weight:700;text-transform:none;letter-spacing:0;font-size:14px}
 html.its:not(.xmas) #songs li.on{font-weight:700}html.its:not(.xmas) #songs li small{font-weight:400}
 html.its:not(.xmas) #menu button{font-weight:400;color:var(--ink)}html.its:not(.xmas) #mDel{color:var(--acc2)!important}
-html.its:not(.xmas) #tools{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;margin:0;padding:3px 4px;gap:2px}
-html.its:not(.xmas) #tools button{border-color:transparent;background:none;color:var(--acc)}html.its:not(.xmas) #tools button:hover{background:var(--on);color:var(--onink)}
+html.its:not(.xmas) #tools{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;margin:0;padding:6px;gap:6px}
 html.its:not(.xmas) #body{border:1px solid var(--line);border-radius:0 0 4px 4px}
 html.its #help h3,html.its #conv h3{color:var(--head)}
 /* eingebettet: Umschalter wie die Reiter von itslearning */
@@ -110,6 +109,10 @@ html.its:not(.xmas) #list{background:var(--side)}
 html.its:not(.xmas) #list input{background:var(--panel)}
 html.its:not(.xmas) #songs li.on{background:light-dark(#fff,#cbb9d6)}
 html.its:not(.xmas) #songs li:hover:not(.on){background:var(--btnh)}
+/* Pfeile als Bild, weil die Schriftzeichen auf iPhone und iPad dünn und klein sind */
+html.its #bUndo,html.its #bRedo{font-size:0;width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+html.its #bUndo::before,html.its #bRedo::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5 3.5 9.5 8 14M4 9.5h9a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5 3.5 9.5 8 14M4 9.5h9a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E") center/contain no-repeat}
+html.its #bRedo::before{transform:scaleX(-1)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -138,7 +141,7 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>
 /* Neue Fassung laden: beim Öffnen, bei der Rückkehr zur Seite und alle 5 Minuten, nie nach begonnener Eingabe. Die Adresse mit ?v= umgeht jeden Zwischenspeicher; klappt es damit nicht, kein zweiter Versuch */
-(() => { let typed = false, u = new URL(location.href); const mine = '2ba714f8622e', tried = u.searchParams.get('v');
+(() => { let typed = false, u = new URL(location.href); const mine = '2c282172d155', tried = u.searchParams.get('v');
   if (tried) { u.searchParams.delete('v'); try { history.replaceState(null, '', u.href); } catch (e) { } }
   addEventListener('input', () => { typed = true; }, { once: true, capture: true });
   const check = async () => { try {
