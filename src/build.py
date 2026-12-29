@@ -45,20 +45,29 @@ kurs = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.schule.
 kurs = add_end(kurs, SCORM)
 
 # SCORM-Fassung für itslearning: Farben passend zur Oberfläche dort (nur Farben, kein Logo), Weihnachtslook aus.
-# Eingebettet bleibt die Kopfzeile weiß, weil itslearning die eigene schon zeigt; im eigenen Tab ist sie violett.
+# Start immer hell wie itslearning selbst; der Dunkelmodus (Menü) ist die violette Fassung, im eigenen Tab mit violetter Kopfzeile.
 ITS_CSS = """/* Farben passend zu itslearning */
-html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--ink:light-dark(#333333,#efecf1);--mut:light-dark(#616161,#b3abb9);--line:light-dark(#d6d6d6,#47404d);--acc:light-dark(#5d4a68,#cbb9d6);--go:light-dark(#008859,#5fd0a4)}
-html.its body{background:var(--bg)}html.its #pv{background:light-dark(#e6e6e6,#141216)}
+html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--ink:light-dark(#333333,#efecf1);--mut:light-dark(#616161,#b3abb9);--line:light-dark(#dcdcdc,#47404d);--acc:light-dark(#5d4a68,#cbb9d6);--go:light-dark(#347d56,#5fd0a4);--rim:light-dark(#b3a5bf,#47404d);--on:light-dark(#efe9f8,#cbb9d6);--onink:light-dark(#333333,#1d1a20);--orange:light-dark(#db7930,transparent)}
+html.its body{background:var(--bg)}html.its #pv{background:light-dark(#e9e9e9,#141216)}
+html.its:not(.xmas) button,html.its:not(.xmas) .f input,html.its:not(.xmas) .f select,html.its:not(.xmas) #list input{border-color:var(--rim)}
+html.its:not(.xmas) #menu button{border-color:transparent}
 html.its:not(.xmas) button.pri{background:var(--go);border-color:var(--go)}
-html.its:not(.xmas) #songs li:hover:not(.on){background:light-dark(#efeaf2,#38323d)}
-html.its a{color:light-dark(#00458f,#8fc1f5)}
+html.its:not(.xmas) .seg button.on,html.its:not(.xmas) #bPv.on,html.its:not(.xmas) #bList.on,html.its:not(.xmas) #tabs button.on{background:var(--on);color:var(--onink);border-color:var(--rim);box-shadow:inset 0 -3px 0 var(--orange)}
+html.its:not(.xmas) .chips button.on{background:var(--on);color:var(--onink);border-color:var(--acc)}
+html.its:not(.xmas) #songs li.on{background:var(--on);color:var(--onink);box-shadow:inset 4px 0 0 var(--orange)}
+html.its:not(.xmas) #songs li:hover:not(.on){background:light-dark(#f7f4fb,#38323d)}
+html.its:not(.xmas) header h1{color:light-dark(#333333,#cbb9d6)}
+html.its header .shop{color:var(--mut)}html.its .credit a{color:inherit}
 html.its button:focus-visible,html.its select:focus-visible,html.its input:focus-visible,html.its textarea:focus-visible{outline-color:light-dark(#00458f,#8fc1f5)}
-html.its.solo:not(.xmas) header{background:#5d4a68;border-bottom-color:#42354a}
-html.its.solo:not(.xmas) header h1,html.its.solo:not(.xmas) header #status,html.its.solo:not(.xmas) header .shop,html.its.solo:not(.xmas) header #popout{color:#fff!important}
-html.its.solo:not(.xmas) header .seg button.on,html.its.solo:not(.xmas) header #bPv.on,html.its.solo:not(.xmas) header #bList.on{background:light-dark(#dad2df,#cbb9d6);color:#2b2230;border-color:#dad2df}
+html.its.solo:not(.xmas) header{background:light-dark(#ffffff,#5d4a68);border-bottom-color:light-dark(#dcdcdc,#42354a);box-shadow:inset 0 4px 0 var(--orange)}
+html.its.solo:not(.xmas) header h1{color:light-dark(#333333,#ffffff)}
+html.its.solo:not(.xmas) header #status,html.its.solo:not(.xmas) header .shop{color:light-dark(#616161,#ffffff)}
 """
 scorm = sub(kurs, [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
-                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self === window.top) document.documentElement.classList.add('solo');")])
+                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self === window.top) document.documentElement.classList.add('solo');"),
+                   ("const THEME_KEY = 'liedblatt.theme';", "const THEME_KEY = 'liedblatt.its.theme';"),
+                   ("try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }", "setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) { }"),
+                   ("let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n", "let c = 'light'; try { c = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { } const n")])
 open(f'{DIST}/Liedblatt Schule/index.html', 'w', encoding='utf-8').write(scorm)
 # Gleiche Fassung im Netz (/itslearning/), weil dort nur ein Link eingetragen werden kann; Kursliste kommt aus /kurs/
 os.makedirs(f'{GH}/itslearning', exist_ok=True)
