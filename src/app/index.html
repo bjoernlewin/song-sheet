@@ -268,7 +268,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       </div>
       <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
-      <p>Bei „Ausgabe“ wählst Du „Akkorde“ (Chordsheet für die Gitarre) oder „Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
+      <p class="plus">Unter „Blatt enthält“ schaltest Du ein, was auf dem Blatt stehen soll: Text, Akkorde, Griffbilder, Noten – in fast jeder Kombination, aus demselben Lied, ohne etwas umzuschreiben. Nur „Akkorde“ ergibt ein Chordsheet für die Gitarre, nur „Text“ ein Blatt für die Sänger. Darunter erscheinen jeweils nur die Einstellungen, die dazu passen.</p>
+      <h3>Ordner und Setlists</h3>
+      <p>Unter „Ordner“ legst Du ein Lied in einen oder mehrere Ordner, oder mit „+ Neuer Ordner“ gleich in einen neuen. Lieder aus Ordnern stehen dann nicht mehr einzeln in der Übersicht; die Suche dort findet sie trotzdem. In „☰ Lieder“ öffnet ein Tipp den Ordner. Dort wählst Du „Eigene Reihenfolge“ (am Griff ≡ ziehen) oder „Alphabetisch“; Zahlen am Titelanfang werden aufsteigend sortiert. „Lieder wählen“ nimmt vorhandene Lieder auf. Beim Auflösen eines Ordners bleiben die Lieder erhalten.</p>
       </div>
       <div class="plus kurs">
       <h3>Kurs-Liederliste</h3>
@@ -277,16 +279,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <h3>Takte mit Text und Akkorden</h3>
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
       <h3 class="plus">Griffbilder</h3>
-      <p class="plus">Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
+      <p class="plus">„Griffbilder“ einschalten und bei „Art der Griffbilder“ Gitarre oder Keyboard wählen. Die Akkorde sind dabei immer mit an. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
       <p class="plus">Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
-      <p class="plus">„im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
-      <p class="plus">„Noten“ zeigt alle Akkorde oben im Klaviersystem: rechts die Lage mit Stimmführung (drei Töne ab c'), links der Grundton bzw. bei <code>C/E</code> der Basston, als halbe Noten ohne Rhythmus.</p>
-      <p class="plus">„Klaviertöne“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2 (2-Finger)“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
+      <p class="plus">„im Lied, über jedem Akkord“ zeigt das Griffbild bei jedem Akkord, nicht nur beim ersten Auftreten. „im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
+      <p class="plus">„Noten“ zeigt das Lied im Klaviersystem: rechts die Akkordtöne mit Stimmführung (ab c'), links der Bass: der Grundton bzw. bei <code>D/F#</code> der Ton nach dem Schrägstrich, auf kurzen Wegen zwischen großem E und c'. Sind „Akkorde“ an, stehen die Akkordnamen darüber; Griffbilder stehen bei Noten oben als Überblick.</p>
+      <p class="plus">„Töne pro Akkord“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
       <p class="plus">„Tonnamen“ schreibt kleine Tonnamen über die Noten, bei Akkorden übereinander (der tiefste Ton unten) – immer dann, wenn sich die Töne ändern. Die Bassstimme bleibt zwischen c (2. Zwischenraum) und c' (1. Hilfslinie) und springt so wenig wie möglich.</p>
       <p>„MusicXML speichern“ im Menü gibt die Noten (mit Akkordsymbolen, Tonart, Taktart und Text je Takt) als Datei aus, die MuseScore, Sibelius, Finale oder Dorico öffnen – zum Weiterarrangieren.</p>
-      <p class="plus">„Notenzeilen“: Klaviersystem, nur Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
-      <p class="plus">Unter „Ausgabe“ → „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Noten mit Text“ setzt zusätzlich den Liedtext unter jeden Takt.</p>
-      <p class="plus">Unter „Ausgabe“ gibt es außerdem „Akkorde und Griffbilder“: die Akkordstruktur ohne Text, mit einem Griffbild über jedem Akkord (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
+      <p class="plus">„Bass (linke Hand)“: mit Bass im Klaviersystem, ohne Bass nur der Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur der Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
+      <p class="plus">Mit „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Text“ dazu setzt den Liedtext unter jeden Takt.</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
       <p>Die Grundtaktart oben bei „Taktart“ eintragen, z. B. <code>4/4</code>, <code>3/4</code> oder <code>6/8</code>. Ein Taktwechsel steht vorn im Takt: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> Der Takt wird so viel kürzer oder länger gezeichnet, wie er dauert, damit die Zählzeiten im Raster untereinander bleiben; am Taktanfang steht die neue Taktart.</p>
@@ -325,7 +326,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       </div>
       <div class="plus">
       <h3>Two versions from one song</h3>
-      <p>Under “Output” choose “Chords” (chord sheet for guitar) or “Lyrics” (for the singers) – from the same song, without rewriting anything.</p>
+      <p class="plus">Under “Sheet contains” you switch on what the sheet should show: lyrics, chords, chord diagrams, notation – in almost any combination, from the same song, without rewriting anything. “Chords” alone gives a chord sheet for guitar, “Lyrics” alone a sheet for the singers. Only the matching settings appear below.</p>
+      <h3>Folders and setlists</h3>
+      <p>Under “Folders” you put a song into one or more folders, or straight into a new one with “+ New folder”. Songs in folders no longer appear one by one in the overview; searching there still finds them. In “☰ Songs”, tap a folder to open it. There you choose “My own order” (drag the ≡ handle) or “Alphabetical”; numbers at the start of a title are sorted in ascending order. “Choose songs” adds existing songs. Removing a folder keeps its songs.</p>
       </div>
       <div class="plus kurs">
       <h3>Course song list</h3>
@@ -334,16 +337,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <h3>Bars with lyrics and chords</h3>
       <p>Both in one line, in the same grid as the intro and chorus – so the bar structure stays readable in the verses too: <code>| [Em7]Disarm you with a | [C]smile | [G]and cut you |</code>. Lines without <code>|</code> at the start are set freely, without bars.</p>
       <h3 class="plus">Chord diagrams</h3>
-      <p class="plus">Choose guitar or keyboard under “Chord diagrams”. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
+      <p class="plus">Switch on “Chord diagrams” and choose guitar or keyboard under “Diagram type”. The chords are then always switched on too. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
       <p class="plus">With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
-      <p class="plus">“in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
-      <p class="plus">“Notation” shows all chords at the top on a grand staff: the right hand in the voice-led position (three notes from middle C up), the left hand with the root or, for <code>C/E</code>, the bass note – half notes without rhythm.</p>
-      <p class="plus">“Piano notes” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2 (two-finger)” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
+      <p class="plus">“in the song, above every chord” shows the diagram at every chord, not just the first time. “in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
+      <p class="plus">“Notation” shows the song on a grand staff: the chord notes with voice leading in the right hand (from middle C up), the bass in the left: the root, or for <code>D/F#</code> the note after the slash, moving by short steps between low E and middle C. With “Chords” on, the chord names stand above; with notation, diagrams are shown at the top as an overview.</p>
+      <p class="plus">“Notes per chord” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
       <p class="plus">“Note names” writes small note names above the notes, stacked for chords (lowest note at the bottom) – whenever the notes change. The bass part stays between C3 and middle C and moves as little as possible.</p>
       <p>“Save MusicXML” in the menu exports the notation (with chord symbols, key, time signature and lyrics per bar) as a file that MuseScore, Sibelius, Finale or Dorico can open – for further arranging.</p>
-      <p class="plus">“Staves”: grand staff, treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
-      <p class="plus">“Output” → “Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. “Notation with lyrics” also puts the lyrics under each bar.</p>
-      <p class="plus">“Output” also offers “Chords and diagrams”: the chord structure without lyrics, with a diagram above every chord (guitar if nothing is selected under “Chord diagrams”).</p>
+      <p class="plus">“Bass (left hand)”: with bass on a grand staff, without bass treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
+      <p class="plus">“Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. Switching on “Lyrics” as well puts the lyrics under each bar.</p>
       <div class="plus">
       <h3>Time signature and changes</h3>
       <p>Enter the main time signature under “Time signature”, e.g. <code>4/4</code>, <code>3/4</code> or <code>6/8</code>. A change goes at the start of the bar: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> The bar is drawn shorter or longer according to its length, so the beats stay aligned in the grid; the new time signature appears at the start of the bar.</p>
@@ -491,7 +493,7 @@ function renderFolderHead(n) {
     else h.append(mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')));
     return;
   }
-  h.append(mkBtn('‹ ' + T('Alle Lieder'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
+  h.append(mkBtn('‹ ' + T('Übersicht'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
   if (foldAsk === 'ren') { h.append(nameForm(n, v => { foldAsk = ''; h.textContent = ''; renameFolder(n, v); foldersChanged(); })); return; }
   const t = document.createElement('b'); t.textContent = n; h.append(t);
   if (pickMode) { h.append(mkBtn(T('Fertig'), () => { pickMode = false; renderList(); }, 'pri')); return; }
@@ -535,6 +537,7 @@ function renderList() {
   const row = (s, i) => {
     const li = document.createElement('li'), d = document.createElement('div'); li.dataset.id = s.id; li.className = 'row' + (s.id === state.cur && !pickMode ? ' on' : '');
     d.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; d.append(sm); }
+    if (!fold && q && (s.sets || []).length) { const sm = document.createElement('small'); sm.textContent = T('Ordner') + ': ' + s.sets.map(x => x.n).join(', '); d.append(sm); }
     if (fold && pickMode) { const y = !!inSet(s, fold), c = document.createElement('span'); c.className = 'ck' + (y ? ' y' : ''); c.textContent = y ? '✓' : ''; li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', y); li.append(c, d); act(li, () => { y ? takeFrom(s, fold) : addTo(s, fold); foldersChanged(); }); return; }
     if (own) { const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1; li.append(no); }
     li.append(d); act(li, () => open(s));
@@ -550,9 +553,13 @@ function renderList() {
     const li = document.createElement('li'), t = document.createElement('span'), c = document.createElement('i'); li.className = 'fo'; li.innerHTML = FOLD_SVG; t.textContent = n; c.textContent = folderSongs(n).length; li.append(t, c);
     act(li, () => { state.fold = n; pickMode = false; foldAsk = ''; $('fhead').textContent = ''; $('q').value = ''; saveLocal(); renderList(); $('list').scrollTop = 0; });
   }
+  // Übersicht: Lieder aus Ordnern stehen nur dort; die Suche findet trotzdem alle
+  const loose = s => fold || q || !(s.sets || []).length, any = !fold && !q && folderNames().length;
   const kurs = fold ? [] : Object.values(COURSE).filter(hit).sort(byTitle);
   if (kurs.length) { grp(T('Kurs-Liederliste')); kurs.forEach(row); grp(T('Meine Lieder')); }
-  Object.values(state.songs).filter(hit).sort(byTitle).forEach(row);
+  const rest = Object.values(state.songs).filter(s => hit(s) && loose(s)).sort(byTitle);
+  if (any && !kurs.length && rest.length) grp(T('Ohne Ordner'));
+  rest.forEach(row);
 }
 $('q').oninput = renderList;
 
@@ -880,7 +887,7 @@ function setListHidden(hide) { document.querySelector('main').classList.toggle('
 // Sprache: Beschriftungen der Oberfläche
 const I18N = { txt: [], att: [] };
 (function collect() {
-  const skip = el => el.closest('script,style,textarea,svg,#songs,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
+  const skip = el => el.closest('script,style,textarea,svg,#songs,#fhead,#fSets,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN_DICT[t] != null && !skip(n.parentElement)) I18N.txt.push({ n, de: n.nodeValue, t }); }
   for (const el of document.body.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const v = el.getAttribute(a); if (v && EN_DICT[v] != null && !skip(el)) I18N.att.push({ el, a, de: v }); }
@@ -907,7 +914,7 @@ function applyLang(l) {
   $('mLang').value = LANG;
   if (LS.setLang) LS.setLang(LANG, I18.eng[LANG]);
   try { localStorage.setItem(KEY + '.lang', LANG); } catch (e) { }
-  setStatus(lastStatus); renderList(); renderTrans(); renderImgs(); schedule(0);
+  setStatus(lastStatus); $('fhead').textContent = ''; foldAsk = ''; renderList(); renderSets(); updOff(); renderTrans(); renderImgs(); schedule(0);
 }
 for (const [c, n] of I18.langs) { const o = document.createElement('option'); o.value = c; o.textContent = n; $('mLang').appendChild(o); }
 applyLang(LANG);

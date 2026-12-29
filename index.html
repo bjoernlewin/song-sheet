@@ -275,7 +275,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       </div>
       <div class="plus">
       <h3>Zwei Fassungen aus einem Lied</h3>
-      <p>Bei „Ausgabe“ wählst Du „Akkorde“ (Chordsheet für die Gitarre) oder „Text“ (für die Sänger) – aus demselben Lied, ohne etwas umzuschreiben.</p>
+      <p class="plus">Unter „Blatt enthält“ schaltest Du ein, was auf dem Blatt stehen soll: Text, Akkorde, Griffbilder, Noten – in fast jeder Kombination, aus demselben Lied, ohne etwas umzuschreiben. Nur „Akkorde“ ergibt ein Chordsheet für die Gitarre, nur „Text“ ein Blatt für die Sänger. Darunter erscheinen jeweils nur die Einstellungen, die dazu passen.</p>
+      <h3>Ordner und Setlists</h3>
+      <p>Unter „Ordner“ legst Du ein Lied in einen oder mehrere Ordner, oder mit „+ Neuer Ordner“ gleich in einen neuen. Lieder aus Ordnern stehen dann nicht mehr einzeln in der Übersicht; die Suche dort findet sie trotzdem. In „☰ Lieder“ öffnet ein Tipp den Ordner. Dort wählst Du „Eigene Reihenfolge“ (am Griff ≡ ziehen) oder „Alphabetisch“; Zahlen am Titelanfang werden aufsteigend sortiert. „Lieder wählen“ nimmt vorhandene Lieder auf. Beim Auflösen eines Ordners bleiben die Lieder erhalten.</p>
       </div>
       <div class="plus kurs">
       <h3>Kurs-Liederliste</h3>
@@ -284,16 +286,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <h3>Takte mit Text und Akkorden</h3>
       <p>Beides in einer Zeile, im selben Raster wie Intro und Refrain – so bleibt die Taktstruktur auch in den Strophen lesbar: <code>| [e7]Disarm you with a | [C]smile | [G]and cut you |</code>. Zeilen ohne <code>|</code> am Anfang werden frei gesetzt, ohne Takte.</p>
       <h3 class="plus">Griffbilder</h3>
-      <p class="plus">Bei „Griffbilder“ Gitarre oder Keyboard wählen. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
+      <p class="plus">„Griffbilder“ einschalten und bei „Art der Griffbilder“ Gitarre oder Keyboard wählen. Die Akkorde sind dabei immer mit an. Oben auf dem Blatt erscheint dann für jeden Akkord des Liedes ein Griffbild, in der Reihenfolge, in der die Akkorde vorkommen, und passend zum Transponieren. Gitarre: waagerecht, so wie man auf die eigene Gitarre schaut – hohe e-Saite oben, tiefe E-Saite unten, Sattel links; <code>o</code> = leere Saite, <code>×</code> = nicht anschlagen, die Zahl unter dem Griff ist der Bund. Keyboard (Stimmführung): drei Töne für eine Hand, und für jeden Akkord die Lage, bei der die Hand im ganzen Lied am wenigsten springen muss; Septakkorde als Grundton, Terz und Septime. Keyboard (Grundstellung): jeder Akkord in Grundstellung.</p>
       <p class="plus">Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
-      <p class="plus">„im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
-      <p class="plus">„Noten“ zeigt alle Akkorde oben im Klaviersystem: rechts die Lage mit Stimmführung (drei Töne ab c'), links der Grundton bzw. bei <code>C/E</code> der Basston, als halbe Noten ohne Rhythmus.</p>
-      <p class="plus">„Klaviertöne“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2 (2-Finger)“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
+      <p class="plus">„im Lied, über jedem Akkord“ zeigt das Griffbild bei jedem Akkord, nicht nur beim ersten Auftreten. „im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
+      <p class="plus">„Noten“ zeigt das Lied im Klaviersystem: rechts die Akkordtöne mit Stimmführung (ab c'), links der Bass: der Grundton bzw. bei <code>D/F#</code> der Ton nach dem Schrägstrich, auf kurzen Wegen zwischen großem E und c'. Sind „Akkorde“ an, stehen die Akkordnamen darüber; Griffbilder stehen bei Noten oben als Überblick.</p>
+      <p class="plus">„Töne pro Akkord“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
       <p class="plus">„Tonnamen“ schreibt kleine Tonnamen über die Noten, bei Akkorden übereinander (der tiefste Ton unten) – immer dann, wenn sich die Töne ändern. Die Bassstimme bleibt zwischen c (2. Zwischenraum) und c' (1. Hilfslinie) und springt so wenig wie möglich.</p>
       <p>„MusicXML speichern“ im Menü gibt die Noten (mit Akkordsymbolen, Tonart, Taktart und Text je Takt) als Datei aus, die MuseScore, Sibelius, Finale oder Dorico öffnen – zum Weiterarrangieren.</p>
-      <p class="plus">„Notenzeilen“: Klaviersystem, nur Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
-      <p class="plus">Unter „Ausgabe“ → „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Noten mit Text“ setzt zusätzlich den Liedtext unter jeden Takt.</p>
-      <p class="plus">Unter „Ausgabe“ gibt es außerdem „Akkorde und Griffbilder“: die Akkordstruktur ohne Text, mit einem Griffbild über jedem Akkord (ohne Auswahl bei „Griffbilder“ für Gitarre).</p>
+      <p class="plus">„Bass (linke Hand)“: mit Bass im Klaviersystem, ohne Bass nur der Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur der Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
+      <p class="plus">Mit „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Text“ dazu setzt den Liedtext unter jeden Takt.</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
       <p>Die Grundtaktart oben bei „Taktart“ eintragen, z. B. <code>4/4</code>, <code>3/4</code> oder <code>6/8</code>. Ein Taktwechsel steht vorn im Takt: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> Der Takt wird so viel kürzer oder länger gezeichnet, wie er dauert, damit die Zählzeiten im Raster untereinander bleiben; am Taktanfang steht die neue Taktart.</p>
@@ -332,7 +333,9 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       </div>
       <div class="plus">
       <h3>Two versions from one song</h3>
-      <p>Under “Output” choose “Chords” (chord sheet for guitar) or “Lyrics” (for the singers) – from the same song, without rewriting anything.</p>
+      <p class="plus">Under “Sheet contains” you switch on what the sheet should show: lyrics, chords, chord diagrams, notation – in almost any combination, from the same song, without rewriting anything. “Chords” alone gives a chord sheet for guitar, “Lyrics” alone a sheet for the singers. Only the matching settings appear below.</p>
+      <h3>Folders and setlists</h3>
+      <p>Under “Folders” you put a song into one or more folders, or straight into a new one with “+ New folder”. Songs in folders no longer appear one by one in the overview; searching there still finds them. In “☰ Songs”, tap a folder to open it. There you choose “My own order” (drag the ≡ handle) or “Alphabetical”; numbers at the start of a title are sorted in ascending order. “Choose songs” adds existing songs. Removing a folder keeps its songs.</p>
       </div>
       <div class="plus kurs">
       <h3>Course song list</h3>
@@ -341,16 +344,15 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <h3>Bars with lyrics and chords</h3>
       <p>Both in one line, in the same grid as the intro and chorus – so the bar structure stays readable in the verses too: <code>| [Em7]Disarm you with a | [C]smile | [G]and cut you |</code>. Lines without <code>|</code> at the start are set freely, without bars.</p>
       <h3 class="plus">Chord diagrams</h3>
-      <p class="plus">Choose guitar or keyboard under “Chord diagrams”. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
+      <p class="plus">Switch on “Chord diagrams” and choose guitar or keyboard under “Diagram type”. The chords are then always switched on too. A diagram for every chord of the song then appears at the top of the sheet, in the order the chords occur, and it follows any transposition. Guitar: horizontal, the way you look at your own guitar – high e string at the top, low E string at the bottom, nut on the left; <code>o</code> = open string, <code>×</code> = don't play, the number under the diagram is the fret. Keyboard (voice leading): three notes for one hand, and for each chord the position in which the hand has to move least across the whole song; seventh chords as root, third and seventh. Keyboard (root position): every chord in root position.</p>
       <p class="plus">With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
-      <p class="plus">“in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
-      <p class="plus">“Notation” shows all chords at the top on a grand staff: the right hand in the voice-led position (three notes from middle C up), the left hand with the root or, for <code>C/E</code>, the bass note – half notes without rhythm.</p>
-      <p class="plus">“Piano notes” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2 (two-finger)” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
+      <p class="plus">“in the song, above every chord” shows the diagram at every chord, not just the first time. “in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
+      <p class="plus">“Notation” shows the song on a grand staff: the chord notes with voice leading in the right hand (from middle C up), the bass in the left: the root, or for <code>D/F#</code> the note after the slash, moving by short steps between low E and middle C. With “Chords” on, the chord names stand above; with notation, diagrams are shown at the top as an overview.</p>
+      <p class="plus">“Notes per chord” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
       <p class="plus">“Note names” writes small note names above the notes, stacked for chords (lowest note at the bottom) – whenever the notes change. The bass part stays between C3 and middle C and moves as little as possible.</p>
       <p>“Save MusicXML” in the menu exports the notation (with chord symbols, key, time signature and lyrics per bar) as a file that MuseScore, Sibelius, Finale or Dorico can open – for further arranging.</p>
-      <p class="plus">“Staves”: grand staff, treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
-      <p class="plus">“Output” → “Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. “Notation with lyrics” also puts the lyrics under each bar.</p>
-      <p class="plus">“Output” also offers “Chords and diagrams”: the chord structure without lyrics, with a diagram above every chord (guitar if nothing is selected under “Chord diagrams”).</p>
+      <p class="plus">“Bass (left hand)”: with bass on a grand staff, without bass treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
+      <p class="plus">“Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. Switching on “Lyrics” as well puts the lyrics under each bar.</p>
       <div class="plus">
       <h3>Time signature and changes</h3>
       <p>Enter the main time signature under “Time signature”, e.g. <code>4/4</code>, <code>3/4</code> or <code>6/8</code>. A change goes at the start of the bar: <code>| D - - - | 2/4 A - | 4/4 D - - - |</code> The bar is drawn shorter or longer according to its length, so the beats stay aligned in the grid; the new time signature appears at the start of the bar.</p>
@@ -1015,7 +1017,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Ordner": "Folders",
 "Neuer Ordner": "New folder",
 "Name des Ordners": "Folder name",
-"Alle Lieder": "All songs",
 "Fertig": "Done",
 "Reihenfolge": "Order",
 "Eigene Reihenfolge": "My own order",
@@ -1034,9 +1035,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "mit Bass (Klaviersystem)": "with bass (grand staff)",
 "ohne Bass (nur Violinschlüssel)": "without bass (treble clef only)",
 "nur Bass (Bassschlüssel)": "bass only (bass clef)",
-"Ohne Text stehen die Griffbilder über jedem Akkord.": "Without lyrics the diagrams stand above every chord.",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "With notation the diagrams are shown at the top as an overview.",
-"Akkorde: Akkordnamen über den Noten.": "Chords: chord names above the notes.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrams belong to the chords, so chords are switched on too.",
 "Taktstriche weg": "Remove bars",
 "Wirklich? Nochmal tippen": "Sure? Tap again",
@@ -1174,7 +1173,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "connecting …",
 "Abgleich noch nicht erreichbar": "sync not reachable yet",
 "auf allen Geräten": "on all devices",
-"Zeilenabstand": "Line spacing"
+"Zeilenabstand": "Line spacing",
+"Übersicht": "Overview",
+"Ohne Ordner": "Not in a folder",
+"Layout": "Layout"
 },
 "es": {
 "(Beispiel – kann gelöscht werden)": "(Ejemplo – se puede borrar)",
@@ -1379,7 +1381,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "conectando …",
 "Abgleich noch nicht erreichbar": "la sincronización aún no está disponible",
 "auf allen Geräten": "en todos los dispositivos",
-"Zeilenabstand": "Interlineado"
+"Zeilenabstand": "Interlineado",
+"Blatt enthält": "La hoja contiene",
+"Ordner": "Carpetas",
+"Neuer Ordner": "Nueva carpeta",
+"Name des Ordners": "Nombre de la carpeta",
+"Übersicht": "Vista general",
+"Ohne Ordner": "Sin carpeta",
+"Fertig": "Listo",
+"Reihenfolge": "Orden",
+"Eigene Reihenfolge": "Orden propio",
+"Alphabetisch": "Alfabético",
+"Lieder wählen": "Elegir canciones",
+"Umbenennen": "Cambiar nombre",
+"Auflösen": "Quitar carpeta",
+"Ordner auflösen? Die Lieder bleiben.": "¿Quitar la carpeta? Las canciones se conservan.",
+"Diesen Ordner gibt es schon.": "Esta carpeta ya existe.",
+"Verschieben (ziehen oder Pfeiltasten)": "Mover (arrastrar o teclas de flecha)",
+"Noch keine Lieder in diesem Ordner.": "Todavía no hay canciones en esta carpeta.",
+"im Lied, über jedem Akkord": "en la canción, sobre cada acorde",
+"Art der Griffbilder": "Tipo de diagrama",
+"Töne pro Akkord": "Notas por acorde",
+"Bass (linke Hand)": "Bajo (mano izquierda)",
+"mit Bass (Klaviersystem)": "con bajo (sistema de piano)",
+"ohne Bass (nur Violinschlüssel)": "sin bajo (solo clave de sol)",
+"nur Bass (Bassschlüssel)": "solo bajo (clave de fa)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Con la partitura, los diagramas van arriba como resumen.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Los diagramas van con los acordes, por eso los acordes también se activan.",
+"Layout": "Diseño de página"
 },
 "fr": {
 "(Beispiel – kann gelöscht werden)": "(Exemple – peut être supprimé)",
@@ -1584,7 +1613,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "connexion …",
 "Abgleich noch nicht erreichbar": "synchronisation pas encore disponible",
 "auf allen Geräten": "sur tous les appareils",
-"Zeilenabstand": "Interligne"
+"Zeilenabstand": "Interligne",
+"Blatt enthält": "La feuille contient",
+"Ordner": "Dossiers",
+"Neuer Ordner": "Nouveau dossier",
+"Name des Ordners": "Nom du dossier",
+"Übersicht": "Vue d’ensemble",
+"Ohne Ordner": "Sans dossier",
+"Fertig": "Terminé",
+"Reihenfolge": "Ordre",
+"Eigene Reihenfolge": "Ordre personnel",
+"Alphabetisch": "Alphabétique",
+"Lieder wählen": "Choisir des chants",
+"Umbenennen": "Renommer",
+"Auflösen": "Supprimer le dossier",
+"Ordner auflösen? Die Lieder bleiben.": "Supprimer le dossier ? Les chants sont conservés.",
+"Diesen Ordner gibt es schon.": "Ce dossier existe déjà.",
+"Verschieben (ziehen oder Pfeiltasten)": "Déplacer (glisser ou touches fléchées)",
+"Noch keine Lieder in diesem Ordner.": "Pas encore de chants dans ce dossier.",
+"im Lied, über jedem Akkord": "dans le chant, au-dessus de chaque accord",
+"Art der Griffbilder": "Type de diagramme",
+"Töne pro Akkord": "Notes par accord",
+"Bass (linke Hand)": "Basse (main gauche)",
+"mit Bass (Klaviersystem)": "avec basse (système de piano)",
+"ohne Bass (nur Violinschlüssel)": "sans basse (clé de sol seule)",
+"nur Bass (Bassschlüssel)": "basse seule (clé de fa)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Avec la partition, les diagrammes sont en haut, en résumé.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Les diagrammes vont avec les accords, qui sont donc activés aussi.",
+"Layout": "Mise en page"
 },
 "tr": {
 "(Beispiel – kann gelöscht werden)": "(Örnek – silinebilir)",
@@ -1789,7 +1845,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "bağlanıyor …",
 "Abgleich noch nicht erreichbar": "eşitleme henüz ulaşılamıyor",
 "auf allen Geräten": "tüm cihazlarda",
-"Zeilenabstand": "Satır aralığı"
+"Zeilenabstand": "Satır aralığı",
+"Blatt enthält": "Sayfada olanlar",
+"Ordner": "Klasörler",
+"Neuer Ordner": "Yeni klasör",
+"Name des Ordners": "Klasör adı",
+"Übersicht": "Genel bakış",
+"Ohne Ordner": "Klasörsüz",
+"Fertig": "Bitti",
+"Reihenfolge": "Sıralama",
+"Eigene Reihenfolge": "Kendi sıram",
+"Alphabetisch": "Alfabetik",
+"Lieder wählen": "Şarkı seç",
+"Umbenennen": "Yeniden adlandır",
+"Auflösen": "Klasörü kaldır",
+"Ordner auflösen? Die Lieder bleiben.": "Klasör kaldırılsın mı? Şarkılar kalır.",
+"Diesen Ordner gibt es schon.": "Bu klasör zaten var.",
+"Verschieben (ziehen oder Pfeiltasten)": "Taşı (sürükle veya ok tuşları)",
+"Noch keine Lieder in diesem Ordner.": "Bu klasörde henüz şarkı yok.",
+"im Lied, über jedem Akkord": "şarkıda, her akorun üstünde",
+"Art der Griffbilder": "Diyagram türü",
+"Töne pro Akkord": "Akor başına ses",
+"Bass (linke Hand)": "Bas (sol el)",
+"mit Bass (Klaviersystem)": "baslı (piyano dizeği)",
+"ohne Bass (nur Violinschlüssel)": "bassız (yalnızca sol anahtarı)",
+"nur Bass (Bassschlüssel)": "yalnızca bas (fa anahtarı)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Notayla birlikte diyagramlar üstte özet olarak durur.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diyagramlar akorlara aittir, bu yüzden akorlar da açılır.",
+"Layout": "Sayfa düzeni"
 },
 "pl": {
 "(Beispiel – kann gelöscht werden)": "(Przykład – można usunąć)",
@@ -1994,7 +2077,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "łączenie …",
 "Abgleich noch nicht erreichbar": "synchronizacja jeszcze niedostępna",
 "auf allen Geräten": "na wszystkich urządzeniach",
-"Zeilenabstand": "Odstęp między wierszami"
+"Zeilenabstand": "Odstęp między wierszami",
+"Blatt enthält": "Arkusz zawiera",
+"Ordner": "Foldery",
+"Neuer Ordner": "Nowy folder",
+"Name des Ordners": "Nazwa folderu",
+"Übersicht": "Przegląd",
+"Ohne Ordner": "Bez folderu",
+"Fertig": "Gotowe",
+"Reihenfolge": "Kolejność",
+"Eigene Reihenfolge": "Własna kolejność",
+"Alphabetisch": "Alfabetycznie",
+"Lieder wählen": "Wybierz piosenki",
+"Umbenennen": "Zmień nazwę",
+"Auflösen": "Usuń folder",
+"Ordner auflösen? Die Lieder bleiben.": "Usunąć folder? Piosenki zostaną.",
+"Diesen Ordner gibt es schon.": "Taki folder już istnieje.",
+"Verschieben (ziehen oder Pfeiltasten)": "Przenieś (przeciągnij lub klawisze strzałek)",
+"Noch keine Lieder in diesem Ordner.": "W tym folderze nie ma jeszcze piosenek.",
+"im Lied, über jedem Akkord": "w piosence, nad każdym akordem",
+"Art der Griffbilder": "Rodzaj diagramów",
+"Töne pro Akkord": "Dźwięki w akordzie",
+"Bass (linke Hand)": "Bas (lewa ręka)",
+"mit Bass (Klaviersystem)": "z basem (system fortepianowy)",
+"ohne Bass (nur Violinschlüssel)": "bez basu (tylko klucz wiolinowy)",
+"nur Bass (Bassschlüssel)": "tylko bas (klucz basowy)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Przy nutach diagramy są u góry jako przegląd.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagramy należą do akordów, dlatego akordy też są włączone.",
+"Layout": "Układ strony"
 },
 "uk": {
 "(Beispiel – kann gelöscht werden)": "(Приклад – можна видалити)",
@@ -2199,7 +2309,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "з’єднання …",
 "Abgleich noch nicht erreichbar": "синхронізація ще недоступна",
 "auf allen Geräten": "на всіх пристроях",
-"Zeilenabstand": "Міжрядковий інтервал"
+"Zeilenabstand": "Міжрядковий інтервал",
+"Blatt enthält": "Аркуш містить",
+"Ordner": "Теки",
+"Neuer Ordner": "Нова тека",
+"Name des Ordners": "Назва теки",
+"Übersicht": "Огляд",
+"Ohne Ordner": "Без теки",
+"Fertig": "Готово",
+"Reihenfolge": "Порядок",
+"Eigene Reihenfolge": "Власний порядок",
+"Alphabetisch": "За абеткою",
+"Lieder wählen": "Вибрати пісні",
+"Umbenennen": "Перейменувати",
+"Auflösen": "Прибрати теку",
+"Ordner auflösen? Die Lieder bleiben.": "Прибрати теку? Пісні залишаться.",
+"Diesen Ordner gibt es schon.": "Така тека вже є.",
+"Verschieben (ziehen oder Pfeiltasten)": "Перемістити (перетягнути або клавіші зі стрілками)",
+"Noch keine Lieder in diesem Ordner.": "У цій теці ще немає пісень.",
+"im Lied, über jedem Akkord": "у пісні, над кожним акордом",
+"Art der Griffbilder": "Вид діаграм",
+"Töne pro Akkord": "Звуків в акорді",
+"Bass (linke Hand)": "Бас (ліва рука)",
+"mit Bass (Klaviersystem)": "з басом (фортепіанна система)",
+"ohne Bass (nur Violinschlüssel)": "без басу (лише скрипковий ключ)",
+"nur Bass (Bassschlüssel)": "лише бас (басовий ключ)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "З нотами діаграми стоять угорі як огляд.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Діаграми належать до акордів, тому акорди теж увімкнено.",
+"Layout": "Макет"
 },
 "nl": {
 "(Beispiel – kann gelöscht werden)": "(Voorbeeld – kan worden verwijderd)",
@@ -2404,7 +2541,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "verbinden …",
 "Abgleich noch nicht erreichbar": "synchronisatie nog niet bereikbaar",
 "auf allen Geräten": "op alle apparaten",
-"Zeilenabstand": "Regelafstand"
+"Zeilenabstand": "Regelafstand",
+"Blatt enthält": "Blad bevat",
+"Ordner": "Mappen",
+"Neuer Ordner": "Nieuwe map",
+"Name des Ordners": "Naam van de map",
+"Übersicht": "Overzicht",
+"Ohne Ordner": "Niet in een map",
+"Fertig": "Klaar",
+"Reihenfolge": "Volgorde",
+"Eigene Reihenfolge": "Eigen volgorde",
+"Alphabetisch": "Alfabetisch",
+"Lieder wählen": "Liedjes kiezen",
+"Umbenennen": "Naam wijzigen",
+"Auflösen": "Map opheffen",
+"Ordner auflösen? Die Lieder bleiben.": "Map opheffen? De liedjes blijven.",
+"Diesen Ordner gibt es schon.": "Deze map bestaat al.",
+"Verschieben (ziehen oder Pfeiltasten)": "Verplaatsen (slepen of pijltjestoetsen)",
+"Noch keine Lieder in diesem Ordner.": "Nog geen liedjes in deze map.",
+"im Lied, über jedem Akkord": "in het lied, boven elk akkoord",
+"Art der Griffbilder": "Soort diagram",
+"Töne pro Akkord": "Noten per akkoord",
+"Bass (linke Hand)": "Bas (linkerhand)",
+"mit Bass (Klaviersystem)": "met bas (pianosysteem)",
+"ohne Bass (nur Violinschlüssel)": "zonder bas (alleen solsleutel)",
+"nur Bass (Bassschlüssel)": "alleen bas (bassleutel)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Bij notatie staan de diagrammen bovenaan als overzicht.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammen horen bij de akkoorden, daarom staan akkoorden ook aan.",
+"Layout": "Lay-out"
 },
 "da": {
 "(Beispiel – kann gelöscht werden)": "(Eksempel – kan slettes)",
@@ -2609,7 +2773,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "forbinder …",
 "Abgleich noch nicht erreichbar": "synkronisering endnu ikke tilgængelig",
 "auf allen Geräten": "på alle enheder",
-"Zeilenabstand": "Linjeafstand"
+"Zeilenabstand": "Linjeafstand",
+"Blatt enthält": "Arket indeholder",
+"Ordner": "Mapper",
+"Neuer Ordner": "Ny mappe",
+"Name des Ordners": "Mappens navn",
+"Übersicht": "Oversigt",
+"Ohne Ordner": "Uden mappe",
+"Fertig": "Færdig",
+"Reihenfolge": "Rækkefølge",
+"Eigene Reihenfolge": "Egen rækkefølge",
+"Alphabetisch": "Alfabetisk",
+"Lieder wählen": "Vælg sange",
+"Umbenennen": "Omdøb",
+"Auflösen": "Fjern mappe",
+"Ordner auflösen? Die Lieder bleiben.": "Fjern mappen? Sangene bliver.",
+"Diesen Ordner gibt es schon.": "Mappen findes allerede.",
+"Verschieben (ziehen oder Pfeiltasten)": "Flyt (træk eller piletaster)",
+"Noch keine Lieder in diesem Ordner.": "Ingen sange i denne mappe endnu.",
+"im Lied, über jedem Akkord": "i sangen, over hver akkord",
+"Art der Griffbilder": "Diagramtype",
+"Töne pro Akkord": "Toner pr. akkord",
+"Bass (linke Hand)": "Bas (venstre hånd)",
+"mit Bass (Klaviersystem)": "med bas (klaversystem)",
+"ohne Bass (nur Violinschlüssel)": "uden bas (kun G-nøgle)",
+"nur Bass (Bassschlüssel)": "kun bas (F-nøgle)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Med noder står diagrammerne øverst som oversigt.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammer hører til akkorderne, derfor er akkorder også slået til.",
+"Layout": "Layout"
 },
 "pt": {
 "(Beispiel – kann gelöscht werden)": "(Exemplo – pode ser apagado)",
@@ -2814,7 +3005,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "a ligar …",
 "Abgleich noch nicht erreichbar": "sincronização ainda indisponível",
 "auf allen Geräten": "em todos os dispositivos",
-"Zeilenabstand": "Espaçamento entre linhas"
+"Zeilenabstand": "Espaçamento entre linhas",
+"Blatt enthält": "A folha contém",
+"Ordner": "Pastas",
+"Neuer Ordner": "Nova pasta",
+"Name des Ordners": "Nome da pasta",
+"Übersicht": "Vista geral",
+"Ohne Ordner": "Sem pasta",
+"Fertig": "Concluído",
+"Reihenfolge": "Ordem",
+"Eigene Reihenfolge": "Ordem própria",
+"Alphabetisch": "Alfabética",
+"Lieder wählen": "Escolher canções",
+"Umbenennen": "Mudar o nome",
+"Auflösen": "Remover pasta",
+"Ordner auflösen? Die Lieder bleiben.": "Remover a pasta? As canções ficam.",
+"Diesen Ordner gibt es schon.": "Esta pasta já existe.",
+"Verschieben (ziehen oder Pfeiltasten)": "Mover (arrastar ou teclas de seta)",
+"Noch keine Lieder in diesem Ordner.": "Ainda não há canções nesta pasta.",
+"im Lied, über jedem Akkord": "na canção, sobre cada acorde",
+"Art der Griffbilder": "Tipo de diagrama",
+"Töne pro Akkord": "Notas por acorde",
+"Bass (linke Hand)": "Baixo (mão esquerda)",
+"mit Bass (Klaviersystem)": "com baixo (sistema de piano)",
+"ohne Bass (nur Violinschlüssel)": "sem baixo (só clave de sol)",
+"nur Bass (Bassschlüssel)": "só baixo (clave de fá)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Com a partitura, os diagramas ficam em cima como resumo.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Os diagramas pertencem aos acordes, por isso os acordes também ficam ligados.",
+"Layout": "Esquema da página"
 },
 "sv": {
 "(Beispiel – kann gelöscht werden)": "(Exempel – kan raderas)",
@@ -3019,7 +3237,34 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "verbinde …": "ansluter …",
 "Abgleich noch nicht erreichbar": "synkronisering ännu inte nåbar",
 "auf allen Geräten": "på alla enheter",
-"Zeilenabstand": "Radavstånd"
+"Zeilenabstand": "Radavstånd",
+"Blatt enthält": "Bladet innehåller",
+"Ordner": "Mappar",
+"Neuer Ordner": "Ny mapp",
+"Name des Ordners": "Mappens namn",
+"Übersicht": "Översikt",
+"Ohne Ordner": "Utan mapp",
+"Fertig": "Klar",
+"Reihenfolge": "Ordning",
+"Eigene Reihenfolge": "Egen ordning",
+"Alphabetisch": "Alfabetisk",
+"Lieder wählen": "Välj sånger",
+"Umbenennen": "Byt namn",
+"Auflösen": "Ta bort mapp",
+"Ordner auflösen? Die Lieder bleiben.": "Ta bort mappen? Sångerna finns kvar.",
+"Diesen Ordner gibt es schon.": "Mappen finns redan.",
+"Verschieben (ziehen oder Pfeiltasten)": "Flytta (dra eller piltangenter)",
+"Noch keine Lieder in diesem Ordner.": "Inga sånger i den här mappen än.",
+"im Lied, über jedem Akkord": "i sången, ovanför varje ackord",
+"Art der Griffbilder": "Typ av ackordbild",
+"Töne pro Akkord": "Toner per ackord",
+"Bass (linke Hand)": "Bas (vänster hand)",
+"mit Bass (Klaviersystem)": "med bas (pianosystem)",
+"ohne Bass (nur Violinschlüssel)": "utan bas (bara G-klav)",
+"nur Bass (Bassschlüssel)": "bara bas (F-klav)",
+"Bei Noten stehen die Griffbilder oben als Überblick.": "Med noter visas ackordbilderna överst som översikt.",
+"Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Ackordbilder hör till ackorden, därför är ackord också på.",
+"Layout": "Layout"
 },
 "sub": {
 "en": {
@@ -5120,7 +5365,7 @@ function renderFolderHead(n) {
     else h.append(mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')));
     return;
   }
-  h.append(mkBtn('‹ ' + T('Alle Lieder'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
+  h.append(mkBtn('‹ ' + T('Übersicht'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
   if (foldAsk === 'ren') { h.append(nameForm(n, v => { foldAsk = ''; h.textContent = ''; renameFolder(n, v); foldersChanged(); })); return; }
   const t = document.createElement('b'); t.textContent = n; h.append(t);
   if (pickMode) { h.append(mkBtn(T('Fertig'), () => { pickMode = false; renderList(); }, 'pri')); return; }
@@ -5164,6 +5409,7 @@ function renderList() {
   const row = (s, i) => {
     const li = document.createElement('li'), d = document.createElement('div'); li.dataset.id = s.id; li.className = 'row' + (s.id === state.cur && !pickMode ? ' on' : '');
     d.append(fullTitle(s) || T('Ohne Titel')); if (s.artist) { const sm = document.createElement('small'); sm.textContent = s.artist; d.append(sm); }
+    if (!fold && q && (s.sets || []).length) { const sm = document.createElement('small'); sm.textContent = T('Ordner') + ': ' + s.sets.map(x => x.n).join(', '); d.append(sm); }
     if (fold && pickMode) { const y = !!inSet(s, fold), c = document.createElement('span'); c.className = 'ck' + (y ? ' y' : ''); c.textContent = y ? '✓' : ''; li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', y); li.append(c, d); act(li, () => { y ? takeFrom(s, fold) : addTo(s, fold); foldersChanged(); }); return; }
     if (own) { const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1; li.append(no); }
     li.append(d); act(li, () => open(s));
@@ -5179,9 +5425,13 @@ function renderList() {
     const li = document.createElement('li'), t = document.createElement('span'), c = document.createElement('i'); li.className = 'fo'; li.innerHTML = FOLD_SVG; t.textContent = n; c.textContent = folderSongs(n).length; li.append(t, c);
     act(li, () => { state.fold = n; pickMode = false; foldAsk = ''; $('fhead').textContent = ''; $('q').value = ''; saveLocal(); renderList(); $('list').scrollTop = 0; });
   }
+  // Übersicht: Lieder aus Ordnern stehen nur dort; die Suche findet trotzdem alle
+  const loose = s => fold || q || !(s.sets || []).length, any = !fold && !q && folderNames().length;
   const kurs = fold ? [] : Object.values(COURSE).filter(hit).sort(byTitle);
   if (kurs.length) { grp(T('Kurs-Liederliste')); kurs.forEach(row); grp(T('Meine Lieder')); }
-  Object.values(state.songs).filter(hit).sort(byTitle).forEach(row);
+  const rest = Object.values(state.songs).filter(s => hit(s) && loose(s)).sort(byTitle);
+  if (any && !kurs.length && rest.length) grp(T('Ohne Ordner'));
+  rest.forEach(row);
 }
 $('q').oninput = renderList;
 
@@ -5509,7 +5759,7 @@ function setListHidden(hide) { document.querySelector('main').classList.toggle('
 // Sprache: Beschriftungen der Oberfläche
 const I18N = { txt: [], att: [] };
 (function collect() {
-  const skip = el => el.closest('script,style,textarea,svg,#songs,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
+  const skip = el => el.closest('script,style,textarea,svg,#songs,#fhead,#fSets,#status,#tKey,#tInfo,#note,#toast,#mLang,#imgs,.l-de,.l-en');
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN_DICT[t] != null && !skip(n.parentElement)) I18N.txt.push({ n, de: n.nodeValue, t }); }
   for (const el of document.body.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const v = el.getAttribute(a); if (v && EN_DICT[v] != null && !skip(el)) I18N.att.push({ el, a, de: v }); }
@@ -5536,7 +5786,7 @@ function applyLang(l) {
   $('mLang').value = LANG;
   if (LS.setLang) LS.setLang(LANG, I18.eng[LANG]);
   try { localStorage.setItem(KEY + '.lang', LANG); } catch (e) { }
-  setStatus(lastStatus); renderList(); renderTrans(); renderImgs(); schedule(0);
+  setStatus(lastStatus); $('fhead').textContent = ''; foldAsk = ''; renderList(); renderSets(); updOff(); renderTrans(); renderImgs(); schedule(0);
 }
 for (const [c, n] of I18.langs) { const o = document.createElement('option'); o.value = c; o.textContent = n; $('mLang').appendChild(o); }
 applyLang(LANG);
