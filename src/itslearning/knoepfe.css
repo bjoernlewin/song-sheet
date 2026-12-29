@@ -1,0 +1,13 @@
+/* Knöpfe und Liederliste getönt, damit nur Eingabefelder weiß sind; Grün nur für „+ Neu“ */
+html.its:not(.xmas){--btn:light-dark(#e2dfe5,#3a3440);--btnh:light-dark(#d6d1da,#48414f);--side:light-dark(#e8e6ea,#242028);--nf:light-dark(#d5cbdc,#4a4053)}
+html.its:not(.xmas) button{background:var(--btn);border-color:transparent}
+html.its:not(.xmas) button:hover{background:var(--btnh)}
+html.its:not(.xmas) button.pri,html.its:not(.xmas) button.pri:hover,html.its:not(.xmas) #bNew{background:var(--go);border-color:var(--go);color:light-dark(#fff,#111)}
+html.its:not(.xmas) #bNew::before{content:"+\00a0"}
+html.its:not(.xmas) #fhead button.nf{background:var(--nf);border-color:transparent;color:var(--head)}
+html.its:not(.xmas) #menu button{background:none}html.its:not(.xmas) #menu button:hover{background:var(--btn)}
+html.its:not(.xmas) .chips button.on{background:light-dark(#d5cbdc,#cbb9d6)}
+html.its:not(.xmas) #list{background:var(--side)}
+html.its:not(.xmas) #list input{background:var(--panel)}
+html.its:not(.xmas) #songs li.on{background:light-dark(#fff,#cbb9d6)}
+html.its:not(.xmas) #songs li:hover:not(.on){background:var(--btnh)}
