@@ -27,7 +27,7 @@ button.pri{background:var(--acc);color:light-dark(#fff,#111);border-color:var(--
 @font-face{font-family:"Lato";font-weight:700;font-display:swap;src:url(fonts/lato-latin-700-normal.woff2) format("woff2");unicode-range:U+0,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+329,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
 /* Farben passend zu itslearning */
 html.its{--bg:light-dark(#f2f2f2,#1d1a20);--panel:light-dark(#ffffff,#2a262e);--ink:light-dark(#333333,#efecf1);--mut:light-dark(#616161,#b3abb9);--line:light-dark(#dcdcdc,#47404d);--acc:light-dark(#5d4a68,#cbb9d6);--go:light-dark(#347d56,#5fd0a4);--rim:light-dark(#b3a5bf,#47404d);--on:light-dark(#efe9f8,#cbb9d6);--onink:light-dark(#333333,#1d1a20);--orange:light-dark(#db7930,transparent)}
-html.its body{background:var(--bg)}html.its #pv{background:light-dark(#e9e9e9,#141216)}
+html.its body{background:var(--bg)}html.its button{border-radius:6px}html.its #pv{background:light-dark(#e9e9e9,#141216)}
 html.its:not(.xmas) button,html.its:not(.xmas) .f input,html.its:not(.xmas) .f select,html.its:not(.xmas) #list input{border-color:var(--rim)}
 html.its:not(.xmas) #menu button{border-color:transparent}
 html.its:not(.xmas) button.pri{background:var(--go);border-color:var(--go)}
@@ -43,7 +43,38 @@ html.its header button:focus-visible{outline-color:#fff}
 html.its body{font-family:"Lato","LS_as-r",system-ui,sans-serif}html.its header h1{font:700 25px/1 "Lato","LS_as-r",sans-serif}
 @media(max-width:600px){html.its header h1{font-size:21px}}
 @media(min-width:601px){html.its header{gap:7px}html.its header button{font-size:15px;padding:0 12px}}
-@media(max-width:1250px){html.its header:has(#popout:not([hidden])) #status{display:none}}
+/* Eingebettet (html.emb): wie ein Teil von itslearning, alles passt in die Höhe des Rahmens */
+html.emb:not(.xmas) header{background:none;border:0;padding:4px 2px 8px;position:static}
+html.emb header h1,html.emb header .shop{display:none}
+html.emb:not(.xmas) header #status{color:var(--mut)!important}html.emb:not(.xmas) header #popout{color:var(--acc)!important}
+html.emb header button:focus-visible{outline-color:light-dark(#00458f,#8fc1f5)}
+html.emb #menu{top:44px}
+@media(max-width:1250px){html.emb header #status{display:none}}
+@media(max-width:900px){html.emb #list,html.emb #tabs{top:0}}
+@media(min-width:901px){
+html.emb body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}html.emb header{flex:none}
+html.emb header button{min-height:36px}
+html.emb main{--pvw:calc((100dvh - 84px)*.707 + 20px);flex:1;min-height:0;height:auto;grid-template-columns:200px minmax(300px,var(--edw,1fr)) 9px minmax(0,var(--pvw))}
+html.emb main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 9px minmax(0,var(--pvw))}
+html.emb main.nopv{grid-template-columns:200px minmax(0,1fr)}html.emb main.nopv.nolist{grid-template-columns:minmax(0,1fr)}
+html.emb main[style*="--edw"]{--pvw:1fr}
+html.emb #list{border:1px solid var(--line);border-radius:4px;margin-right:10px;padding:8px}
+html.emb #songs li{padding:6px 8px}html.emb #list input{min-height:36px}
+html.emb #ed{display:flex;flex-direction:column;padding:0 6px 2px 2px;border:0}html.emb #ed>*{flex:none}
+html.emb #split{border-width:0 4px}
+html.emb #pv{background:none;padding:1px 4px 8px}
+html.emb main:not([style*="--edw"]) #pages svg{width:auto;max-width:100%;height:calc(100dvh - 84px)}
+html.emb #pages svg{box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+html.emb .f{grid-template-columns:repeat(auto-fill,minmax(max(118px,(100% - 32px)/4),1fr));gap:5px 8px;margin-bottom:6px}
+html.emb .f input,html.emb .f select{min-height:34px;border-radius:4px}html.emb .f label{gap:1px}
+html.emb #sets{display:flex;align-items:center;gap:8px;margin:0 0 6px}html.emb #sets .tl{margin:0}html.emb #sets .chips{flex:1}
+html.emb .chips button,html.emb #fSets button{min-height:32px}
+html.emb #trans{padding:0;background:none;border:0;margin-bottom:6px;gap:6px}html.emb #trans button{min-height:32px}html.emb #trans b{min-width:56px}
+html.emb .tools{margin-bottom:4px}html.emb .tools button{min-height:32px}
+html.emb #ed>#body{flex:1 0 150px;min-height:150px;resize:none;border-radius:4px;border-color:var(--rim)}
+html.emb.big main{display:block;overflow:auto}html.emb.big #list,html.emb.big #ed,html.emb.big #split{display:none}
+html.emb.big main #pages svg{width:100%!important;max-width:820px!important;height:auto!important;cursor:zoom-out}
+}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -60,7 +91,7 @@ html.xmas .credit::before{content:"";display:block;width:60px;height:20px;margin
 <script>
 /* Weihnachtslook an/aus: XMAS_DEFAULT = false schaltet ihn für alle ab. Einzelne Person: Menü „Weihnachtslook“ oder ?xmas=0 / ?xmas=1 */
 const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';
-document.documentElement.classList.add('its')
+document.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb');
 function xmasOn() { let v = null; try { const q = new URLSearchParams(location.search).get('xmas'); if (q === '0' || q === '1') localStorage.setItem(XMAS_KEY, q); v = localStorage.getItem(XMAS_KEY); } catch (e) { } return v === null ? XMAS_DEFAULT : v === '1'; }
 document.documentElement.classList.toggle('xmas', xmasOn());
 /* Hell/Dunkel: Auto (Geräteeinstellung), Hell, Dunkel – wird im Browser gemerkt */
@@ -70,6 +101,16 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 </script>
 <link rel="icon" type="image/png" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>
+/* Neue Fassung sofort laden, höchstens einmal je Fassung und nie mitten in der Eingabe */
+(async () => { try {
+  let typed = false; addEventListener('input', () => { typed = true; }, { once: true, capture: true });
+  const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : '';
+  if (!/^[0-9a-f]{12}$/.test(v) || v === '77a10ba830b8' || sessionStorage.getItem('its.v') === v) return;
+  sessionStorage.setItem('its.v', v);
+  await fetch(location.href.split('#')[0], { cache: 'reload' }); if (!typed) location.reload();
+} catch (e) { } })();
+</script>
 </head>
 <body>
 <style>
@@ -5984,6 +6025,10 @@ renderList(); loadForm(); updUndo();
 /* SCORM 1.2: nur als abgeschlossen melden, sonst wird nichts uebertragen */
 (function(){try{var w=window,api=null,n=0;while(w&&!api&&n<10){if(w.API)api=w.API;else if(w.opener&&w.opener.API)api=w.opener.API;w=(w.parent&&w.parent!==w)?w.parent:null;n++;}
 if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSCommit('');window.addEventListener('pagehide',function(){try{api.LMSFinish('');}catch(e){}});}}catch(e){}})();
+</script>
+<script>
+/* Eingebettet: Blatt antippen zeigt es groß, noch einmal tippen zurück */
+document.getElementById('pages').addEventListener('click', e => { if (document.documentElement.classList.contains('emb') && innerWidth > 900 && e.target.closest('svg')) document.documentElement.classList.toggle('big'); });
 </script>
 </body>
 </html>
