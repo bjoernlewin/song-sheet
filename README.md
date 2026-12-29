@@ -16,9 +16,9 @@ Lizenz: MIT, siehe `LICENSE`. Der Urhebervermerk „Copyright (c) 2026 Björn Le
 
 ## Adressen
 
-Öffentliche Fassung: https://bjoernlewin.github.io/song-sheet/
+Öffentliche Fassung: https://bjoernlewin.de/song-sheet/
 
-Fassung für den Bandkurs (mit Kurs-Liederliste, SCORM 1.2 für Lernplattformen): https://bjoernlewin.github.io/song-sheet/kurs/
+Fassung für den Bandkurs (mit Kurs-Liederliste, SCORM 1.2 für Lernplattformen): https://bjoernlewin.de/song-sheet/kurs/
 
 ## Kurs-Liederliste
 
