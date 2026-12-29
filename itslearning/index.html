@@ -97,6 +97,19 @@ html.its #help h3,html.its #conv h3{color:var(--head)}
 html.emb:not(.xmas) header #bList,html.emb:not(.xmas) header #bPv,html.emb:not(.xmas) header .seg button{background:none;border-color:transparent;border-radius:0;color:var(--ink);font-weight:400;font-size:16px;box-shadow:none}
 html.emb:not(.xmas) header #bList.on,html.emb:not(.xmas) header #bPv.on,html.emb:not(.xmas) header .seg button.on{background:none!important;color:var(--ink)!important;border-color:transparent!important;box-shadow:inset 0 -3px 0 light-dark(#575757,#cbb9d6)!important}
 html.emb:not(.xmas) header #popout{color:var(--link)!important;font-weight:700}
+/* Knöpfe und Liederliste getönt, damit nur Eingabefelder weiß sind; Grün nur für „+ Neu“ */
+html.its:not(.xmas){--btn:light-dark(#e2dfe5,#3a3440);--btnh:light-dark(#d6d1da,#48414f);--side:light-dark(#e8e6ea,#242028);--nf:light-dark(#d5cbdc,#4a4053)}
+html.its:not(.xmas) button{background:var(--btn);border-color:transparent}
+html.its:not(.xmas) button:hover{background:var(--btnh)}
+html.its:not(.xmas) button.pri,html.its:not(.xmas) button.pri:hover,html.its:not(.xmas) #bNew{background:var(--go);border-color:var(--go);color:light-dark(#fff,#111)}
+html.its:not(.xmas) #bNew::before{content:"+\00a0"}
+html.its:not(.xmas) #fhead button.nf{background:var(--nf);border-color:transparent;color:var(--head)}
+html.its:not(.xmas) #menu button{background:none}html.its:not(.xmas) #menu button:hover{background:var(--btn)}
+html.its:not(.xmas) .chips button.on{background:light-dark(#d5cbdc,#cbb9d6)}
+html.its:not(.xmas) #list{background:var(--side)}
+html.its:not(.xmas) #list input{background:var(--panel)}
+html.its:not(.xmas) #songs li.on{background:light-dark(#fff,#cbb9d6)}
+html.its:not(.xmas) #songs li:hover:not(.on){background:var(--btnh)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -128,7 +141,7 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 (async () => { try {
   let typed = false; addEventListener('input', () => { typed = true; }, { once: true, capture: true });
   const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : '';
-  if (!/^[0-9a-f]{12}$/.test(v) || v === 'f5d0b79a200a' || sessionStorage.getItem('its.v') === v) return;
+  if (!/^[0-9a-f]{12}$/.test(v) || v === '2ba714f8622e' || sessionStorage.getItem('its.v') === v) return;
   sessionStorage.setItem('its.v', v);
   await fetch(location.href.split('#')[0], { cache: 'reload' }); if (!typed) location.reload();
 } catch (e) { } })();
