@@ -5309,6 +5309,31 @@ if (KEY === 'liedblatt.public.v1') { try { if (!localStorage.getItem(KEY + '.wel
 const LEER = !Object.keys(state.songs).length;
 if (!Object.keys(state.songs).length) { for (const f of START_LIEDER) { const c = f(); if (c.sub && I18.sub[LANG]) for (const k of Object.keys(I18.sub[LANG]).sort((a, b) => b.length - a.length)) c.sub = c.sub.split(k).join(I18.sub[LANG][k]); state.songs[c.id] = c; if (!state.cur) state.cur = c.id; } }
 if (LEER) for (const c of Object.values(state.songs)) c.seed = c.updated;
+// Startlieder bekommen auf jedem Gerät und jeder Adresse eine eigene Kennung. Nach dem Laden einer Sicherung stehen sie deshalb
+// doppelt da. Entfernt werden nur unveränderte Startlieder, zu denen es ein zweites gibt, und völlig gleiche Fassungen davon.
+// Eigene und bearbeitete Lieder bleiben; Ordner gehen auf das verbliebene Lied über.
+function dropTwins() {
+  const SKIP = ['id', 'updated', 'seed', 'sets', 'sub'], gone = [];
+  const sig = (s, more) => JSON.stringify(Object.keys(s).filter(k => !SKIP.includes(k) && !(more || []).includes(k)).sort().map(k => [k, s[k] && typeof s[k] === 'object' ? (Object.keys(s[k]).length ? s[k] : '') : s[k] === 0 ? '' : String(s[k] ?? '')]).filter(x => x[1] !== ''));
+  for (const f of START_LIEDER) {
+    const c = f(), twins = Object.values(state.songs).filter(s => s.title === c.title); if (twins.length < 2) continue;
+    const NM = ['notation', 'minor'], plain = s => sig(s, NM) === sig(c, NM) && ((s.notation === 'de' && s.minor === 'lower') || (s.notation === 'en' && s.minor === 'm'));
+    // zuerst bearbeitete, dann solche in Ordnern, dann das gerade offene, dann das ältere
+    const rank = s => [plain(s) ? 1 : 0, (s.sets || []).length ? 0 : 1, s.id === state.cur ? 0 : 1, s.updated || 0];
+    twins.sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
+    const keep = [];
+    for (const s of twins) {
+      const k = keep.find(o => sig(o) === sig(s)) || (plain(s) ? keep[0] : null);
+      if (!k) { keep.push(s); continue; }
+      const add = (s.sets || []).filter(x => !(k.sets || []).some(y => y.n === x.n)); if (add.length) k.sets = [...(k.sets || []), ...add];
+      if (state.cur === s.id) state.cur = k.id;
+      gone.push(s); delete state.songs[s.id];
+    }
+  }
+  if (gone.length) try { localStorage.setItem(KEY + '.doppelt', JSON.stringify(gone)); localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
+  return gone;
+}
+dropTwins();
 const COURSE = {};
 const isCourse = id => typeof id === 'string' && id.startsWith('k-');
 if (!state.songs[state.cur]) state.cur = Object.keys(state.songs)[0];
@@ -5727,6 +5752,7 @@ $('mImport').onchange = async ev => {
       else { const s = fromChordPro(txt, f.name); state.songs[s.id] = s; state.cur = s.id; pushRemote(s); n++; }
     } catch (e) { toast(T('„{f}“ konnte nicht gelesen werden.', { f: f.name })); }
   }
+  for (const s of dropTwins()) { delete base[s.id]; dropRemote(s); }
   ev.target.value = ''; saveLocal(); renderList(); loadForm(); if (n) toast(T(n === 1 ? '{n} Lied geladen.' : '{n} Lieder geladen.', { n }));
 };
 function fromChordPro(txt, fname) {
