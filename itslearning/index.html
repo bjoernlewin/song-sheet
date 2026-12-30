@@ -116,7 +116,9 @@ html.its #bUndo::before,html.its #bRedo::before{content:"";width:20px;height:20p
 html.its #bRedo::before{transform:scaleX(-1)}
 html.its:not(.xmas) #fhead button:not(.nf):not(.pri){background:var(--btnh);border-color:transparent}
 html.its:not(.xmas) #fhead button.pri{background:var(--go)}
-html.emb #fhead button,html.emb #fhead select{min-height:34px;border-radius:6px}
+/* Ordner-Knöpfe so klein wie die Feldnamen */
+html.its #fhead button,html.its #fhead select{font-size:13px;min-height:34px;padding:0 8px;border-radius:6px}html.emb #fhead button,html.emb #fhead select{min-height:30px}
+@media(max-width:900px){html.its #fhead button,html.its #fhead select{min-height:36px}}
 /* ?seite: in einer itslearning-Seite sitzt die App in einem weißen Kasten */
 html.its.seite:not(.xmas){--bg:light-dark(#fff,#1d1a20)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
@@ -147,7 +149,7 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>
 /* Neue Fassung laden: beim Öffnen, bei der Rückkehr zur Seite und alle 5 Minuten, nie nach begonnener Eingabe. Die Adresse mit ?v= umgeht jeden Zwischenspeicher; klappt es damit nicht, kein zweiter Versuch */
-(() => { let typed = false, u = new URL(location.href); const mine = '6d4ba3010a96', tried = u.searchParams.get('v');
+(() => { let typed = false, u = new URL(location.href); const mine = '32184501a88f', tried = u.searchParams.get('v');
   if (tried) { u.searchParams.delete('v'); try { history.replaceState(null, '', u.href); } catch (e) { } }
   addEventListener('input', () => { typed = true; }, { once: true, capture: true });
   const check = async () => { try {
