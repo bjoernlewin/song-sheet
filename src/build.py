@@ -74,7 +74,7 @@ ZOOM = '''<script>
 document.getElementById('pages').addEventListener('click', e => { if (document.documentElement.classList.contains('emb') && innerWidth > 900 && e.target.closest('svg')) document.documentElement.classList.toggle('big'); });
 </script>'''
 scorm = sub(add_end(kurs, ZOOM), [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
-                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb');"),
+                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb', ...(new URLSearchParams(location.search).has('seite') ? ['seite'] : []));"),
                    ("const THEME_KEY = 'liedblatt.theme';", "const THEME_KEY = 'liedblatt.its.theme';"),
                    ("try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }", "setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) { }"),
                    ("let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n", "let c = 'light'; try { c = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { } const n")])

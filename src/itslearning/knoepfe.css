@@ -15,3 +15,8 @@ html.its:not(.xmas) #songs li:hover:not(.on){background:var(--btnh)}
 html.its #bUndo,html.its #bRedo{font-size:0;width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 html.its #bUndo::before,html.its #bRedo::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5 3.5 9.5 8 14M4 9.5h9a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5 3.5 9.5 8 14M4 9.5h9a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E") center/contain no-repeat}
 html.its #bRedo::before{transform:scaleX(-1)}
+html.its:not(.xmas) #fhead button:not(.nf):not(.pri){background:var(--btnh);border-color:transparent}
+html.its:not(.xmas) #fhead button.pri{background:var(--go)}
+html.emb #fhead button,html.emb #fhead select{min-height:34px;border-radius:6px}
+/* ?seite: in einer itslearning-Seite sitzt die App in einem weißen Kasten */
+html.its.seite:not(.xmas){--bg:light-dark(#fff,#1d1a20)}

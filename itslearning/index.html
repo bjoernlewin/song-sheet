@@ -114,6 +114,11 @@ html.its:not(.xmas) #songs li:hover:not(.on){background:var(--btnh)}
 html.its #bUndo,html.its #bRedo{font-size:0;width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 html.its #bUndo::before,html.its #bRedo::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5 3.5 9.5 8 14M4 9.5h9a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5 3.5 9.5 8 14M4 9.5h9a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E") center/contain no-repeat}
 html.its #bRedo::before{transform:scaleX(-1)}
+html.its:not(.xmas) #fhead button:not(.nf):not(.pri){background:var(--btnh);border-color:transparent}
+html.its:not(.xmas) #fhead button.pri{background:var(--go)}
+html.emb #fhead button,html.emb #fhead select{min-height:34px;border-radius:6px}
+/* ?seite: in einer itslearning-Seite sitzt die App in einem weißen Kasten */
+html.its.seite:not(.xmas){--bg:light-dark(#fff,#1d1a20)}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -130,7 +135,7 @@ html.xmas .credit::before{content:"";display:block;width:60px;height:20px;margin
 <script>
 /* Weihnachtslook an/aus: XMAS_DEFAULT = false schaltet ihn für alle ab. Einzelne Person: Menü „Weihnachtslook“ oder ?xmas=0 / ?xmas=1 */
 const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';
-document.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb');
+document.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb', ...(new URLSearchParams(location.search).has('seite') ? ['seite'] : []));
 function xmasOn() { let v = null; try { const q = new URLSearchParams(location.search).get('xmas'); if (q === '0' || q === '1') localStorage.setItem(XMAS_KEY, q); v = localStorage.getItem(XMAS_KEY); } catch (e) { } return v === null ? XMAS_DEFAULT : v === '1'; }
 document.documentElement.classList.toggle('xmas', xmasOn());
 /* Hell/Dunkel: Auto (Geräteeinstellung), Hell, Dunkel – wird im Browser gemerkt */
@@ -142,7 +147,7 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>
 /* Neue Fassung laden: beim Öffnen, bei der Rückkehr zur Seite und alle 5 Minuten, nie nach begonnener Eingabe. Die Adresse mit ?v= umgeht jeden Zwischenspeicher; klappt es damit nicht, kein zweiter Versuch */
-(() => { let typed = false, u = new URL(location.href); const mine = 'a0cbdcbdb7db', tried = u.searchParams.get('v');
+(() => { let typed = false, u = new URL(location.href); const mine = '6d4ba3010a96', tried = u.searchParams.get('v');
   if (tried) { u.searchParams.delete('v'); try { history.replaceState(null, '', u.href); } catch (e) { } }
   addEventListener('input', () => { typed = true; }, { once: true, capture: true });
   const check = async () => { try {
