@@ -45,7 +45,7 @@ html.its body{font-family:"Lato","LS_as-r",system-ui,sans-serif}html.its header 
 @media(max-width:600px){html.its header h1{font-size:21px}}
 @media(min-width:601px){html.its header{gap:7px}html.its header button{font-size:15px;padding:0 12px}}
 /* Eingebettet (html.emb): wie ein Teil von itslearning, alles passt in die Höhe des Rahmens */
-html.emb:not(.xmas) header{background:none;border:0;padding:4px 2px 8px;position:static}
+html.emb:not(.xmas) header{background:none;border:0;padding:4px 0 8px;position:static}
 html.emb header h1,html.emb header .shop{display:none}
 html.emb:not(.xmas) header #status{color:var(--mut)!important}html.emb:not(.xmas) header #popout{color:var(--acc)!important}
 html.emb header button:focus-visible{outline-color:light-dark(#00458f,#8fc1f5)}
@@ -55,18 +55,18 @@ html.emb #menu{top:44px}
 @media(min-width:901px){
 html.emb body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}html.emb header{flex:none}
 html.emb header button{min-height:36px}
-html.emb main{--pvw:calc((100dvh - 84px)*.707 + 20px);flex:1;min-height:0;height:auto;grid-template-columns:200px minmax(300px,var(--edw,1fr)) 9px minmax(0,var(--pvw))}
+html.emb main{--lw:clamp(200px,21vw,236px);--pvw:calc((100dvh - 84px)*.707 + 5px);flex:1;min-height:0;height:auto;grid-template-columns:var(--lw) minmax(300px,var(--edw,1fr)) 9px minmax(0,var(--pvw))}
 html.emb main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 9px minmax(0,var(--pvw))}
-html.emb main.nopv{grid-template-columns:200px minmax(0,1fr)}html.emb main.nopv.nolist{grid-template-columns:minmax(0,1fr)}
+html.emb main.nopv #ed{padding-right:0}html.emb main.nopv{grid-template-columns:var(--lw) minmax(0,1fr)}html.emb main.nopv.nolist{grid-template-columns:minmax(0,1fr)}
 html.emb main[style*="--edw"]{--pvw:1fr}
 html.emb #list{border:1px solid var(--line);border-radius:4px;margin-right:10px;padding:8px}
-html.emb #songs li{padding:6px 8px}html.emb #list input{min-height:36px}
-html.emb #ed{display:flex;flex-direction:column;padding:0 6px 2px 2px;border:0}html.emb #ed>*{flex:none}
+html.emb #songs li{padding:6px 8px;font-size:15px}html.emb #songs li.row{gap:6px}html.emb #songs li.row>.no{min-width:1.1em}html.emb #songs .grab{width:26px;min-height:32px;margin-right:-6px}html.emb #list input{min-height:36px}
+html.emb #ed{display:flex;flex-direction:column;padding:0 6px 2px 0;border:0}html.emb #ed>*{flex:none}
 html.emb #split{border-width:0 4px}
-html.emb #pv{background:none;padding:1px 4px 8px}
+html.emb #pv{background:none;padding:1px 1px 8px 4px}
 html.emb main:not([style*="--edw"]) #pages svg{width:auto;max-width:100%;height:calc(100dvh - 84px)}
 html.emb #pages svg{box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
-html.emb .f{grid-template-columns:repeat(auto-fill,minmax(max(118px,(100% - 32px)/4),1fr));gap:5px 8px;margin-bottom:6px}
+html.emb .f{grid-template-columns:repeat(auto-fill,minmax(max(112px,(100% - 32px)/4),1fr));gap:5px 8px;margin-bottom:6px}
 html.emb .f input,html.emb .f select{min-height:34px;border-radius:4px}html.emb .f label{gap:1px}
 html.emb #sets{display:flex;align-items:center;gap:8px;margin:0 0 6px}html.emb #sets .tl{margin:0}html.emb #sets .chips{flex:1}
 html.emb .chips button,html.emb #fSets button{min-height:32px}
@@ -121,6 +121,8 @@ html.its #fhead button,html.its #fhead select{font-size:13px;min-height:34px;pad
 @media(max-width:900px){html.its #fhead button,html.its #fhead select{min-height:36px}}
 /* ?seite: in einer itslearning-Seite sitzt die App in einem weißen Kasten */
 html.its.seite:not(.xmas){--bg:light-dark(#fff,#1d1a20)}
+/* Suche und Reihenfolge wie die übrigen Felder */
+html.its:not(.xmas) #fhead select{border-color:var(--edge)}html.emb #list input,html.emb #fhead select{border-radius:4px}
 /* Weihnachtslook: nur Oberfläche, nur CSS und Inline-SVG (keine Bilddateien, keine Requests). Schalter: XMAS_DEFAULT unten im Skript, im Menü oder ?xmas=0 / ?xmas=1 */
 html.xmas{--acc:light-dark(#7b1e2e,#f0b866);--gold:light-dark(#b8902f,#d9b54a);--bg:light-dark(#eceae6,#1f1517);--panel:light-dark(#ffffff,#2b1f22);--ink:light-dark(#1d232a,#f6e9dc);--mut:light-dark(#5e6670,#b9a9a6);--line:light-dark(#d6d3cd,#4d3439)}
 html.xmas #pv{background:light-dark(#d9d6d0,#160f11)}
@@ -149,7 +151,7 @@ setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); }
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>
 /* Neue Fassung laden: beim Öffnen, bei der Rückkehr zur Seite und alle 5 Minuten, nie nach begonnener Eingabe. Die Adresse mit ?v= umgeht jeden Zwischenspeicher; klappt es damit nicht, kein zweiter Versuch */
-(() => { let typed = false, u = new URL(location.href); const mine = '32184501a88f', tried = u.searchParams.get('v');
+(() => { let typed = false, u = new URL(location.href); const mine = 'ec11ba251305', tried = u.searchParams.get('v');
   if (tried) { u.searchParams.delete('v'); try { history.replaceState(null, '', u.href); } catch (e) { } }
   addEventListener('input', () => { typed = true; }, { once: true, capture: true });
   const check = async () => { try {
