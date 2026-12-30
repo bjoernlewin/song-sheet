@@ -194,9 +194,8 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
         <label>Größe Griffbilder<select id="fDsize"><option value="">automatisch</option><option value="0.75">75 %</option><option value="1">100 %</option><option value="1.3">130 %</option><option value="1.7">170 %</option></select></label>
       </div></div>
       <div class="grp" data-g="n"><div class="tl">Noten</div><div class="f">
-        <label>Töne pro Akkord<select id="fKv"><option value="">3</option><option value="2">2</option></select></label>
+        <label>Stimmen<select id="fVo"></select></label>
         <label>Lage<select id="fKl"><option value="-1">tiefer</option><option value="">normal</option><option value="1">höher</option></select></label>
-        <label>Bass (linke Hand)<select id="fStaves"><option value="">mit Bass (Klaviersystem)</option><option value="t">ohne Bass (nur Violinschlüssel)</option><option value="b">nur Bass (Bassschlüssel)</option></select></label>
         <label>Tonnamen<select id="fNames"><option value="">ohne</option><option value="1">über den Noten</option></select></label>
       </div></div>
       <div class="grp" data-g="l"><div class="tl">Layout</div><div class="f">
@@ -283,10 +282,10 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p class="plus">Bei „Griffbilder wo“ → „im Lied“ steht ein kleines Griffbild direkt über dem Akkord, jeweils beim ersten Auftreten in jedem Abschnitt (Strophe, Refrain …); danach nur noch der Name. Wo Akkorde dicht beieinander stehen, rückt der Text auseinander. Mit Keyboard-Griffbildern im Lied stehen immer zwei Takte in einer Zeile.</p>
       <p class="plus">„im Lied, über jedem Akkord“ zeigt das Griffbild bei jedem Akkord, nicht nur beim ersten Auftreten. „im Lied, über jedem Takt“ setzt das Griffbild über jeden Takt, in dem der Akkord gilt – auch dort, wo kein Akkord eingetragen ist (der Akkord läuft weiter) –, und bei jedem Auftreten, nicht nur beim ersten. Mit „Größe Griffbilder“ stellst Du die Größe ein; „automatisch“ macht das Griffbild so breit wie den Takt, im Überblick oben füllen die Griffbilder die Seitenbreite.</p>
       <p class="plus">„Noten“ zeigt das Lied im Klaviersystem: rechts die Akkordtöne mit Stimmführung (ab c'), links der Bass: der Grundton bzw. bei <code>D/F#</code> der Ton nach dem Schrägstrich, auf kurzen Wegen zwischen großem E und c'. Sind „Akkorde“ an, stehen die Akkordnamen darüber; Griffbilder stehen bei Noten oben als Überblick.</p>
-      <p class="plus">„Töne pro Akkord“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
-      <p class="plus">„Tonnamen“ schreibt kleine Tonnamen über die Noten, bei Akkorden übereinander (der tiefste Ton unten) – immer dann, wenn sich die Töne ändern. Die Bassstimme bleibt zwischen c (2. Zwischenraum) und c' (1. Hilfslinie) und springt so wenig wie möglich.</p>
+      <p class="plus">„Stimmen“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
+      <p class="plus">„Tonnamen“ schreibt kleine Tonnamen über die Noten, bei Akkorden übereinander (der tiefste Ton unten) – immer dann, wenn sich die Töne ändern. Die Bassstimme bleibt zwischen großem E und c' und springt so wenig wie möglich.</p>
       <p>„MusicXML speichern“ im Menü gibt die Noten (mit Akkordsymbolen, Tonart, Taktart und Text je Takt) als Datei aus, die MuseScore, Sibelius, Finale oder Dorico öffnen – zum Weiterarrangieren.</p>
-      <p class="plus">„Bass (linke Hand)“: mit Bass im Klaviersystem, ohne Bass nur der Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard) oder nur der Bassschlüssel – die Bassstimme mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
+      <p class="plus">„Stimmen“ bei Noten: „2“ und „3“ zeigen nur den Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard), „3 + Bass“ das Klaviersystem mit linker Hand, „Bass“ die Bassstimme allein im Bassschlüssel – mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
       <p class="plus">Mit „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Text“ dazu setzt den Liedtext unter jeden Takt.</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
@@ -341,10 +340,10 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p class="plus">With “Diagrams where” → “in the song”, a small diagram appears directly above the chord the first time it occurs in each section (verse, chorus …); after that only the name. Where chords are close together, the lyrics move apart. With keyboard diagrams in the song there are always two bars per line.</p>
       <p class="plus">“in the song, above every chord” shows the diagram at every chord, not just the first time. “in the song, above every bar” puts the diagram above every bar in which the chord applies – also where no chord is written (the chord carries on) – and at every occurrence, not just the first. “Diagram size” sets the size; “automatic” makes the diagram as wide as the bar, and in the overview at the top the diagrams fill the page width.</p>
       <p class="plus">“Notation” shows the song on a grand staff: the chord notes with voice leading in the right hand (from middle C up), the bass in the left: the root, or for <code>D/F#</code> the note after the slash, moving by short steps between low E and middle C. With “Chords” on, the chord names stand above; with notation, diagrams are shown at the top as an overview.</p>
-      <p class="plus">“Notes per chord” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
-      <p class="plus">“Note names” writes small note names above the notes, stacked for chords (lowest note at the bottom) – whenever the notes change. The bass part stays between C3 and middle C and moves as little as possible.</p>
+      <p class="plus">“Voices” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
+      <p class="plus">“Note names” writes small note names above the notes, stacked for chords (lowest note at the bottom) – whenever the notes change. The bass part stays between low E and middle C and moves as little as possible.</p>
       <p>“Save MusicXML” in the menu exports the notation (with chord symbols, key, time signature and lyrics per bar) as a file that MuseScore, Sibelius, Finale or Dorico can open – for further arranging.</p>
-      <p class="plus">“Bass (left hand)”: with bass on a grand staff, without bass treble clef only (e.g. for xylophone or a second keyboard) or bass clef only – the bass part with the actual bass note, so F♯ for <code>D/F#</code>.</p>
+      <p class="plus">“Voices” with notation: “2” and “3” show the treble clef only (e.g. for xylophone or a second keyboard), “3 + bass” a grand staff with the left hand, “Bass” the bass part alone in the bass clef – with the actual bass note, so F♯ for <code>D/F#</code>.</p>
       <p class="plus">“Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. Switching on “Lyrics” as well puts the lyrics under each bar.</p>
       <div class="plus">
       <h3>Time signature and changes</h3>
@@ -356,7 +355,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p>Enter minor chords in lower case (<code>b</code>, <code>e7</code>) or with m (<code>Bm</code>, <code>Em7</code>) – both are recognised; set how they are shown under “Minor”. Bass note with a slash: <code>D/F#</code>. For the right spelling (♯ or ♭) when transposing, enter the original key.</p>
       </div>
     </div>
-    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer>
+    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.1 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.1 · developed with Claude (AI by Anthropic)</span></footer>
   </section>
 <style>
 #pv{overflow:auto;padding:16px;background:light-dark(#d9d6d0,#0f1216)}
@@ -367,7 +366,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 </style>
   <div id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Trennlinie zwischen Eingabe und Vorschau verschieben" title="Ziehen: Breite ändern · Doppelklick: zurücksetzen"></div>
   <section id="pv"><div id="pages"></div><p id="note"></p>
-    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.0 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.0 · developed with Claude (AI by Anthropic)</span></footer></section>
+    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.1 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.1 · developed with Claude (AI by Anthropic)</span></footer></section>
 </main>
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
@@ -1023,11 +1022,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "No songs in this folder yet.",
 "im Lied, über jedem Akkord": "in the song, above every chord",
 "Art der Griffbilder": "Diagram type",
-"Töne pro Akkord": "Notes per chord",
-"Bass (linke Hand)": "Bass (left hand)",
-"mit Bass (Klaviersystem)": "with bass (grand staff)",
-"ohne Bass (nur Violinschlüssel)": "without bass (treble clef only)",
-"nur Bass (Bassschlüssel)": "bass only (bass clef)",
+"Stimmen": "Voices",
+"{n} + Bass": "{n} + bass",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "With notation the diagrams are shown at the top as an overview.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrams belong to the chords, so chords are switched on too.",
 "Taktstriche weg": "Remove bars",
@@ -1394,11 +1390,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Todavía no hay canciones en esta carpeta.",
 "im Lied, über jedem Akkord": "en la canción, sobre cada acorde",
 "Art der Griffbilder": "Tipo de diagrama",
-"Töne pro Akkord": "Notas por acorde",
-"Bass (linke Hand)": "Bajo (mano izquierda)",
-"mit Bass (Klaviersystem)": "con bajo (sistema de piano)",
-"ohne Bass (nur Violinschlüssel)": "sin bajo (solo clave de sol)",
-"nur Bass (Bassschlüssel)": "solo bajo (clave de fa)",
+"Stimmen": "Voces",
+"{n} + Bass": "{n} + bajo",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Con la partitura, los diagramas van arriba como resumen.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Los diagramas van con los acordes, por eso los acordes también se activan.",
 "Layout": "Diseño de página"
@@ -1626,11 +1619,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Pas encore de chants dans ce dossier.",
 "im Lied, über jedem Akkord": "dans le chant, au-dessus de chaque accord",
 "Art der Griffbilder": "Type de diagramme",
-"Töne pro Akkord": "Notes par accord",
-"Bass (linke Hand)": "Basse (main gauche)",
-"mit Bass (Klaviersystem)": "avec basse (système de piano)",
-"ohne Bass (nur Violinschlüssel)": "sans basse (clé de sol seule)",
-"nur Bass (Bassschlüssel)": "basse seule (clé de fa)",
+"Stimmen": "Voix",
+"{n} + Bass": "{n} + basse",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Avec la partition, les diagrammes sont en haut, en résumé.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Les diagrammes vont avec les accords, qui sont donc activés aussi.",
 "Layout": "Mise en page"
@@ -1858,11 +1848,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Bu klasörde henüz şarkı yok.",
 "im Lied, über jedem Akkord": "şarkıda, her akorun üstünde",
 "Art der Griffbilder": "Diyagram türü",
-"Töne pro Akkord": "Akor başına ses",
-"Bass (linke Hand)": "Bas (sol el)",
-"mit Bass (Klaviersystem)": "baslı (piyano dizeği)",
-"ohne Bass (nur Violinschlüssel)": "bassız (yalnızca sol anahtarı)",
-"nur Bass (Bassschlüssel)": "yalnızca bas (fa anahtarı)",
+"Stimmen": "Sesler",
+"{n} + Bass": "{n} + bas",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Notayla birlikte diyagramlar üstte özet olarak durur.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diyagramlar akorlara aittir, bu yüzden akorlar da açılır.",
 "Layout": "Sayfa düzeni"
@@ -2090,11 +2077,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "W tym folderze nie ma jeszcze piosenek.",
 "im Lied, über jedem Akkord": "w piosence, nad każdym akordem",
 "Art der Griffbilder": "Rodzaj diagramów",
-"Töne pro Akkord": "Dźwięki w akordzie",
-"Bass (linke Hand)": "Bas (lewa ręka)",
-"mit Bass (Klaviersystem)": "z basem (system fortepianowy)",
-"ohne Bass (nur Violinschlüssel)": "bez basu (tylko klucz wiolinowy)",
-"nur Bass (Bassschlüssel)": "tylko bas (klucz basowy)",
+"Stimmen": "Głosy",
+"{n} + Bass": "{n} + bas",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Przy nutach diagramy są u góry jako przegląd.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagramy należą do akordów, dlatego akordy też są włączone.",
 "Layout": "Układ strony"
@@ -2322,11 +2306,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "У цій теці ще немає пісень.",
 "im Lied, über jedem Akkord": "у пісні, над кожним акордом",
 "Art der Griffbilder": "Вид діаграм",
-"Töne pro Akkord": "Звуків в акорді",
-"Bass (linke Hand)": "Бас (ліва рука)",
-"mit Bass (Klaviersystem)": "з басом (фортепіанна система)",
-"ohne Bass (nur Violinschlüssel)": "без басу (лише скрипковий ключ)",
-"nur Bass (Bassschlüssel)": "лише бас (басовий ключ)",
+"Stimmen": "Голоси",
+"{n} + Bass": "{n} + бас",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "З нотами діаграми стоять угорі як огляд.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Діаграми належать до акордів, тому акорди теж увімкнено.",
 "Layout": "Макет"
@@ -2554,11 +2535,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Nog geen liedjes in deze map.",
 "im Lied, über jedem Akkord": "in het lied, boven elk akkoord",
 "Art der Griffbilder": "Soort diagram",
-"Töne pro Akkord": "Noten per akkoord",
-"Bass (linke Hand)": "Bas (linkerhand)",
-"mit Bass (Klaviersystem)": "met bas (pianosysteem)",
-"ohne Bass (nur Violinschlüssel)": "zonder bas (alleen solsleutel)",
-"nur Bass (Bassschlüssel)": "alleen bas (bassleutel)",
+"Stimmen": "Stemmen",
+"{n} + Bass": "{n} + bas",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Bij notatie staan de diagrammen bovenaan als overzicht.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammen horen bij de akkoorden, daarom staan akkoorden ook aan.",
 "Layout": "Lay-out"
@@ -2786,11 +2764,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Ingen sange i denne mappe endnu.",
 "im Lied, über jedem Akkord": "i sangen, over hver akkord",
 "Art der Griffbilder": "Diagramtype",
-"Töne pro Akkord": "Toner pr. akkord",
-"Bass (linke Hand)": "Bas (venstre hånd)",
-"mit Bass (Klaviersystem)": "med bas (klaversystem)",
-"ohne Bass (nur Violinschlüssel)": "uden bas (kun G-nøgle)",
-"nur Bass (Bassschlüssel)": "kun bas (F-nøgle)",
+"Stimmen": "Stemmer",
+"{n} + Bass": "{n} + bas",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Med noder står diagrammerne øverst som oversigt.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammer hører til akkorderne, derfor er akkorder også slået til.",
 "Layout": "Layout"
@@ -3018,11 +2993,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Ainda não há canções nesta pasta.",
 "im Lied, über jedem Akkord": "na canção, sobre cada acorde",
 "Art der Griffbilder": "Tipo de diagrama",
-"Töne pro Akkord": "Notas por acorde",
-"Bass (linke Hand)": "Baixo (mão esquerda)",
-"mit Bass (Klaviersystem)": "com baixo (sistema de piano)",
-"ohne Bass (nur Violinschlüssel)": "sem baixo (só clave de sol)",
-"nur Bass (Bassschlüssel)": "só baixo (clave de fá)",
+"Stimmen": "Vozes",
+"{n} + Bass": "{n} + baixo",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Com a partitura, os diagramas ficam em cima como resumo.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Os diagramas pertencem aos acordes, por isso os acordes também ficam ligados.",
 "Layout": "Esquema da página"
@@ -3250,11 +3222,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Noch keine Lieder in diesem Ordner.": "Inga sånger i den här mappen än.",
 "im Lied, über jedem Akkord": "i sången, ovanför varje ackord",
 "Art der Griffbilder": "Typ av ackordbild",
-"Töne pro Akkord": "Toner per ackord",
-"Bass (linke Hand)": "Bas (vänster hand)",
-"mit Bass (Klaviersystem)": "med bas (pianosystem)",
-"ohne Bass (nur Violinschlüssel)": "utan bas (bara G-klav)",
-"nur Bass (Bassschlüssel)": "bara bas (F-klav)",
+"Stimmen": "Stämmor",
+"{n} + Bass": "{n} + bas",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Med noter visas ackordbilderna överst som översikt.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Ackordbilder hör till ackorden, därför är ackord också på.",
 "Layout": "Layout"
@@ -5380,7 +5349,7 @@ function renderFolderHead(n) {
   const ask = k => { foldAsk = k; h.textContent = ''; renderList(); };
   if (!n) {
     if (foldAsk === 'new') h.append(nameForm('', v => { foldAsk = ''; h.textContent = ''; const m = makeFolder(v); if (m) { state.fold = m; pickMode = !folderSongs(m).length; } foldersChanged(); }));
-    else h.append(mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')));
+    else { const nf = mkBtn('+ ' + T('Neuer Ordner'), () => ask('new')); nf.classList.add('nf'); h.append(nf); }
     return;
   }
   h.append(mkBtn('‹ ' + T('Übersicht'), () => { state.fold = ''; pickMode = false; foldAsk = ''; h.textContent = ''; foldersChanged(); }));
@@ -5456,7 +5425,7 @@ $('q').oninput = renderList;
 // ---------- Formular ----------
 const SEL = $('fSeries');
 for (const [k, v] of Object.entries(LS.SERIES)) { const o = document.createElement('option'); o.value = k; o.textContent = v.name; SEL.append(o); }
-const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fCols: 'cols', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKv: 'kvoices', fKl: 'klage', fStaves: 'staves', fNames: 'tnames', fTime: 'time', body: 'body' };
+const FIELDS = { fTitle: 'title', fArtist: 'artist', fLyr: 'lyr', fMus: 'mus', fKey: 'key', fTempo: 'tempo', fCapo: 'capo', fSeries: 'series', fOrient: 'orient', fNot: 'notation', fMinor: 'minor', fSize: 'size', fLs: 'ls', fCols: 'cols', fBars: 'bars', fBfix: 'bfix', fSpread: 'spread', fView: 'view', fSub: 'sub', fKurs: 'kurs', fDiag: 'diag', fDpos: 'dpos', fDsize: 'dsize', fMpt: 'mpt', fKl: 'klage', fNames: 'tnames', fTime: 'time', body: 'body' };
 // Blatt-Schalter (Text, Akkorde, Griffbilder, Noten) <-> view/diag/nchord; nur passende Einstellungen zeigen
 function chipsOf(s) {
   const v = s.view || '', N = v === 'notes' || v === 'notesT';
@@ -5472,16 +5441,32 @@ function applyChips(s, c) {
 function migrate(s) { // ältere Lieder auf die Schalter umstellen
   if (s.view === 'cdiag') { if (s.diag !== 'n') { s.view = 'chords'; s.diag = s.diag || 'g'; if (s.dpos !== 'a') s.dpos = 'e'; } }
   if (s.diag === 'n') { const v = s.view || ''; s.diag = ''; if (v === '') s.view = 'notesT'; else if (v === 'chords' || v === 'cdiag') s.view = 'notes'; }
+  if (s.kvoices === '2' && !s.staves) s.staves = 't'; // „2 + Bass“ gibt es nicht mehr
 }
+// „Stimmen“: 2, 3, 3 + Bass, Bass – ein Menü für kvoices (Töne rechts) und staves (Notensysteme)
+function renderVo(s, N) {
+  const n = s.kvoices === '2' ? '2' : '3', st = s.staves || '', sel = $('fVo');
+  // Wort „Bass“ aus „{n} + Bass“ nehmen: Der Eintrag 'Bass' im Wörterbuch meint den Bassschlüssel (z. B. „Fa“)
+  const bass = T('{n} + Bass').replace(/^.*\+ /, '').replace(/^./, c => c.toUpperCase());
+  const opts = [['2', '2'], ['3', '3']]; if (N) opts.push(['3b', T('{n} + Bass', { n: 3 })], ['b', bass]);
+  sel.replaceChildren(...opts.map(([v, l]) => new Option(l, v)));
+  sel.value = !N ? n : st === 'b' ? 'b' : st === 't' ? n : n + 'b';
+}
+$('fVo').addEventListener('input', () => {
+  const s = song(), v = $('fVo').value;
+  if (v !== 'b') s.kvoices = v[0] === '2' ? '2' : '';
+  s.staves = v === 'b' ? 'b' : v[1] === 'b' ? '' : 't';
+  updOff(); touch();
+});
 function updOff() {
   const s = song(), c = chipsOf(s), N = c.n, d = s.diag || '';
   document.querySelectorAll('#blatt .chips button').forEach(b => b.classList.toggle('on', !!c[b.dataset.k]));
   $('bHint').textContent = c.g ? T(N ? 'Bei Noten stehen die Griffbilder oben als Überblick.' : 'Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.') : '';
-  const kb = c.g && d === 'k';
-  // „Töne pro Akkord“ und „Lage“ gelten für Noten und Keyboard-Griffbilder: dort zeigen, wo sie gebraucht werden
+  const kb = c.g && d === 'k'; renderVo(s, N);
+  // „Stimmen“ und „Lage“ gelten für Noten und Keyboard-Griffbilder: dort zeigen, wo sie gebraucht werden
   const box = document.querySelector('.grp[data-g=' + (N ? 'n' : 'g') + '] .f');
-  if ($('fKv').closest('.f') !== box) for (const id of N ? ['fKl', 'fKv'] : ['fKv', 'fKl']) { const l = $(id).closest('label'); if (N) box.prepend(l); else box.append(l); }
-  const show = { fDpos: !N, fNot: c.a || N, fMinor: c.a, fKv: kb || N, fKl: kb || N, fCols: !N };
+  if ($('fVo').closest('.f') !== box) for (const id of N ? ['fKl', 'fVo'] : ['fVo', 'fKl']) { const l = $(id).closest('label'); if (N) box.prepend(l); else box.append(l); }
+  const show = { fDpos: !N, fNot: c.a || N, fMinor: c.a, fVo: kb || N, fKl: kb || (N && s.staves !== 'b'), fCols: !N };
   for (const [id, on] of Object.entries(show)) $(id).closest('label').hidden = !on;
   const grp = { t: c.t, a: c.a || N, g: c.g, n: N, l: true };
   document.querySelectorAll('#opts .grp').forEach(g => { g.hidden = !grp[g.dataset.g]; });
@@ -5573,7 +5558,9 @@ const bigFit = () => {
   if (!document.body.classList.contains('editBig')) { b.style.top = b.style.height = t.style.top = ''; return; }
   const top = VV ? Math.max(0, VV.offsetTop) : 0; let h = VV ? VV.height : innerHeight;
   // eingebettet (Vorschau, Moodle) erfährt die Seite nichts von der Tastatur: Platz dafür freihalten, solange getippt wird
-  if (EMBED && TOUCH && document.activeElement === b && h > innerHeight * 0.85) h = innerHeight * 0.52;
+  // (nicht am Tablet in itslearning: der Rahmen ist dort niedrig, und die Seite außen herum scrollt selbst zur Schreibmarke)
+  const low = document.documentElement.classList.contains('its') && Math.min(screen.width, screen.height) >= 700;
+  if (EMBED && TOUCH && !low && document.activeElement === b && h > innerHeight * 0.85) h = innerHeight * 0.52;
   t.style.top = top + 'px'; b.style.top = top + t.offsetHeight + 'px'; b.style.height = Math.max(80, h - t.offsetHeight) + 'px';
 };
 const BIG_SVG = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5M9 9L4 4M15 9l5-5M9 15l-5 5M15 15l5 5"/></svg>'];
@@ -5812,15 +5799,14 @@ applyLang(LANG);
 $('mLang').onchange = () => { $('menu').classList.remove('on'); applyLang($('mLang').value); };
 
 // Easy / Plus: ändert nur die Eingabemaske, nie das Lied
-const MODE_KEY = KEY + '.mode', DEFAULT_MODE = 'easy';
+// Start immer in Easy (Wunsch Björn, 1.1); Plus gilt nur bis zum nächsten Öffnen
 function setMode(m) {
   const easy = m === 'easy';
   document.body.classList.toggle('easy', easy);
   $('mdEasy').classList.toggle('on', easy); $('mdPlus').classList.toggle('on', !easy);
   $('mdEasy').setAttribute('aria-pressed', easy); $('mdPlus').setAttribute('aria-pressed', !easy);
-  try { localStorage.setItem(MODE_KEY, easy ? 'easy' : 'plus'); } catch (e) { }
 }
-{ let m0 = DEFAULT_MODE; try { m0 = localStorage.getItem(MODE_KEY) || DEFAULT_MODE; } catch (e) { } setMode(m0); }
+setMode('easy');
 $('mdEasy').onclick = () => setMode('easy'); $('mdPlus').onclick = () => setMode('plus');
 // Vorschau ein-/ausblenden (breite Bildschirme) und Trennlinie verschieben
 function setPvHidden(hide) { document.querySelector('main').classList.toggle('nopv', hide); $('bPv').classList.toggle('on', !hide); try { localStorage.setItem('liedblatt.nopv', hide ? '1' : ''); } catch (e) { } if (!hide) schedule(0); }
