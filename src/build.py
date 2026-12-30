@@ -73,8 +73,9 @@ ZOOM = '''<script>
 /* Eingebettet: Blatt antippen zeigt es groß, noch einmal tippen zurück */
 document.getElementById('pages').addEventListener('click', e => { if (document.documentElement.classList.contains('emb') && innerWidth > 900 && e.target.closest('svg')) document.documentElement.classList.toggle('big'); });
 </script>'''
-scorm = sub(add_end(kurs, ZOOM), [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
-                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb', ...(new URLSearchParams(location.search).has('seite') ? ['seite'] : []));"),
+HINT = '<script>\n' + open(f'{GH}/src/itslearning/hinweis.js', encoding='utf-8').read() + '</script>'
+scorm = sub(add_end(add_end(kurs, ZOOM), HINT), [("/* Weihnachtslook: nur Oberfläche", ITS_CSS + "/* Weihnachtslook: nur Oberfläche"),
+                   ("const XMAS_DEFAULT = true, XMAS_KEY = 'liedblatt.xmas';", "const XMAS_DEFAULT = false, XMAS_KEY = 'liedblatt.its.xmas';\ndocument.documentElement.classList.add('its'); if (window.self !== window.top) document.documentElement.classList.add('emb'); if (new URLSearchParams(location.search).has('seite')) document.documentElement.classList.add('seite');"),
                    ("const THEME_KEY = 'liedblatt.theme';", "const THEME_KEY = 'liedblatt.its.theme';"),
                    ("try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }", "setTheme('light'); try { setTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) { }"),
                    ("let c = null; try { c = localStorage.getItem(THEME_KEY); } catch (e) { } const n", "let c = 'light'; try { c = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { } const n")])
@@ -101,6 +102,8 @@ BUILD = hashlib.sha256((scorm + FRESH).encode()).hexdigest()[:12]
 open(f'{GH}/itslearning/version.txt', 'w').write(BUILD)
 FRESH = FRESH % BUILD
 hosted = sub(scorm, [("fetch('kursliste.json', { cache", "fetch('../kurs/kursliste.json', { cache"),
+                     # Bibliotheks-Fassung (?seite) für andere Schulen: ohne Kursliste
+                     ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname) && !document.documentElement.classList.contains('seite')) {"),
                      ("</head>", '<link rel="icon" type="image/png" href="../favicon-32.png">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n' + FRESH + '</head>')])
 open(f'{GH}/itslearning/index.html', 'w', encoding='utf-8').write(hosted)
 shutil.copy(f'{GH}/kurs/imsmanifest.xml', f'{GH}/itslearning/imsmanifest.xml')

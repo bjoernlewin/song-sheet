@@ -21,6 +21,8 @@ html.its:not(.xmas) #fhead button.pri{background:var(--go)}
 html.its #fhead button,html.its #fhead select{font-size:13px;min-height:34px;padding:0 8px;border-radius:6px}html.emb #fhead button,html.emb #fhead select{min-height:30px}
 @media(max-width:900px){html.its #fhead button,html.its #fhead select{min-height:36px}}
 /* ?seite: in einer itslearning-Seite sitzt die App in einem weißen Kasten */
-html.its.seite:not(.xmas){--bg:light-dark(#fff,#1d1a20)}
+html.its.emb.seite:not(.xmas){--bg:light-dark(#fff,#1d1a20)}
 /* Suche und Reihenfolge wie die übrigen Felder */
 html.its:not(.xmas) #fhead select{border-color:var(--edge)}html.emb #list input,html.emb #fhead select{border-radius:4px}
+/* ?seite ist für andere Schulen: nichts zur Kursliste */
+html.seite .kurs{display:none!important}
