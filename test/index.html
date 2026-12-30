@@ -5719,6 +5719,8 @@ if (false) {
     if (!d || !Array.isArray(d.songs)) return;
     for (const s of d.songs) { if (!s || typeof s !== 'object') continue; const id = 'k-' + String(s.id || uid()); COURSE[id] = { ...blank(), ...s, id, kurs: '' }; }
     if (isCourse(state.cur) && !COURSE[state.cur]) state.cur = Object.keys(state.songs)[0];
+    // Wer noch nichts geschrieben hat (nur das leere erste Lied), sieht gleich das erste Kurslied als Beispiel
+    { const ks = Object.keys(COURSE), own = Object.values(state.songs); if (ks.length && own.length === 1 && !isCourse(state.cur) && !(own[0].body || '').trim() && !(own[0].title && own[0].title !== T('Mein erstes Lied'))) state.cur = ks[0]; }
     renderList(); loadForm();
   }).catch(() => { });
 }
