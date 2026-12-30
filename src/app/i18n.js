@@ -249,7 +249,6 @@ window.I18 = {
 "Art der Griffbilder": "Diagram type",
 "Stimmen": "Voices",
 "{n} + Bass": "{n} + bass",
-"nur Bass (Bassschlüssel)": "bass only (bass clef)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "With notation the diagrams are shown at the top as an overview.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrams belong to the chords, so chords are switched on too.",
 "Taktstriche weg": "Remove bars",
@@ -618,7 +617,6 @@ window.I18 = {
 "Art der Griffbilder": "Tipo de diagrama",
 "Stimmen": "Voces",
 "{n} + Bass": "{n} + bajo",
-"nur Bass (Bassschlüssel)": "solo bajo (clave de fa)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Con la partitura, los diagramas van arriba como resumen.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Los diagramas van con los acordes, por eso los acordes también se activan.",
 "Layout": "Diseño de página"
@@ -848,7 +846,6 @@ window.I18 = {
 "Art der Griffbilder": "Type de diagramme",
 "Stimmen": "Voix",
 "{n} + Bass": "{n} + basse",
-"nur Bass (Bassschlüssel)": "basse seule (clé de fa)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Avec la partition, les diagrammes sont en haut, en résumé.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Les diagrammes vont avec les accords, qui sont donc activés aussi.",
 "Layout": "Mise en page"
@@ -1078,7 +1075,6 @@ window.I18 = {
 "Art der Griffbilder": "Diyagram türü",
 "Stimmen": "Sesler",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "yalnızca bas (fa anahtarı)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Notayla birlikte diyagramlar üstte özet olarak durur.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diyagramlar akorlara aittir, bu yüzden akorlar da açılır.",
 "Layout": "Sayfa düzeni"
@@ -1308,7 +1304,6 @@ window.I18 = {
 "Art der Griffbilder": "Rodzaj diagramów",
 "Stimmen": "Głosy",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "tylko bas (klucz basowy)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Przy nutach diagramy są u góry jako przegląd.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagramy należą do akordów, dlatego akordy też są włączone.",
 "Layout": "Układ strony"
@@ -1538,7 +1533,6 @@ window.I18 = {
 "Art der Griffbilder": "Вид діаграм",
 "Stimmen": "Голоси",
 "{n} + Bass": "{n} + бас",
-"nur Bass (Bassschlüssel)": "лише бас (басовий ключ)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "З нотами діаграми стоять угорі як огляд.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Діаграми належать до акордів, тому акорди теж увімкнено.",
 "Layout": "Макет"
@@ -1768,7 +1762,6 @@ window.I18 = {
 "Art der Griffbilder": "Soort diagram",
 "Stimmen": "Stemmen",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "alleen bas (bassleutel)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Bij notatie staan de diagrammen bovenaan als overzicht.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammen horen bij de akkoorden, daarom staan akkoorden ook aan.",
 "Layout": "Lay-out"
@@ -1998,7 +1991,6 @@ window.I18 = {
 "Art der Griffbilder": "Diagramtype",
 "Stimmen": "Stemmer",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "kun bas (F-nøgle)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Med noder står diagrammerne øverst som oversigt.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammer hører til akkorderne, derfor er akkorder også slået til.",
 "Layout": "Layout"
@@ -2228,7 +2220,6 @@ window.I18 = {
 "Art der Griffbilder": "Tipo de diagrama",
 "Stimmen": "Vozes",
 "{n} + Bass": "{n} + baixo",
-"nur Bass (Bassschlüssel)": "só baixo (clave de fá)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Com a partitura, os diagramas ficam em cima como resumo.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Os diagramas pertencem aos acordes, por isso os acordes também ficam ligados.",
 "Layout": "Esquema da página"
@@ -2458,7 +2449,6 @@ window.I18 = {
 "Art der Griffbilder": "Typ av ackordbild",
 "Stimmen": "Stämmor",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "bara bas (F-klav)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Med noter visas ackordbilderna överst som översikt.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Ackordbilder hör till ackorden, därför är ackord också på.",
 "Layout": "Layout"

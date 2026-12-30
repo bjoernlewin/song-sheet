@@ -285,7 +285,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p class="plus">„Stimmen“ und „Lage“ gelten für die Keyboard-Griffbilder mit Stimmführung und für die Noten. „2“ nimmt nur zwei Akkordtöne – Einfachheit geht vor: die Hand bewegt sich so wenig wie möglich, gemeinsame Töne bleiben liegen. Was fehlt, spielen Bass, Gitarre oder die anderen Lagen. „Lage höher/tiefer“ ergibt eine eigene, ebenso ruhige Stimme darüber bzw. darunter mit anderen Tönen; so spielen zwei Keyboards oder Keyboard und Xylophon nicht dasselbe, und zusammen ist der Akkord vollständig. Bei Dreiklängen ist es die nächste Umkehrung.</p>
       <p class="plus">„Tonnamen“ schreibt kleine Tonnamen über die Noten, bei Akkorden übereinander (der tiefste Ton unten) – immer dann, wenn sich die Töne ändern. Die Bassstimme bleibt zwischen großem E und c' und springt so wenig wie möglich.</p>
       <p>„MusicXML speichern“ im Menü gibt die Noten (mit Akkordsymbolen, Tonart, Taktart und Text je Takt) als Datei aus, die MuseScore, Sibelius, Finale oder Dorico öffnen – zum Weiterarrangieren.</p>
-      <p class="plus">„Stimmen“ bei Noten: „2“ und „3“ zeigen nur den Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard), „2 + Bass“ und „3 + Bass“ das Klaviersystem mit linker Hand, „nur Bass“ die Bassstimme allein im Bassschlüssel – mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
+      <p class="plus">„Stimmen“ bei Noten: „2“ und „3“ zeigen nur den Violinschlüssel (z. B. für Xylophon oder ein zweites Keyboard), „3 + Bass“ das Klaviersystem mit linker Hand, „Bass“ die Bassstimme allein im Bassschlüssel – mit dem echten Basston, bei <code>D/F#</code> also fis.</p>
       <p class="plus">Mit „Noten“ steht die ganze Akkordfolge des Liedes so im Klaviersystem, Abschnitt für Abschnitt – mit der Tonart als Vorzeichnung (wenn eingetragen), der Taktart und den Takten aus dem Raster. Notenwerte ergeben sich aus den Zählzeiten: halbe Noten, wo der Akkord mindestens zwei Zählzeiten bleibt, sonst Viertel. Zeilen ohne Takte erscheinen als halbe Noten ohne Taktstriche. Jede Zeile aus dem Raster wird eine Notenzeile über die ganze Breite, höchstens vier Takte; kurze Zeilen werden zusammengelegt, längere gleichmäßig geteilt. „Text“ dazu setzt den Liedtext unter jeden Takt.</p>
       <div class="plus">
       <h3>Taktart und Taktwechsel</h3>
@@ -343,7 +343,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p class="plus">“Voices” and “Position” apply to the voice-led keyboard diagrams and to the notation. “2” uses just two chord notes – simplicity first: the hand moves as little as possible and common notes are held. Bass, guitar or the other positions fill in the rest. “Position higher/lower” gives a separate, equally smooth part above or below with different notes, so two keyboards, or keyboard and xylophone, don't play the same thing, and together the chord is complete. For triads it is the next inversion.</p>
       <p class="plus">“Note names” writes small note names above the notes, stacked for chords (lowest note at the bottom) – whenever the notes change. The bass part stays between low E and middle C and moves as little as possible.</p>
       <p>“Save MusicXML” in the menu exports the notation (with chord symbols, key, time signature and lyrics per bar) as a file that MuseScore, Sibelius, Finale or Dorico can open – for further arranging.</p>
-      <p class="plus">“Voices” with notation: “2” and “3” show the treble clef only (e.g. for xylophone or a second keyboard), “2 + bass” and “3 + bass” a grand staff with the left hand, “bass only” the bass part alone in the bass clef – with the actual bass note, so F♯ for <code>D/F#</code>.</p>
+      <p class="plus">“Voices” with notation: “2” and “3” show the treble clef only (e.g. for xylophone or a second keyboard), “3 + bass” a grand staff with the left hand, “Bass” the bass part alone in the bass clef – with the actual bass note, so F♯ for <code>D/F#</code>.</p>
       <p class="plus">“Notation” shows the whole chord progression of the song on a grand staff in the same way, section by section – with the key signature (if a key is entered), the time signature and the bars from the grid. Note values follow the beats: half notes where the chord lasts at least two beats, otherwise quarters. Lines without bars appear as half notes without bar lines. Each line of the grid becomes one full-width line of music with at most four bars; short lines are combined, longer ones are split evenly. Switching on “Lyrics” as well puts the lyrics under each bar.</p>
       <div class="plus">
       <h3>Time signature and changes</h3>
@@ -1024,7 +1024,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Diagram type",
 "Stimmen": "Voices",
 "{n} + Bass": "{n} + bass",
-"nur Bass (Bassschlüssel)": "bass only (bass clef)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "With notation the diagrams are shown at the top as an overview.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrams belong to the chords, so chords are switched on too.",
 "Taktstriche weg": "Remove bars",
@@ -1393,7 +1392,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Tipo de diagrama",
 "Stimmen": "Voces",
 "{n} + Bass": "{n} + bajo",
-"nur Bass (Bassschlüssel)": "solo bajo (clave de fa)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Con la partitura, los diagramas van arriba como resumen.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Los diagramas van con los acordes, por eso los acordes también se activan.",
 "Layout": "Diseño de página"
@@ -1623,7 +1621,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Type de diagramme",
 "Stimmen": "Voix",
 "{n} + Bass": "{n} + basse",
-"nur Bass (Bassschlüssel)": "basse seule (clé de fa)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Avec la partition, les diagrammes sont en haut, en résumé.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Les diagrammes vont avec les accords, qui sont donc activés aussi.",
 "Layout": "Mise en page"
@@ -1853,7 +1850,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Diyagram türü",
 "Stimmen": "Sesler",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "yalnızca bas (fa anahtarı)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Notayla birlikte diyagramlar üstte özet olarak durur.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diyagramlar akorlara aittir, bu yüzden akorlar da açılır.",
 "Layout": "Sayfa düzeni"
@@ -2083,7 +2079,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Rodzaj diagramów",
 "Stimmen": "Głosy",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "tylko bas (klucz basowy)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Przy nutach diagramy są u góry jako przegląd.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagramy należą do akordów, dlatego akordy też są włączone.",
 "Layout": "Układ strony"
@@ -2313,7 +2308,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Вид діаграм",
 "Stimmen": "Голоси",
 "{n} + Bass": "{n} + бас",
-"nur Bass (Bassschlüssel)": "лише бас (басовий ключ)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "З нотами діаграми стоять угорі як огляд.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Діаграми належать до акордів, тому акорди теж увімкнено.",
 "Layout": "Макет"
@@ -2543,7 +2537,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Soort diagram",
 "Stimmen": "Stemmen",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "alleen bas (bassleutel)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Bij notatie staan de diagrammen bovenaan als overzicht.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammen horen bij de akkoorden, daarom staan akkoorden ook aan.",
 "Layout": "Lay-out"
@@ -2773,7 +2766,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Diagramtype",
 "Stimmen": "Stemmer",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "kun bas (F-nøgle)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Med noder står diagrammerne øverst som oversigt.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Diagrammer hører til akkorderne, derfor er akkorder også slået til.",
 "Layout": "Layout"
@@ -3003,7 +2995,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Tipo de diagrama",
 "Stimmen": "Vozes",
 "{n} + Bass": "{n} + baixo",
-"nur Bass (Bassschlüssel)": "só baixo (clave de fá)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Com a partitura, os diagramas ficam em cima como resumo.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Os diagramas pertencem aos acordes, por isso os acordes também ficam ligados.",
 "Layout": "Esquema da página"
@@ -3233,7 +3224,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "Art der Griffbilder": "Typ av ackordbild",
 "Stimmen": "Stämmor",
 "{n} + Bass": "{n} + bas",
-"nur Bass (Bassschlüssel)": "bara bas (F-klav)",
 "Bei Noten stehen die Griffbilder oben als Überblick.": "Med noter visas ackordbilderna överst som översikt.",
 "Griffbilder gehören zu den Akkorden, deshalb sind Akkorde mit an.": "Ackordbilder hör till ackorden, därför är ackord också på.",
 "Layout": "Layout"
@@ -5451,11 +5441,14 @@ function applyChips(s, c) {
 function migrate(s) { // ältere Lieder auf die Schalter umstellen
   if (s.view === 'cdiag') { if (s.diag !== 'n') { s.view = 'chords'; s.diag = s.diag || 'g'; if (s.dpos !== 'a') s.dpos = 'e'; } }
   if (s.diag === 'n') { const v = s.view || ''; s.diag = ''; if (v === '') s.view = 'notesT'; else if (v === 'chords' || v === 'cdiag') s.view = 'notes'; }
+  if (s.kvoices === '2' && !s.staves) s.staves = 't'; // „2 + Bass“ gibt es nicht mehr
 }
-// „Stimmen“: 2, 3, 2 + Bass, 3 + Bass, nur Bass – ein Menü für kvoices (Töne rechts) und staves (Notensysteme)
+// „Stimmen“: 2, 3, 3 + Bass, Bass – ein Menü für kvoices (Töne rechts) und staves (Notensysteme)
 function renderVo(s, N) {
   const n = s.kvoices === '2' ? '2' : '3', st = s.staves || '', sel = $('fVo');
-  const opts = [['2', '2'], ['3', '3']]; if (N) opts.push(['2b', T('{n} + Bass', { n: 2 })], ['3b', T('{n} + Bass', { n: 3 })], ['b', T('nur Bass (Bassschlüssel)')]);
+  // Wort „Bass“ aus „{n} + Bass“ nehmen: Der Eintrag 'Bass' im Wörterbuch meint den Bassschlüssel (z. B. „Fa“)
+  const bass = T('{n} + Bass').replace(/^.*\+ /, '').replace(/^./, c => c.toUpperCase());
+  const opts = [['2', '2'], ['3', '3']]; if (N) opts.push(['3b', T('{n} + Bass', { n: 3 })], ['b', bass]);
   sel.replaceChildren(...opts.map(([v, l]) => new Option(l, v)));
   sel.value = !N ? n : st === 'b' ? 'b' : st === 't' ? n : n + 'b';
 }
