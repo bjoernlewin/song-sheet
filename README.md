@@ -37,3 +37,4 @@ Die Seiten `index.html` und `kurs/index.html` werden gebaut, nicht von Hand bear
 Bauen im Repo-Ordner: `python3 src/build.py`. Das schreibt die öffentliche Seite, die Kursseite und die Manifeste neu und legt in `dist/` (nicht im Repository) die Offline-Datei „Liedblatt offline.html“ und das SCORM-Paket für Lernplattformen ab.
 
 Prüfen mit Node.js im Ordner `src/test`: `node test.js oh-susanna.json test.pdf` setzt ein Lied als PDF, `node mx.js oh-susanna.json test.musicxml` schreibt MusicXML, `node par.js` zählt im Klaviersatz Quint- und Oktavparallelen und die Bewegung der Stimmen.
+
