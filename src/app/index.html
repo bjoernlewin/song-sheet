@@ -7,6 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Björn Lewin">
 <meta name="copyright" content="© 2026 Björn Lewin">
+<meta name="dcterms.creator" content="Björn Lewin">
+<meta name="dcterms.rights" content="MIT License, Copyright (c) 2026 Björn Lewin">
+<meta property="og:site_name" content="Liedblatt – Song Sheet">
+<link rel="license" href="https://github.com/bjoernlewin/song-sheet/blob/main/LICENSE">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Liedblatt","applicationCategory":"MusicApplication","operatingSystem":"Web","isAccessibleForFree":true,"author":{"@type":"Person","name":"Björn Lewin","url":"https://bjoernlewin.de/"},"copyrightHolder":{"@type":"Person","name":"Björn Lewin"},"copyrightYear":2026,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/bjoernlewin/song-sheet"}</script>
 <title>Liedblatt</title>
 <meta name="claude:search" content="Ein Werkzeug für Liedblätter mit Akkorden: Text in einer Kurzschrift eingeben, Akkorde stehen über den Silben, Takte als gleich breite Raster mit Zählzeiten. Mit Transponieren per Knopfdruck, eingefügten Notenbildern, Vorschau auf A4 und PDF-Export. Ähnlich wie ein Chord-Sheet-Editor oder ChordPro-Programm.">
 <style>
@@ -42,6 +47,12 @@ const THEME_KEY = 'liedblatt.theme';
 function setTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
 try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { }
 </script>
+<style>
+#about{max-width:min(560px,94vw);max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:18px 20px}
+#about::backdrop{background:rgba(0,0,0,.45)}#about h3{margin:0 0 8px}#about h4{margin:16px 0 4px}#about p{margin:6px 0}#about .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#about a.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#111);border-radius:8px;text-decoration:none}
+#about a:not(.btn){color:var(--acc)}#about small{color:var(--mut)}
+</style>
 </head>
 <body>
 <style>
@@ -88,6 +99,7 @@ body.popup header{z-index:8}@media(max-width:600px){body.popup header{position:r
   <button id="mKurs" class="plus kurs">Kursliste-Datei speichern</button>
   <label>Sicherung oder ChordPro laden …<input id="mImport" type="file" accept=".json,.txt,.cho,.chordpro,.pro,.crd" hidden multiple></label>
   <button id="mHelp">Hilfe</button>
+  <button id="mAbout">Info, Download, Lizenz</button>
   <select id="mLang" aria-label="Sprache / Language"></select>
   <button id="mDel" style="color:var(--acc2)">Lied löschen</button>
 </div>
@@ -355,7 +367,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
       <p>Enter minor chords in lower case (<code>b</code>, <code>e7</code>) or with m (<code>Bm</code>, <code>Em7</code>) – both are recognised; set how they are shown under “Minor”. Bass note with a slash: <code>D/F#</code>. For the right spelling (♯ or ♭) when transposing, enter the original key.</p>
       </div>
     </div>
-    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.1 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.1 · developed with Claude (AI by Anthropic)</span></footer>
+    <footer id="credit2" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <a href="#" class="aboutLink"><span class="l-de">Info</span><span class="l-en">About</span></a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.1 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.1 · developed with Claude (AI by Anthropic)</span></footer>
   </section>
 <style>
 #pv{overflow:auto;padding:16px;background:light-dark(#d9d6d0,#0f1216)}
@@ -366,7 +378,7 @@ main.nolist{grid-template-columns:minmax(300px,var(--edw,1fr)) 7px minmax(0,1.05
 </style>
   <div id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Trennlinie zwischen Eingabe und Vorschau verschieben" title="Ziehen: Breite ändern · Doppelklick: zurücksetzen"></div>
   <section id="pv"><div id="pages"></div><p id="note"></p>
-    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.1 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.1 · developed with Claude (AI by Anthropic)</span></footer></section>
+    <footer id="credit" class="credit"><span class="l-de">Liedblatt</span><span class="l-en">Song Sheet</span> · Björn Lewin · <a href="https://bjoernlewin.de/" target="_blank" rel="noopener">bjoernlewin.de</a> · <a href="https://www.etsy.com/shop/SpielbarEasyScores" target="_blank" rel="noopener">SpielbarEasyScores</a> · <a href="#" class="aboutLink"><span class="l-de">Info</span><span class="l-en">About</span></a><br><span class="m l-de">Musik mit Menschen – für Menschen</span><span class="m l-en">Music with people – for people</span><br><span class="l-de">© 2026 Björn Lewin · Version 1.1 · entwickelt mit Claude (KI von Anthropic)</span><span class="l-en">© 2026 Björn Lewin · Version 1.1 · developed with Claude (AI by Anthropic)</span></footer></section>
 </main>
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
@@ -734,6 +746,30 @@ $('bBig').onclick = () => { const on = document.body.classList.toggle('editBig')
 window.addEventListener('resize', bigFit);
 if (VV) for (const e of ['resize', 'scroll']) VV.addEventListener(e, bigFit);
 for (const e of ['focus', 'blur']) $('body').addEventListener(e, () => setTimeout(bigFit, 50));
+/* Info, Download, Lizenz: dezent, nur hier und im Fuß der Seite; nie in PDFs oder Druckblättern */
+const CREDIT = { name: 'Björn Lewin', year: 2026, license: 'MIT', repo: 'https://github.com/bjoernlewin/song-sheet', dl: 'https://bjoernlewin.de/song-sheet/download/Liedblatt-offline.html' };
+function showAbout() {
+  $('menu').classList.remove('on');
+  let d = $('about');
+  if (!d) { d = document.createElement('dialog'); d.id = 'about'; document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+  const local = location.protocol === 'file:', e = x => T(x);
+  d.innerHTML = '<h3>' + e('Über das Liedblatt') + '</h3>'
+    + '<p>' + e('Kostenlos, ohne Konto, ohne Werbung. Deine Lieder bleiben in Deinem Browser und werden nirgends hingeschickt.') + '</p>'
+    + '<h4>' + e('Herunterladen (ohne Internet)') + '</h4>'
+    + (local ? '<p>' + e('Du benutzt gerade die heruntergeladene Datei. Sie läuft ohne Internet.') + '</p>'
+             : '<p>' + e('Das Liedblatt als eine einzelne Datei, die ohne Internet läuft: speichern und mit einem Doppelklick im Browser öffnen.') + '</p><div class="row"><a class="btn" href="' + CREDIT.dl + '" download="Liedblatt-offline.html">' + e('Datei herunterladen') + '</a></div>')
+    + '<p><small>' + e('Die Lieder in der Datei sind getrennt von denen auf der Webseite. Mitnehmen geht über „Sicherung speichern“ und „Sicherung oder ChordPro laden“ im Menü „Mehr“.') + '</small></p>'
+    + '<h4>' + e('Auf den Home-Bildschirm') + '</h4>'
+    + '<p>' + e('iPhone und iPad: Teilen, dann „Zum Home-Bildschirm“. Android und Windows (Chrome, Edge): Menü, dann „App installieren“. Danach startet das Liedblatt auch ohne Internet.') + '</p>'
+    + '<h4>' + e('Lizenz') + '</h4>'
+    + '<p>© ' + CREDIT.year + ' ' + CREDIT.name + ' · ' + e('MIT-Lizenz') + '. ' + e('Frei nutzbar und weitergebbar, solange der Urhebervermerk erhalten bleibt.') + ' <a href="' + CREDIT.repo + '" target="_blank" rel="noopener">' + e('Quelltext und Lizenz') + '</a></p>'
+    + '<div class="row"><button id="aboutClose">' + e('Schließen') + '</button></div>';
+  d.querySelector('#aboutClose').onclick = () => d.close();
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+$('mAbout').onclick = showAbout;
+document.querySelectorAll('.aboutLink').forEach(a => a.onclick = ev => { ev.preventDefault(); showAbout(); });
+try { console.info('Liedblatt © ' + CREDIT.year + ' ' + CREDIT.name + ' – MIT-Lizenz – ' + CREDIT.repo); } catch (x) { }
 $('mHelp').onclick = () => { $('help').classList.toggle('on'); $('menu').classList.remove('on'); if ($('help').classList.contains('on')) { showTab('ed'); $('help').scrollIntoView({ behavior: 'smooth' }); } };
 
 // Notenbilder

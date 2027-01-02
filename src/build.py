@@ -139,3 +139,10 @@ test = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.test.v1
                  ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
 os.makedirs(f'{GH}/test', exist_ok=True)
 open(f'{GH}/test/index.html', 'w', encoding='utf-8').write(test.replace('<title>', '<title>TEST · ', 1))
+
+# Download-Fassung (eine Datei, läuft ohne Internet): wie die öffentliche Seite, ohne Web-App-Anteil, eigener Speicher
+dl = sub(off, [("const KEY = 'liedblatt.v1';", "const KEY = 'liedblatt.offline.v1';"), (FIRST, FIRST_PUB),
+               ("if (/^https?:/.test(location.protocol) && !/claude/.test(location.hostname)) {", "if (false) {"),
+               ("body.easy .plus{display:none!important}", "body.easy .plus{display:none!important}.kurs{display:none!important}")])
+os.makedirs(f'{GH}/download', exist_ok=True)
+open(f'{GH}/download/Liedblatt-offline.html', 'w', encoding='utf-8').write(dl)
